@@ -1,0 +1,28 @@
+/* ============================================================================
+ * Global Styles & Tailwind Entry — DeveloprKit
+ * Keeps surfaces crisp with subtle 1px borders and clean typography defaults.
+ * Add shared utility classes or custom CSS variables below when needed.
+ * ============================================================================ */
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    scroll-behavior: smooth;
+  }
+
+  /* Subtle selection highlight matching the minimal zinc/slate aesthetic */
+  ::selection {
+    background-color: rgb(24 24 27);
+    color: rgb(250 250 250);
+  }
+
+  .dark ::selection {
+    background-color: rgb(244 244 245);
+    color: rgb(9 9 11);
+  }
+}
+

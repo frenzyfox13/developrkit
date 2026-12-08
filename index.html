@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DeveloprKit — UI Palettes, Fonts, Icons, Blocks & Live Radar</title>
+    <meta
+      name="description"
+      content="Ready-made UI palettes, font pairings, icons, blocks & live design radar. 100% free, zero login."
+    />
+
+    <!-- ================================================================== -->
+    <!-- Google Fonts: Inter (UI & Headings) + JetBrains Mono (Code/Tokens) -->
+    <!-- Add or swap base UI fonts here if you change tailwind.config.js    -->
+    <!-- ================================================================== -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- ================================================================== -->
+    <!-- Early Theme Sync: Prevents a white flash when Dark mode is saved   -->
+    <!-- ================================================================== -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('developrkit-theme');
+          var prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          if (saved === 'dark' || (!saved && prefersDark)) {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {
+          // Ignore storage access issues in restricted browser contexts
+        }
+      })();
+    </script>
+  </head>
+  <body class="bg-white text-zinc-900 antialiased dark:bg-zinc-950 dark:text-zinc-100">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
+
