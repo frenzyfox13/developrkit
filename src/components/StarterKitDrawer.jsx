@@ -22,7 +22,15 @@ import {
   Shapes,
   ArrowRight,
   Bot,
+  Share2,
+  Terminal,
 } from 'lucide-react';
+
+const BOOTSTRAP_SKILL_DIRS = [
+  '.cursor/skills',
+  '.agent/skills',
+  '.claude/skills',
+];
 
 function formatGoogleFontQuery(family, weights) {
   const encoded = encodeURIComponent(family).replace(/%20/g, '+');
@@ -294,6 +302,34 @@ function buildAiKitPrompt(kit) {
   return lines.join('\n');
 }
 
+function buildTerminalBootstrapper({
+  skillDir,
+  designMd,
+  tokensCss,
+  skills,
+  hasTheme,
+  combinedSkillMd,
+}) {
+  const blocks = [
+    `cat << 'EOF' > DESIGN.md\n${designMd.trimEnd()}\nEOF`,
+    `cat << 'EOF' > tokens.css\n${tokensCss.trimEnd()}\nEOF`,
+  ];
+
+  if (skills.length > 0) {
+    skills.forEach((skill) => {
+      blocks.push(
+        `mkdir -p ${skillDir}/${skill.id} && cat << 'EOF' > ${skillDir}/${skill.id}/SKILL.md\n${String(skill.skillMd || '').trimEnd()}\nEOF`
+      );
+    });
+  } else if (hasTheme) {
+    blocks.push(
+      `mkdir -p ${skillDir}/developrkit-starter && cat << 'EOF' > ${skillDir}/developrkit-starter/SKILL.md\n${combinedSkillMd.trimEnd()}\nEOF`
+    );
+  }
+
+  return blocks.join('\n');
+}
+
 // ============================================================================
 // Main Slide-Over Drawer Component
 // ============================================================================
@@ -307,10 +343,12 @@ export default function StarterKitDrawer({
   onRemoveIcon,
   onRemoveSkill,
   onClearKit,
+  onGetShareUrl,
   onNavigateTab,
   showToast,
 }) {
   const [copiedKey, setCopiedKey] = useState('');
+  const [bootstrapDir, setBootstrapDir] = useState(BOOTSTRAP_SKILL_DIRS[0]);
 
   useEffect(() => {
     if (!isOpen) return undefined;
@@ -337,12 +375,31 @@ export default function StarterKitDrawer({
     () => buildCombinedSkillMd(starterKit),
     [starterKit]
   );
-
-  if (!isOpen) return null;
-
   const pinnedSkills = Array.isArray(starterKit.skills)
     ? starterKit.skills
     : [];
+  const terminalBootstrapCmd = useMemo(
+    () =>
+      buildTerminalBootstrapper({
+        skillDir: bootstrapDir,
+        designMd: combinedDesignMd,
+        tokensCss: combinedTokensCss,
+        skills: pinnedSkills,
+        hasTheme: Boolean(starterKit.theme),
+        combinedSkillMd,
+      }),
+    [
+      bootstrapDir,
+      combinedDesignMd,
+      combinedTokensCss,
+      pinnedSkills,
+      starterKit.theme,
+      combinedSkillMd,
+    ]
+  );
+
+  if (!isOpen) return null;
+
   const hasCombinedSkill = Boolean(starterKit.theme) || pinnedSkills.length > 0;
 
   const totalCount =
@@ -687,8 +744,82 @@ export default function StarterKitDrawer({
           </div>
         </div>
 
-        {/* Export Footer: Combined DESIGN.md, tokens.css & AI Build Prompt */}
-        <div className="space-y-2 border-t border-zinc-200 bg-zinc-50/80 p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+        {/* Export Footer: Share Link, Terminal Bootstrapper, DESIGN.md, tokens.css & Prompt */}
+        <div className="max-h-[48vh] space-y-2 overflow-y-auto border-t border-zinc-200 bg-zinc-50/80 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
+          {/* Row 0: Shareable ?kit= URL + Terminal Target Pills */}
+          {onGetShareUrl && (
+            <button
+              type="button"
+              onClick={() =>
+                copyText(
+                  onGetShareUrl(),
+                  'Copied shareable Starter Kit link!',
+                  'kit-share'
+                )
+              }
+              className="inline-flex h-8 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-indigo-200 bg-indigo-50/70 px-3 text-[11px] font-medium text-indigo-800 transition-colors hover:border-indigo-300 hover:bg-indigo-100/80 dark:border-indigo-900/60 dark:bg-indigo-950/35 dark:text-indigo-200 dark:hover:bg-indigo-950/60"
+            >
+              {copiedKey === 'kit-share' ? (
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              ) : (
+                <Share2 className="h-3.5 w-3.5 shrink-0" />
+              )}
+              <span>
+                {copiedKey === 'kit-share'
+                  ? 'Share Link Copied!'
+                  : 'Copy Share Link (?kit=)'}
+              </span>
+            </button>
+          )}
+
+          {/* Terminal Bootstrapper Target Toggle + 1-Paste Command Copy */}
+          <div className="space-y-1.5 rounded-lg border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="flex flex-wrap items-center justify-between gap-1">
+              <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                Bootstrap target:
+              </span>
+              <div className="flex items-center gap-1">
+                {BOOTSTRAP_SKILL_DIRS.map((dir) => (
+                  <button
+                    key={dir}
+                    type="button"
+                    onClick={() => setBootstrapDir(dir)}
+                    className={`inline-flex h-6 shrink-0 items-center whitespace-nowrap rounded border px-1.5 font-mono text-[9px] font-medium transition-colors ${
+                      bootstrapDir === dir
+                        ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                        : 'border-zinc-200 bg-zinc-50 text-zinc-600 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-800'
+                    }`}
+                  >
+                    {dir}
+                  </button>
+                ))}
+              </div>
+            </div>
+
+            <button
+              type="button"
+              onClick={() =>
+                copyText(
+                  terminalBootstrapCmd,
+                  `Copied 1-paste Terminal Bootstrapper (${bootstrapDir})`,
+                  'kit-bootstrap'
+                )
+              }
+              className="inline-flex h-8 w-full items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-zinc-200 bg-zinc-50 px-2.5 text-[11px] font-medium text-zinc-800 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-200 dark:hover:bg-zinc-800"
+            >
+              {copiedKey === 'kit-bootstrap' ? (
+                <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+              ) : (
+                <Terminal className="h-3.5 w-3.5 shrink-0" />
+              )}
+              <span>
+                {copiedKey === 'kit-bootstrap'
+                  ? 'Bootstrapper Command Copied!'
+                  : 'Copy Terminal Bootstrapper'}
+              </span>
+            </button>
+          </div>
+
           {/* Row 1: Combined DESIGN.md */}
           <div className="grid grid-cols-2 gap-2">
             <button

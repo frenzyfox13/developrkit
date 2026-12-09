@@ -19,6 +19,8 @@ import {
   ChevronUp,
   ChevronDown,
   Mail,
+  Wrench,
+  Plus,
 } from 'lucide-react';
 import {
   SPONSOR_CONTACT,
@@ -26,6 +28,41 @@ import {
   SPONSOR_SLOTS,
   SPONSOR_PLACEMENTS,
 } from '../data/sponsors.js';
+
+function SponsorTileIcon({ slot }) {
+  const [imgError, setImgError] = useState(false);
+
+  if (slot.available) {
+    return (
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-dashed border-zinc-300 bg-zinc-50 text-zinc-400 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-500">
+        <Plus className="h-3.5 w-3.5" />
+      </span>
+    );
+  }
+
+  if (slot.logoUrl && !imgError) {
+    return (
+      <span className="flex h-7 w-7 shrink-0 items-center justify-center overflow-hidden rounded-md border border-zinc-200 bg-white p-1 shadow-xs dark:border-zinc-700 dark:bg-zinc-900">
+        <img
+          src={slot.logoUrl}
+          alt={`${slot.name} icon`}
+          onError={() => setImgError(true)}
+          className="h-full w-full object-contain"
+          loading="lazy"
+        />
+      </span>
+    );
+  }
+
+  return (
+    <span
+      className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md text-white shadow-xs"
+      style={{ backgroundColor: slot.accentBg || '#4F46E5' }}
+    >
+      <Wrench className="h-3.5 w-3.5" />
+    </span>
+  );
+}
 
 export default function SponsorStrip({
   isModalOpen,
@@ -100,11 +137,11 @@ export default function SponsorStrip({
                 onClick={onOpenModal}
                 className="group flex min-w-0 items-center gap-2 text-left text-xs"
               >
-                <span className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded border border-amber-300/80 bg-amber-50 px-1.5 font-mono text-[10px] font-medium text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300">
-                  <Sparkles className="h-2.5 w-2.5 shrink-0" />
-                  <span>Powered by</span>
+                <span className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded border border-zinc-200 bg-white px-1.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300">
+                  <Sparkles className="h-2.5 w-2.5 shrink-0 text-amber-500" />
+                  <span>Sponsors</span>
                 </span>
-                <span className="shrink-0 font-semibold text-zinc-900 group-hover:underline dark:text-zinc-100">
+                <span className="shrink-0 font-medium text-zinc-800 group-hover:underline dark:text-zinc-200">
                   {HEADLINE_SPONSOR.name}
                 </span>
                 <span className="hidden truncate text-zinc-500 sm:inline dark:text-zinc-400">
@@ -145,12 +182,16 @@ export default function SponsorStrip({
               {SPONSOR_SLOTS.map((slot) => {
                 const tileContent = (
                   <>
-                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 font-mono text-[10px] font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
-                      {slot.shortCode}
-                    </span>
+                    <SponsorTileIcon slot={slot} />
 
                     <div className="min-w-0 flex-1">
-                      <div className="truncate text-[11px] font-semibold text-zinc-900 dark:text-zinc-100">
+                      <div
+                        className={`truncate text-[11px] font-semibold ${
+                          slot.available
+                            ? 'text-zinc-600 dark:text-zinc-300'
+                            : 'text-zinc-900 dark:text-zinc-100'
+                        }`}
+                      >
                         {slot.name}
                       </div>
                       <div className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
@@ -158,12 +199,19 @@ export default function SponsorStrip({
                       </div>
                     </div>
 
-                    <ArrowRight className="h-3 w-3 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-700 dark:text-zinc-500 dark:group-hover:text-zinc-200" />
+                    <ArrowRight
+                      className={`h-3 w-3 shrink-0 transition-transform group-hover:translate-x-0.5 ${
+                        slot.available
+                          ? 'text-zinc-400 dark:text-zinc-500'
+                          : 'text-amber-600 dark:text-amber-400'
+                      }`}
+                    />
                   </>
                 );
 
-                const tileClasses =
-                  'group flex min-w-0 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700 dark:hover:bg-zinc-900';
+                const tileClasses = slot.available
+                  ? 'group flex min-w-0 items-center gap-2 rounded-lg border border-dashed border-zinc-200/90 bg-white/60 px-2.5 py-2 text-left transition-colors hover:border-zinc-300 hover:bg-white dark:border-zinc-800 dark:bg-zinc-950/40 dark:hover:border-zinc-700 dark:hover:bg-zinc-900'
+                  : 'group flex min-w-0 items-center gap-2.5 rounded-lg border border-amber-300 bg-amber-50/45 px-2.5 py-2 text-left shadow-xs transition-colors hover:border-amber-400 hover:bg-amber-50/80 dark:border-amber-500/45 dark:bg-amber-950/20 dark:hover:border-amber-400/80 dark:hover:bg-amber-950/35';
 
                 return slot.available ? (
                   <button

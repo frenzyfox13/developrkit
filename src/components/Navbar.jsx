@@ -8,6 +8,7 @@
 // Customize links or add header actions inside the right-hand action group.
 // ============================================================================
 
+import { useEffect, useState } from 'react';
 import {
   Search,
   Sun,
@@ -24,6 +25,9 @@ import {
 import { SUPPORT_LINKS } from '../data/sponsors.js';
 
 const GITHUB_REPO_URL = SUPPORT_LINKS.githubUrl;
+const GITHUB_REPO_API = 'https://api.github.com/repos/frenzyfox13/developrkit';
+const STARS_CACHE_KEY = 'developrkit_gh_stars_v1';
+const STARS_CACHE_TTL_MS = 15 * 60 * 1000;
 
 export default function Navbar({
   isDark,
@@ -39,6 +43,59 @@ export default function Navbar({
   onOpenStarterKit,
   onResetHome,
 }) {
+  const [starCount, setStarCount] = useState(() => {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(STARS_CACHE_KEY) || 'null');
+      if (cached && typeof cached.count === 'number') {
+        return cached.count;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return null;
+  });
+
+  // Fetch live GitHub star count once every 15 minutes (cached in sessionStorage)
+  useEffect(() => {
+    try {
+      const cached = JSON.parse(sessionStorage.getItem(STARS_CACHE_KEY) || 'null');
+      if (
+        cached &&
+        typeof cached.count === 'number' &&
+        Date.now() - (cached.fetchedAt || 0) < STARS_CACHE_TTL_MS
+      ) {
+        return undefined;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+
+    const controller = new AbortController();
+    fetch(GITHUB_REPO_API, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.stargazers_count === 'number') {
+          setStarCount(data.stargazers_count);
+          try {
+            sessionStorage.setItem(
+              STARS_CACHE_KEY,
+              JSON.stringify({
+                count: data.stargazers_count,
+                fetchedAt: Date.now(),
+              })
+            );
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+      })
+      .catch(() => {
+        // Silent fallback to plain Star button when offline or rate-limited
+      });
+
+    return () => controller.abort();
+  }, []);
+
   return (
     <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/85 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/85">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
@@ -195,15 +252,20 @@ export default function Navbar({
             <span>Support</span>
           </a>
 
-          {/* GitHub Star Link */}
+          {/* GitHub Star Link (with live sessionStorage-cached stargazers_count) */}
           <a
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
             className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 sm:inline-flex xl:px-3 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
-            <Star className="h-3.5 w-3.5 shrink-0 text-amber-500" />
+            <Star className="h-3.5 w-3.5 shrink-0 fill-amber-400 text-amber-500" />
             <span>Star</span>
+            {starCount !== null && (
+              <span className="inline-flex min-w-[18px] items-center justify-center rounded-full bg-zinc-100 px-1.5 py-0.5 font-mono text-[10px] font-semibold tabular-nums text-zinc-700 dark:bg-zinc-900 dark:text-zinc-300">
+                {starCount.toLocaleString()}
+              </span>
+            )}
           </a>
 
           {/* Sponsor Modal Trigger */}

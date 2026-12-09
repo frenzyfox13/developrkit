@@ -74,9 +74,9 @@ export const DIRECTORY_TABS = [
     id: 'tools',
     label: 'Tools',
     chunk: 'Studio',
-    description: '9 browser-local studios: shades, WCAG contrast, mesh/waves, clamp(), bezier, JSON->TS, regex & JWT.',
+    description: '10 browser-local studios: shades, WCAG contrast, mesh/waves, clamp(), bezier, JSON->TS, regex, JWT & OG/Favicon.',
     sourceLabel: 'src/galleries/ToolsGallery.jsx',
-    keywords: ['tools', 'shade', 'tailwind', 'oklch', 'wcag', 'contrast', 'color', 'studio', 'mesh', 'gradient', 'pattern', 'wave', 'divider', 'clamp', 'bezier', 'easing', 'json', 'typescript', 'regex', 'jwt'],
+    keywords: ['tools', 'shade', 'tailwind', 'oklch', 'wcag', 'contrast', 'color', 'studio', 'mesh', 'gradient', 'pattern', 'wave', 'divider', 'clamp', 'bezier', 'easing', 'json', 'typescript', 'regex', 'jwt', 'og', 'opengraph', 'social', 'favicon'],
   },
 ];
 

@@ -5,6 +5,37 @@ Record every completed change here in reverse chronological order (newest entrie
 ---
 
 ## [2026-12-09]
+### Added — Native Sponsor Card Inside Color Palettes Grid (`ColorPalettesGallery.jsx`)
+- Embedded `<NativeSponsorCard variant="directory" />` at slot `#6` inside [src/galleries/ColorPalettesGallery.jsx](file:///d:/projects/developrkit/src/galleries/ColorPalettesGallery.jsx) (when showing `>= 6` palettes) and passed `onOpenSponsor` from [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx) so the warm yellow/amber **EveryToolHub** `AD` card also appears naturally on the default landing tab.
+
+### Added — Real Session-Guarded Hero Visit Counter Pill (`App.jsx`)
+- Added `sessionStorage`-guarded visit counting via **Abacus** (`https://abacus.jasoncameron.dev/hit/developrkit-app/visits` once per session, `/get/` on reloads) inside [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx), rendering a crisp `Eye` + `tabular-nums` views pill right next to the Hero badge strip with silent fallback when offline or blocked.
+
+### Updated — Warm Yellow/Amber AD Highlight & EveryToolHub Branded Cards (`NativeSponsorCard.jsx` / `SponsorStrip.jsx`)
+- Activated **EveryToolHub** (`https://everytoolhub.netlify.app`) inside [src/data/sponsors.js](file:///d:/projects/developrkit/src/data/sponsors.js) for both `SPONSOR_SLOTS[0]` and `IN_GRID_SPONSOR` with `logoUrl` favicon + `#4F46E5` fallback accent, and replaced placeholder `"Your Brand Here"` copy with `"Headline Sponsor Slot"`.
+- Styled both [src/components/NativeSponsorCard.jsx](file:///d:/projects/developrkit/src/components/NativeSponsorCard.jsx) and active Bento tiles in [src/components/SponsorStrip.jsx](file:///d:/projects/developrkit/src/components/SponsorStrip.jsx) with warm yellow/amber highlight borders & soft cream/amber tint (matching EveryIcon's `AD` tile with top-left `AD` pill, top-right `↗`, centered white rounded icon box, bold title & 1-line description).
+
+### Added — Shareable Starter Kit Links (`?kit=`) & 1-Line Terminal Bootstrapper
+- Added UTF-8 safe base64url encode/decode helpers and `?kit=` URL hydration in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx): on mount, detects `?kit=`, dynamically loads matching theme (`themes.js`), font pairing (`FontPairingsGallery.jsx`), palette, and AI skills (`agentSkills.js`), hydrates `starterKit`, opens `StarterKitDrawer` automatically, fires `"Loaded shared Starter Kit!"`, and exposes `getShareableKitUrl()`.
+- Updated [src/components/StarterKitDrawer.jsx](file:///d:/projects/developrkit/src/components/StarterKitDrawer.jsx) with a **Copy Share Link (`?kit=`)** button plus a **Copy Terminal Bootstrapper** control (with `.cursor/skills` | `.agent/skills` | `.claude/skills` target selector) generating a one-paste heredoc command to create `DESIGN.md`, `tokens.css`, and pinned `SKILL.md` files.
+- Verified with `npm run build`: `2237` modules transformed cleanly with zero errors or warnings (`dist/assets/index-WysgCiq_.js` at `317.58 kB`, built in `3.10s`).
+
+### Added — OG Image (1200×630) & Favicon Maker (`Tools` Tab — Tool 10)
+- Built lazy-loaded [src/components/tools/OgFaviconMaker.jsx](file:///d:/projects/developrkit/src/components/tools/OgFaviconMaker.jsx) and wired it into [src/galleries/ToolsGallery.jsx](file:///d:/projects/developrkit/src/galleries/ToolsGallery.jsx) (`10` browser-local utilities total):
+  - **Mode A (`1200×630` OG Image Maker):** Renders live on an HTML5 `<canvas>` at `1200×630` with Title, Tagline, Badge/Domain pill, Mark/Emoji, 5 presets (*Dark Grid*, *Indigo Aurora*, *Warm Paper*, *Emerald Glow*, *Minimal Slate*), custom accent color picker, `Left | Centered` alignment toggle, **Download PNG (1200×630)**, and **Copy `<meta>` Tags**.
+  - **Mode B (Instant Favicon Maker):** Configures 1–2 letters or emoji, background & text colors, `Square | Rounded | Circle` corner radius, live simulated browser tab + `16×16`, `32×32`, and `64×64` previews, **Download `.svg`**, **Download `32px` PNG**, and **Copy `<link>` HTML**.
+- Updated [src/components/CommandSearch.jsx](file:///d:/projects/developrkit/src/components/CommandSearch.jsx) and [src/data/tabs.js](file:///d:/projects/developrkit/src/data/tabs.js) so searching `"og"`, `"opengraph"`, `"social"`, or `"favicon"` jumps straight to the `Tools` tab and selects the matching mode.
+- Verified with `npm run build`: `2237` modules transformed cleanly with zero errors or warnings (`dist/assets/OgFaviconMaker-CL-DqFvl.js` at `24.27 kB` and `dist/assets/index-C_MfCFm2.js` at `311.29 kB`, built in `5.65s`).
+
+### Added — Live GitHub Star Counter Badge (`Navbar.jsx`)
+- Added a `sessionStorage`-cached (15-minute TTL) fetch against `https://api.github.com/repos/frenzyfox13/developrkit` in [src/components/Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx) to display the live `stargazers_count` badge right beside `Star` (`★ Star 1`), gracefully falling back to plain `Star` if offline or rate-limited.
+
+### Fixed — Mobile Icon Color & Size Filters Popover Cutoff (`SvgIconsGallery.jsx`)
+- Updated the **Preview & Export Settings** popover in [src/galleries/SvgIconsGallery.jsx](file:///d:/projects/developrkit/src/galleries/SvgIconsGallery.jsx) to render as a responsive bottom sheet on mobile (`fixed inset-x-4 bottom-4 z-50`) with a subtle tap-to-close backdrop and `×` close button while preserving the `right-0` anchored popover on tablet/desktop (`sm:` and above), preventing left-edge viewport clipping on narrow phones.
+
+### Updated — `README.md` for DeveloprKit v1.1 Launch
+- Rewrote [README.md](file:///d:/projects/developrkit/README.md) with top **Live Demo**, **`llms.txt`**, and **Buy Me a Coffee** links, the full v1.1 feature summary (1,000+ Color Palettes, Font Pairings, 30,000+ Iconify Icons & SVGL Brand Logos, 18 Tailwind UI Blocks, 18 Starter Themes, 10 AI Skills + CLI installer, My Starter Kit drawer, 9 Browser-Local Tools, 35-Site Directory, and 12h Live Design Radar), local setup instructions, [CONTRIBUTING.md](file:///d:/projects/developrkit/CONTRIBUTING.md) link, Sponsor/Support info, and Open-Source Credits.
+
 ### Added — GitHub `FUNDING.yml`, Navbar Support Link & 45s Support Reminder Card
 - Created [.github/FUNDING.yml](file:///d:/projects/developrkit/.github/FUNDING.yml) (`buy_me_a_coffee: keval13`) to enable the native GitHub Sponsor button.
 - Exported `SUPPORT_LINKS` (`https://buymeacoffee.com/keval13` and `https://github.com/frenzyfox13/developrkit`) from [src/data/sponsors.js](file:///d:/projects/developrkit/src/data/sponsors.js).

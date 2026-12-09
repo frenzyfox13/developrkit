@@ -6,12 +6,14 @@
 //   3. Mesh Gradient & Pattern Studio (Mesh + SVG Noise / CSS Patterns)
 //   4. SVG Wave & Section Divider Generator (1–3 smooth cubic-bezier layers)
 //   5–9. DevUtilities (CSS clamp, Cubic-Bezier, JSON/TS, Regex, JWT)
+//   10. OgFaviconMaker (1200x630 OG Image + Favicon Maker)
 // Add new sub-tools cleanly to SUB_TOOLS below.
 // ============================================================================
 
 import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 
 const DevUtilities = lazy(() => import('../components/tools/DevUtilities'));
+const OgFaviconMaker = lazy(() => import('../components/tools/OgFaviconMaker'));
 import {
   Wrench,
   Copy,
@@ -39,6 +41,7 @@ const SUB_TOOLS = [
   { id: 'json', label: 'JSON & TS' },
   { id: 'regex', label: 'Regex Tester' },
   { id: 'jwt', label: 'JWT Decoder' },
+  { id: 'og', label: 'OG & Favicon' },
 ];
 
 const MESH_PRESETS = [
@@ -582,6 +585,7 @@ export default function ToolsGallery({
   const [waveAmplitude, setWaveAmplitude] = useState(58);
   const [waveFlip, setWaveFlip] = useState('bottom'); // 'bottom' | 'top'
   const [waveSeed, setWaveSeed] = useState(3);
+  const [ogModeSeed, setOgModeSeed] = useState('og');
 
   useEffect(() => {
     const q = initialSearchSeed?.query?.toLowerCase() || '';
@@ -608,6 +612,14 @@ export default function ToolsGallery({
       setActiveTool('regex');
     } else if (q.includes('jwt') || q.includes('token')) {
       setActiveTool('jwt');
+    } else if (
+      q.includes('favicon') ||
+      q.includes('opengraph') ||
+      q.includes('social') ||
+      q.includes('og')
+    ) {
+      setActiveTool('og');
+      setOgModeSeed(q.includes('favicon') ? 'favicon' : 'og');
     } else if (q.includes('shade') || q.includes('oklch')) {
       setActiveTool('shades');
     }
@@ -953,7 +965,7 @@ export default function ToolsGallery({
               Color, SVG &amp; Dev Utilities Studio
             </h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              9 browser-local frontend, color &amp; developer utilities with zero backend calls.
+              10 browser-local frontend, color &amp; developer utilities with zero backend calls.
             </p>
           </div>
         </div>
@@ -970,7 +982,7 @@ export default function ToolsGallery({
               role="tab"
               aria-selected={activeTool === tool.id}
               onClick={() => setActiveTool(tool.id)}
-              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+              className={`inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-xs font-medium transition-colors ${
                 activeTool === tool.id
                   ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
                   : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
@@ -1940,6 +1952,26 @@ export default function ToolsGallery({
             copyText={copyText}
             copiedKey={copiedKey}
             notify={notify}
+          />
+        </Suspense>
+      )}
+
+      {/* ====================================================================
+          TOOL 10: OG Image (1200x630) & Favicon Maker
+         ==================================================================== */}
+      {activeTool === 'og' && (
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+              Loading OG &amp; Favicon studio...
+            </div>
+          }
+        >
+          <OgFaviconMaker
+            copyText={copyText}
+            copiedKey={copiedKey}
+            notify={notify}
+            initialMode={ogModeSeed}
           />
         </Suspense>
       )}

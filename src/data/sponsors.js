@@ -22,8 +22,8 @@ export const SPONSOR_CONTACT = {
 
 export const HEADLINE_SPONSOR = {
   active: false,
-  name: 'Your Brand Here',
-  tagline: 'Headline "Powered by" slot — featured at the top of DeveloprKit',
+  name: 'Headline Sponsor Slot',
+  tagline: 'Feature your brand above the fold across every tab',
   url: '#sponsor',
   badge: 'Headline Slot',
 };
@@ -31,11 +31,14 @@ export const HEADLINE_SPONSOR = {
 export const SPONSOR_SLOTS = [
   {
     id: 'bento-1',
-    available: true,
-    name: 'Open Sponsor Slot',
-    tagline: 'Open Sponsor Slot — Reach devs & UI builders',
-    shortCode: '01',
-    url: '#sponsor',
+    available: false,
+    name: 'EveryToolHub',
+    tagline: 'All-in-one free online tools for everyday workflows',
+    shortCode: 'ET',
+    logoUrl:
+      'https://www.google.com/s2/favicons?domain=everytoolhub.netlify.app&sz=64',
+    accentBg: '#4F46E5',
+    url: 'https://everytoolhub.netlify.app',
   },
   {
     id: 'bento-2',
@@ -64,11 +67,16 @@ export const SPONSOR_SLOTS = [
 ];
 
 export const IN_GRID_SPONSOR = {
-  available: true,
+  available: false,
   badge: 'AD',
-  title: 'Your Product Here',
-  description: 'Native card inside Icons & Directory grids — From $29/mo',
-  url: '#sponsor',
+  title: 'EveryToolHub',
+  description: 'All-in-one free browser tools for everyday & dev workflows.',
+  tag: 'Featured Partner',
+  shortCode: 'ET',
+  logoUrl:
+    'https://www.google.com/s2/favicons?domain=everytoolhub.netlify.app&sz=64',
+  accentBg: '#4F46E5',
+  url: 'https://everytoolhub.netlify.app',
 };
 
 export const SPONSOR_PLACEMENTS = [

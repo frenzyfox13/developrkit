@@ -782,13 +782,13 @@ export default function SvgIconsGallery({
                   type="button"
                   onClick={() => setIsFiltersOpen((prev) => !prev)}
                   aria-expanded={isFiltersOpen}
-                  className="inline-flex h-9 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+                  className="inline-flex h-9 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
                 >
-                  <SlidersHorizontal className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
+                  <SlidersHorizontal className="h-3.5 w-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
                   <span>Filters</span>
                   {iconColor === 'currentColor' ? (
                     <span
-                      className="h-3.5 w-3.5 rounded-full border border-zinc-300 dark:border-zinc-600"
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-zinc-300 dark:border-zinc-600"
                       style={{
                         background:
                           'linear-gradient(135deg, #18181b 50%, #ffffff 50%)',
@@ -797,7 +797,7 @@ export default function SvgIconsGallery({
                     />
                   ) : (
                     <span
-                      className="h-3.5 w-3.5 rounded-full border border-black/15 dark:border-white/20"
+                      className="h-3.5 w-3.5 shrink-0 rounded-full border border-black/15 dark:border-white/20"
                       style={{ backgroundColor: iconColor }}
                       title={iconColor}
                     />
@@ -808,108 +808,128 @@ export default function SvgIconsGallery({
                 </button>
 
                 {isFiltersOpen && (
-                  <div className="absolute right-0 top-11 z-40 w-72 rounded-xl border border-zinc-200 bg-white p-4 shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
-                    <div className="flex items-center justify-between">
-                      <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                        Preview &amp; Export Settings
-                      </span>
-                      <button
-                        type="button"
-                        onClick={resetPreviewControls}
-                        className="inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[11px] font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-                      >
-                        <RotateCcw className="h-3 w-3" />
-                        <span>Reset</span>
-                      </button>
-                    </div>
+                  <>
+                    {/* Mobile-only backdrop for clean sheet dismissal */}
+                    <div
+                      className="fixed inset-0 z-40 bg-zinc-950/40 backdrop-blur-[1px] sm:hidden"
+                      onClick={() => setIsFiltersOpen(false)}
+                      aria-hidden="true"
+                    />
 
-                    {/* Color Swatches + Custom Color Picker */}
-                    <div className="mt-3.5">
-                      <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                        <span>Icon Color</span>
-                        <span className="font-mono">{iconColor}</span>
-                      </div>
-
-                      <div className="mt-2 flex flex-wrap items-center gap-2">
-                        {COLOR_SWATCHES.map((swatch) => {
-                          const isSelected =
-                            iconColor.toLowerCase() ===
-                            swatch.value.toLowerCase();
-                          const isCurrent = swatch.value === 'currentColor';
-
-                          return (
-                            <button
-                              key={swatch.value}
-                              type="button"
-                              onClick={() => setIconColor(swatch.value)}
-                              title={swatch.label}
-                              aria-label={swatch.label}
-                              className={`h-6 w-6 rounded-full border transition-transform hover:scale-110 ${
-                                isSelected
-                                  ? 'ring-2 ring-zinc-900 ring-offset-2 dark:ring-zinc-100 dark:ring-offset-zinc-950'
-                                  : 'border-zinc-300 dark:border-zinc-700'
-                              }`}
-                              style={
-                                isCurrent
-                                  ? {
-                                      background:
-                                        'linear-gradient(135deg, #18181b 50%, #ffffff 50%)',
-                                    }
-                                  : { backgroundColor: swatch.value }
-                              }
-                            />
-                          );
-                        })}
-
-                        {/* Custom Hex Color Picker */}
-                        <label
-                          className="relative flex h-6 w-6 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-zinc-400 text-[10px] font-bold text-zinc-600 transition-transform hover:scale-110 dark:border-zinc-600 dark:text-zinc-300"
-                          title="Pick custom hex color"
-                        >
-                          <span>+</span>
-                          <input
-                            type="color"
-                            value={
-                              iconColor === 'currentColor'
-                                ? '#6366F1'
-                                : iconColor
-                            }
-                            onChange={(event) =>
-                              setIconColor(event.target.value.toUpperCase())
-                            }
-                            className="absolute inset-0 cursor-pointer opacity-0"
-                            aria-label="Custom icon color picker"
-                          />
-                        </label>
-                      </div>
-                    </div>
-
-                    {/* Icon Size Slider (16px to 64px) */}
-                    <div className="mt-4 border-t border-zinc-100 pt-3.5 dark:border-zinc-900">
-                      <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
-                        <span>Icon Size</span>
-                        <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
-                          {iconSize}px
+                    {/* Centered bottom sheet on mobile (< 640px), anchored popover on sm+ */}
+                    <div className="fixed inset-x-4 bottom-4 z-50 rounded-2xl border border-zinc-200 bg-white p-4 shadow-2xl sm:absolute sm:inset-auto sm:right-0 sm:top-11 sm:z-40 sm:w-72 sm:rounded-xl sm:shadow-xl dark:border-zinc-800 dark:bg-zinc-950">
+                      <div className="flex items-center justify-between gap-2">
+                        <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                          Preview &amp; Export Settings
                         </span>
+                        <div className="flex items-center gap-1.5">
+                          <button
+                            type="button"
+                            onClick={resetPreviewControls}
+                            className="inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded px-1.5 text-[11px] font-medium text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          >
+                            <RotateCcw className="h-3 w-3 shrink-0" />
+                            <span>Reset</span>
+                          </button>
+                          <button
+                            type="button"
+                            onClick={() => setIsFiltersOpen(false)}
+                            aria-label="Close settings"
+                            className="inline-flex h-6 w-6 shrink-0 items-center justify-center rounded border border-zinc-200 text-zinc-500 hover:bg-zinc-100 hover:text-zinc-900 sm:hidden dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                          >
+                            <X className="h-3.5 w-3.5" />
+                          </button>
+                        </div>
                       </div>
-                      <input
-                        type="range"
-                        min={16}
-                        max={64}
-                        step={2}
-                        value={iconSize}
-                        onChange={(event) =>
-                          setIconSize(Number(event.target.value))
-                        }
-                        className="mt-2 w-full accent-zinc-900 dark:accent-zinc-100"
-                      />
-                      <div className="mt-1 flex justify-between font-mono text-[10px] text-zinc-400">
-                        <span>16px</span>
-                        <span>26px</span>
-                        <span>64px</span>
+
+                      {/* Color Swatches + Custom Color Picker */}
+                      <div className="mt-3.5">
+                        <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span>Icon Color</span>
+                          <span className="font-mono">{iconColor}</span>
+                        </div>
+
+                        <div className="mt-2 flex flex-wrap items-center gap-2">
+                          {COLOR_SWATCHES.map((swatch) => {
+                            const isSelected =
+                              iconColor.toLowerCase() ===
+                              swatch.value.toLowerCase();
+                            const isCurrent = swatch.value === 'currentColor';
+
+                            return (
+                              <button
+                                key={swatch.value}
+                                type="button"
+                                onClick={() => setIconColor(swatch.value)}
+                                title={swatch.label}
+                                aria-label={swatch.label}
+                                className={`h-7 w-7 rounded-full border transition-transform hover:scale-110 sm:h-6 sm:w-6 ${
+                                  isSelected
+                                    ? 'ring-2 ring-zinc-900 ring-offset-2 dark:ring-zinc-100 dark:ring-offset-zinc-950'
+                                    : 'border-zinc-300 dark:border-zinc-700'
+                                }`}
+                                style={
+                                  isCurrent
+                                    ? {
+                                        background:
+                                          'linear-gradient(135deg, #18181b 50%, #ffffff 50%)',
+                                      }
+                                    : { backgroundColor: swatch.value }
+                                }
+                              />
+                            );
+                          })}
+
+                          {/* Custom Hex Color Picker */}
+                          <label
+                            className="relative flex h-7 w-7 cursor-pointer items-center justify-center overflow-hidden rounded-full border border-dashed border-zinc-400 text-[10px] font-bold text-zinc-600 transition-transform hover:scale-110 sm:h-6 sm:w-6 dark:border-zinc-600 dark:text-zinc-300"
+                            title="Pick custom hex color"
+                          >
+                            <span>+</span>
+                            <input
+                              type="color"
+                              value={
+                                iconColor === 'currentColor'
+                                  ? '#6366F1'
+                                  : iconColor
+                              }
+                              onChange={(event) =>
+                                setIconColor(event.target.value.toUpperCase())
+                              }
+                              className="absolute inset-0 cursor-pointer opacity-0"
+                              aria-label="Custom icon color picker"
+                            />
+                          </label>
+                        </div>
+                      </div>
+
+                      {/* Icon Size Slider (16px to 64px) */}
+                      <div className="mt-4 border-t border-zinc-100 pt-3.5 dark:border-zinc-900">
+                        <div className="flex items-center justify-between text-[11px] text-zinc-500 dark:text-zinc-400">
+                          <span>Icon Size</span>
+                          <span className="font-mono font-medium text-zinc-900 dark:text-zinc-100">
+                            {iconSize}px
+                          </span>
+                        </div>
+                        <input
+                          type="range"
+                          min={16}
+                          max={64}
+                          step={2}
+                          value={iconSize}
+                          onChange={(event) =>
+                            setIconSize(Number(event.target.value))
+                          }
+                          className="mt-2 w-full accent-zinc-900 dark:accent-zinc-100"
+                        />
+                        <div className="mt-1 flex justify-between font-mono text-[10px] text-zinc-400">
+                          <span>16px</span>
+                          <span>26px</span>
+                          <span>64px</span>
+                        </div>
                       </div>
                     </div>
-                  </div>
+                  </>
                 )}
               </div>
             </div>

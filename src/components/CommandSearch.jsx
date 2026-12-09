@@ -244,6 +244,18 @@ export default function CommandSearch({
         subtitle: 'Decode JWT header, payload, iat/exp timestamps locally in your browser.',
         searchValue: 'jwt',
       },
+      {
+        id: 'tool-og',
+        title: 'OG Image (1200×630) & Social Card Maker',
+        subtitle: 'Design 1200×630 OpenGraph / Twitter cards on canvas and export PNG + <meta> tags.',
+        searchValue: 'og opengraph social',
+      },
+      {
+        id: 'tool-favicon',
+        title: 'Instant Favicon Maker',
+        subtitle: 'Create SVG and 32×32 PNG favicons with live 16px/32px/64px previews.',
+        searchValue: 'favicon',
+      },
     ].forEach((tool) => {
       if (`${tool.title} ${tool.subtitle}`.toLowerCase().includes(clean)) {
         results.push({

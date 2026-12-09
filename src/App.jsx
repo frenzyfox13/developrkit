@@ -19,6 +19,7 @@ import {
   Compass,
   Wrench,
   Bot,
+  Eye,
 } from 'lucide-react';
 
 import Navbar from './components/Navbar.jsx';
@@ -50,6 +51,9 @@ const ToolsGallery = lazy(() => import('./galleries/ToolsGallery.jsx'));
 
 const THEME_STORAGE_KEY = 'developrkit-theme';
 const STARTER_KIT_STORAGE_KEY = 'developrkit_starter_kit';
+const VISIT_SESSION_KEY = 'developrkit_visit_session_v1';
+const ABACUS_HIT_URL = 'https://abacus.jasoncameron.dev/hit/developrkit-app/visits';
+const ABACUS_GET_URL = 'https://abacus.jasoncameron.dev/get/developrkit-app/visits';
 const EMPTY_STARTER_KIT = {
   theme: null,
   palette: null,
@@ -57,6 +61,31 @@ const EMPTY_STARTER_KIT = {
   icons: [],
   skills: [],
 };
+
+// UTF-8 safe base64url helpers for ?kit= shareable Starter Kit links
+function encodeKitBase64Url(payload) {
+  const json = JSON.stringify(payload);
+  const bytes = new TextEncoder().encode(json);
+  let binary = '';
+  bytes.forEach((b) => {
+    binary += String.fromCharCode(b);
+  });
+  return btoa(binary)
+    .replace(/\+/g, '-')
+    .replace(/\//g, '_')
+    .replace(/=+$/, '');
+}
+
+function decodeKitBase64Url(encoded) {
+  const normalized = String(encoded).replace(/-/g, '+').replace(/_/g, '/');
+  const padded = normalized.padEnd(
+    normalized.length + ((4 - (normalized.length % 4)) % 4),
+    '='
+  );
+  const binary = atob(padded);
+  const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
+  return JSON.parse(new TextDecoder().decode(bytes));
+}
 
 // Map each tab ID to a crisp Lucide icon for the horizontal tab bar
 const TAB_ICONS = {
@@ -116,6 +145,49 @@ export default function App() {
   const [isSponsorOpen, setIsSponsorOpen] = useState(false);
   const [isAiDocsOpen, setIsAiDocsOpen] = useState(false);
   const [isStarterKitOpen, setIsStarterKitOpen] = useState(false);
+  const [visitCount, setVisitCount] = useState(() => {
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(VISIT_SESSION_KEY) || 'null');
+      return typeof saved?.count === 'number' ? saved.count : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Track 1 real visit per browser session via Abacus (zero signup / CORS JSON)
+  useEffect(() => {
+    let alreadyCounted = false;
+    try {
+      const saved = JSON.parse(sessionStorage.getItem(VISIT_SESSION_KEY) || 'null');
+      alreadyCounted = Boolean(saved?.counted);
+    } catch {
+      // Ignore storage errors
+    }
+
+    const controller = new AbortController();
+    const endpoint = alreadyCounted ? ABACUS_GET_URL : ABACUS_HIT_URL;
+
+    fetch(endpoint, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : null))
+      .then((data) => {
+        if (typeof data?.value === 'number') {
+          setVisitCount(data.value);
+          try {
+            sessionStorage.setItem(
+              VISIT_SESSION_KEY,
+              JSON.stringify({ count: data.value, counted: true })
+            );
+          } catch {
+            // Ignore storage quota errors
+          }
+        }
+      })
+      .catch(() => {
+        // Silent fallback when offline or blocked by ad blockers
+      });
+
+    return () => controller.abort();
+  }, []);
 
   // --------------------------------------------------------------------------
   // My Starter Kit State (persisted in localStorage)
@@ -147,12 +219,23 @@ export default function App() {
     }
   }, [starterKit]);
 
-  // Keep URL query param (?tab=<id>) cleanly synced without page reload
+  // Keep URL query param (?tab=<id>) cleanly synced without overwriting ?kit=
+  const initialKitParamRef = useRef(
+    (() => {
+      try {
+        return new URLSearchParams(window.location.search).get('kit') || '';
+      } catch {
+        return '';
+      }
+    })()
+  );
+
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
       if (url.searchParams.get('tab') !== activeTab) {
-        window.history.replaceState(null, '', `?tab=${activeTab}`);
+        url.searchParams.set('tab', activeTab);
+        window.history.replaceState(null, '', `${url.pathname}${url.search}`);
       }
     } catch {
       // Ignore history API restrictions
@@ -353,6 +436,172 @@ export default function App() {
     showToast('Cleared your Starter Kit.');
   }, [showToast]);
 
+  // Hydrate Starter Kit automatically if ?kit=<base64url> is present on mount
+  useEffect(() => {
+    const rawKit = initialKitParamRef.current;
+    if (!rawKit) return undefined;
+
+    let cancelled = false;
+    (async () => {
+      try {
+        const decoded = decodeKitBase64Url(rawKit);
+        if (!decoded || typeof decoded !== 'object') return;
+
+        const [themesMod, skillsMod, fontsMod] = await Promise.all([
+          import('./data/themes.js'),
+          import('./data/agentSkills.js'),
+          import('./galleries/FontPairingsGallery.jsx'),
+        ]);
+
+        if (cancelled) return;
+
+        const themesList = themesMod.STARTER_THEMES || [];
+        const skillsList = skillsMod.AGENT_SKILLS || [];
+        const fontsList = fontsMod.STARTER_PAIRINGS || [];
+
+        const matchedTheme = decoded.t
+          ? themesList.find(
+              (th) => th.id === decoded.t || th.slug === decoded.t
+            )
+          : null;
+
+        const matchedPalette =
+          decoded.p &&
+          typeof decoded.p === 'object' &&
+          Array.isArray(decoded.p.colors) &&
+          decoded.p.colors.length > 0
+            ? {
+                id: decoded.p.id || 'shared-palette',
+                name: decoded.p.name || 'Shared Palette',
+                colors: decoded.p.colors,
+              }
+            : null;
+
+        let matchedFont = null;
+        if (decoded.f) {
+          if (typeof decoded.f === 'object' && decoded.f.heading) {
+            matchedFont = {
+              id: decoded.f.id || decoded.f.heading.toLowerCase(),
+              heading: decoded.f.heading,
+              body: decoded.f.body || 'Inter',
+              headingFallback: decoded.f.headingFallback || 'sans-serif',
+              bodyFallback: decoded.f.bodyFallback || 'sans-serif',
+              headingWeights: decoded.f.headingWeights,
+              bodyWeights: decoded.f.bodyWeights,
+              vibe: decoded.f.vibe || 'Custom',
+            };
+          } else {
+            const key = String(decoded.f).toLowerCase();
+            const foundFont = fontsList.find(
+              (pair) =>
+                pair.id === decoded.f ||
+                pair.heading.toLowerCase() === key ||
+                `${pair.heading} + ${pair.body}`.toLowerCase() === key
+            );
+            matchedFont = foundFont
+              ? {
+                  id: foundFont.id,
+                  heading: foundFont.heading,
+                  body: foundFont.body,
+                  headingFallback: foundFont.headingFallback,
+                  bodyFallback: foundFont.bodyFallback,
+                  headingWeights: foundFont.headingWeights,
+                  bodyWeights: foundFont.bodyWeights,
+                  vibe: foundFont.vibe,
+                }
+              : {
+                  id: String(decoded.f),
+                  heading: String(decoded.f),
+                  body: 'Inter',
+                  headingFallback: 'sans-serif',
+                  bodyFallback: 'sans-serif',
+                  vibe: 'Shared',
+                };
+          }
+        }
+
+        const matchedSkills = Array.isArray(decoded.s)
+          ? skillsList
+              .filter((sk) => decoded.s.includes(sk.id))
+              .map((sk) => ({
+                id: sk.id,
+                name: sk.name,
+                category: sk.category,
+                summary: sk.summary,
+                skillMd: sk.skillMd,
+              }))
+          : [];
+
+        if (
+          matchedTheme ||
+          matchedPalette ||
+          matchedFont ||
+          matchedSkills.length > 0
+        ) {
+          setStarterKit((prev) => ({
+            theme: matchedTheme
+              ? {
+                  id: matchedTheme.id,
+                  slug: matchedTheme.slug,
+                  name: matchedTheme.name,
+                  category: matchedTheme.category,
+                  mode: matchedTheme.mode,
+                  colors: matchedTheme.colors,
+                  fonts: matchedTheme.fonts,
+                  radius: matchedTheme.radius,
+                  rules: matchedTheme.rules,
+                  skillMd: matchedTheme.skillMd,
+                }
+              : null,
+            palette: matchedPalette,
+            font: matchedFont,
+            icons: Array.isArray(prev.icons) ? prev.icons : [],
+            skills: matchedSkills,
+          }));
+          setIsStarterKitOpen(true);
+          showToast('Loaded shared Starter Kit!');
+        }
+
+        try {
+          const url = new URL(window.location.href);
+          url.searchParams.delete('kit');
+          window.history.replaceState(
+            null,
+            '',
+            `${url.pathname}${url.search}`
+          );
+        } catch {
+          // Ignore history API restrictions
+        }
+      } catch {
+        // Ignore malformed ?kit= payloads safely
+      }
+    })();
+
+    return () => {
+      cancelled = true;
+    };
+  }, [showToast]);
+
+  const getShareableKitUrl = useCallback(() => {
+    const payload = {
+      t: starterKit.theme?.id || null,
+      p: starterKit.palette
+        ? {
+            id: starterKit.palette.id,
+            name: starterKit.palette.name,
+            colors: starterKit.palette.colors,
+          }
+        : null,
+      f: starterKit.font
+        ? starterKit.font.id || starterKit.font.heading
+        : null,
+      s: (starterKit.skills || []).map((sk) => sk.id),
+    };
+    const encoded = encodeKitBase64Url(payload);
+    return `${window.location.origin}/?kit=${encoded}`;
+  }, [starterKit]);
+
   const kitCount =
     (starterKit.theme ? 1 : 0) +
     (starterKit.palette ? 1 : 0) +
@@ -394,12 +643,25 @@ export default function App() {
            ------------------------------------------------------------------ */}
         <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6 sm:pt-10">
           <div className="max-w-3xl">
-            <div className="inline-flex items-center gap-2 rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-              <span>100% browser-only</span>
-              <span className="text-zinc-300 dark:text-zinc-700">/</span>
-              <span>Zero login</span>
-              <span className="text-zinc-300 dark:text-zinc-700">/</span>
-              <span>MIT Open Source</span>
+            <div className="flex flex-wrap items-center gap-2">
+              <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                <span>100% browser-only</span>
+                <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                <span>Zero login</span>
+                <span className="text-zinc-300 dark:text-zinc-700">/</span>
+                <span>MIT Open Source</span>
+              </div>
+
+              {visitCount !== null && (
+                <div
+                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                  title="Total sessions recorded across DeveloprKit"
+                >
+                  <Eye className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
+                  <span>{visitCount.toLocaleString()}</span>
+                  <span className="font-sans">views</span>
+                </div>
+              )}
             </div>
 
             <h1 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100">
@@ -467,6 +729,7 @@ export default function App() {
                 onShowToast={showToast}
                 starterKit={starterKit}
                 onPinPalette={pinPalette}
+                onOpenSponsor={() => setIsSponsorOpen(true)}
                 initialSearchSeed={
                   tabSearchSeed.tab === 'palettes' ? tabSearchSeed : null
                 }
@@ -620,6 +883,7 @@ export default function App() {
         onRemoveIcon={(icon) => toggleKitIcon(icon)}
         onRemoveSkill={(skill) => toggleKitSkill(skill)}
         onClearKit={clearKit}
+        onGetShareUrl={getShareableKitUrl}
         onNavigateTab={(tabId) => setActiveTab(tabId)}
         showToast={showToast}
       />
