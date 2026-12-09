@@ -14,9 +14,10 @@ Before reading application code, planning changes, or touching any files, ALWAYS
 
 ---
 
-## 2. Backup Before Editing Major UI Files (Mandatory)
+## 2. Backup Before Editing Major UI Files (Mandatory — Keep 2–3 Max)
 Before making major changes to any working screen, gallery, layout, or core UI component:
 - Copy the current working file into `.ai-memory/backups/` (for example, `.ai-memory/backups/Navbar.jsx.bak.md` or a dated backup copy) before applying edits.
+- Keep only the **2–3 most recent backups** (rotating older ones out, with a clean final snapshot at night) so the folder never piles up.
 - Never overwrite a working component blindly when a small, surgical edit will do.
 
 ---

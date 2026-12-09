@@ -54,5 +54,29 @@ export const DIRECTORY_TABS = [
     sourceLabel: 'public/live-feed.json',
     keywords: ['radar', 'news', 'feed', 'codrops', 'css-tricks', 'github', 'trending'],
   },
+  {
+    id: 'directory',
+    label: 'Directory',
+    chunk: 'Chunk 7',
+    description: '35 curated design, UI component, icon, inspiration, and AI/MCP resource sites.',
+    sourceLabel: 'src/data/directorySites.js',
+    keywords: ['directory', 'sites', 'components', 'mcp', 'ai', 'inspiration', 'mobbin', '21st'],
+  },
+  {
+    id: 'skills',
+    label: 'AI Skills',
+    chunk: 'Skills',
+    description: '10 ready-made SKILL.md rules for Cursor, Claude Code, Antigravity & Codex + skill hubs.',
+    sourceLabel: 'src/data/agentSkills.js',
+    keywords: ['ai', 'skills', 'skill.md', 'cursor', 'claude', 'antigravity', 'codex', 'anti-slop', 'tailwind', 'bento', 'a11y'],
+  },
+  {
+    id: 'tools',
+    label: 'Tools',
+    chunk: 'Studio',
+    description: '9 browser-local studios: shades, WCAG contrast, mesh/waves, clamp(), bezier, JSON->TS, regex & JWT.',
+    sourceLabel: 'src/galleries/ToolsGallery.jsx',
+    keywords: ['tools', 'shade', 'tailwind', 'oklch', 'wcag', 'contrast', 'color', 'studio', 'mesh', 'gradient', 'pattern', 'wave', 'divider', 'clamp', 'bezier', 'easing', 'json', 'typescript', 'regex', 'jwt'],
+  },
 ];
 

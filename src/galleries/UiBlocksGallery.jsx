@@ -9,7 +9,7 @@
 // Add or customize blocks inside src/data/uiBlocks.js.
 // ============================================================================
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   Eye,
@@ -31,9 +31,16 @@ function buildBlockAiPrompt(block) {
   ].join('\n');
 }
 
-export default function UiBlocksGallery({ onShowToast }) {
+export default function UiBlocksGallery({ onShowToast, initialSearchSeed }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeCategory, setActiveCategory] = useState('All');
+
+  useEffect(() => {
+    if (initialSearchSeed?.query) {
+      setSearchQuery(initialSearchSeed.query);
+      setActiveCategory('All');
+    }
+  }, [initialSearchSeed]);
   const [codeViewIds, setCodeViewIds] = useState({});
   const [copiedKey, setCopiedKey] = useState('');
 

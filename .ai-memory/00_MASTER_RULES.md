@@ -36,8 +36,10 @@ These rules guide every change we make on **DeveloprKit** (Vite + React + Tailwi
 - Keep DeveloprKit **100% browser-only**: zero login, zero user database, zero backend servers.
 - Aim for instant page loads, crisp subtle `1px` borders, clean pagination or lazy loading for large galleries (1,000 palettes, 1,500+ icons), and lightweight assets.
 
-## 9. Markdown Backup Protocol
-- Before making major edits to a working UI component or gallery, save a backup copy inside `.ai-memory/backups/` first.
+## 9. Backup Protocol (Major Refactors Only — Max 2–3/Day)
+- ONLY create backup files inside `.ai-memory/backups/` before **major refactors or risky destructive edits** (at most **2–3 times per day**).
+- Do **NOT** create backups on routine feature chunks or small surgical edits—Git already tracks full file history.
+- Keep `.ai-memory/backups/` capped at the **2–3 most recent files** (rotating older copies out with one clean final snapshot at night if needed).
 
 ## 10. Strict Guidance Rule & Question-First Protocol
 - If the user asks "how to", "guide me", or includes a `?`, answer their question directly and clearly first—without running commands or editing files until they ask you to act.
@@ -57,4 +59,9 @@ These rules guide every change we make on **DeveloprKit** (Vite + React + Tailwi
 
 ## 14. End-of-Day Git Push Reminder
 - When wrapping up a work session, kindly remind the user to review their changes and push to GitHub when they are ready.
+
+## 15. Uniform Single-Line Buttons & Card Action Bars
+- Every Navbar action, filter pill, and card action button must use `whitespace-nowrap shrink-0` (with `shrink-0` on inner SVG icons) and explicit fixed heights (`h-9` for Navbar controls, `h-8` for card action footers & filter pills) so labels never wrap onto 2 lines or stretch unevenly.
+- Card action bars with 3+ controls must use an equal-column CSS Grid (`grid-cols-2` / `grid-cols-3` with `truncate`) or clean 2-row `h-8` bars rather than cramming long labels into one flex row.
+- Place card metadata pills (category / `+ Kit`) cleanly on their own top row above long names or slugs so titles never clip prematurely.
 

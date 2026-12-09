@@ -19,6 +19,7 @@ import {
   Sparkles,
   Check,
   Type as TypeIcon,
+  Plus,
 } from 'lucide-react';
 
 const GOOGLE_FONTS_BASE =
@@ -92,7 +93,7 @@ const FALLBACK_CATALOG = {
 // 16 Iconic Hand-Picked Starter Pairings
 // Add or adjust curated pairings here anytime.
 // ============================================================================
-const STARTER_PAIRINGS = [
+export const STARTER_PAIRINGS = [
   {
     id: 'starter-playfair-inter',
     heading: 'Playfair Display',
@@ -474,12 +475,24 @@ function buildAiPrompt(pairing) {
 // ============================================================================
 // Main Gallery Component
 // ============================================================================
-export default function FontPairingsGallery({ onShowToast }) {
+export default function FontPairingsGallery({
+  onShowToast,
+  initialSearchSeed,
+  starterKit,
+  onPinFont,
+}) {
   const [catalog, setCatalog] = useState(FALLBACK_CATALOG);
   const [isManifestReady, setIsManifestReady] = useState(false);
 
   const [shuffledPairings, setShuffledPairings] = useState([]);
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (initialSearchSeed?.query) {
+      setSearchQuery(initialSearchSeed.query);
+      setActiveVibe('All');
+    }
+  }, [initialSearchSeed]);
   const [activeVibe, setActiveVibe] = useState('All');
   const [previewText, setPreviewText] = useState('');
   const [copiedId, setCopiedId] = useState('');
@@ -728,6 +741,31 @@ export default function FontPairingsGallery({ onShowToast }) {
                     <span className="rounded border border-zinc-200 bg-zinc-50 px-2 py-0.5 font-mono text-[10px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
                       {pair.vibe}
                     </span>
+
+                    {onPinFont && (() => {
+                      const isPinned =
+                        starterKit?.font?.heading === pair.heading &&
+                        starterKit?.font?.body === pair.body;
+                      return (
+                        <button
+                          type="button"
+                          onClick={() => onPinFont(pair)}
+                          className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
+                            isPinned
+                              ? 'border-emerald-500/60 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100'
+                          }`}
+                          title={isPinned ? 'Remove from Starter Kit' : 'Pin font pairing to Starter Kit'}
+                        >
+                          {isPinned ? (
+                            <Check className="h-2.5 w-2.5" />
+                          ) : (
+                            <Plus className="h-2.5 w-2.5" />
+                          )}
+                          <span>{isPinned ? 'In Kit' : '+ Kit'}</span>
+                        </button>
+                      );
+                    })()}
                   </div>
                 </div>
 

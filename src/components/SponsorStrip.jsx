@@ -1,38 +1,31 @@
 // ============================================================================
 // SponsorStrip & Sponsor Info Modal — DeveloprKit
-// Renders a clean, JellyKit-style horizontal bar of 3 minimal sponsor cards
-// right below the hero, plus a "Book a Sponsor Slot" button that opens an
-// accessible information modal.
-// Replace entries in SPONSOR_SLOTS below when real sponsors join.
+// Renders a compact, collapsible JellyKit-style Bento sponsor strip + EveryIcon
+// dashed amber CTA tile, driven centrally by src/data/sponsors.js:
+//   - Top Bar: Headline "Powered by" slot + Collapse toggle + "Book a Sponsor Slot"
+//   - 4-col desktop / 2-col mobile Bento row + dashed amber "+ Your product here"
+//   - Sponsor Modal listing Headline Slot, Bento Tile & In-Grid Native AD
+//     with direct "DM on X" and "Copy Sponsor Email" buttons.
 // ============================================================================
 
-import { useEffect } from 'react';
-import { Sparkles, ArrowUpRight, X, Copy, CheckCircle2 } from 'lucide-react';
-
-// Edit these 3 slots to feature live sponsors (name, tagline, url, badge)
-const SPONSOR_SLOTS = [
-  {
-    id: 'slot-1',
-    name: 'Open Sponsor Slot',
-    tagline: 'Feature your dev tool, UI kit, or SaaS in front of builders.',
-    badge: 'Slot 01',
-  },
-  {
-    id: 'slot-2',
-    name: 'Open Sponsor Slot',
-    tagline: 'Zero trackers, static link, clean card right below the hero.',
-    badge: 'Slot 02',
-  },
-  {
-    id: 'slot-3',
-    name: 'Open Sponsor Slot',
-    tagline: 'Support free, zero-login browser tools for designers & devs.',
-    badge: 'Slot 03',
-  },
-];
-
-const SPONSOR_INQUIRY_TEMPLATE =
-  'Hi! I would like to book a homepage sponsor slot on DeveloprKit (https://github.com/frenzyfox13/developrkit).';
+import { useEffect, useState } from 'react';
+import {
+  Sparkles,
+  ArrowUpRight,
+  ArrowRight,
+  X,
+  Copy,
+  Check,
+  ChevronUp,
+  ChevronDown,
+  Mail,
+} from 'lucide-react';
+import {
+  SPONSOR_CONTACT,
+  HEADLINE_SPONSOR,
+  SPONSOR_SLOTS,
+  SPONSOR_PLACEMENTS,
+} from '../data/sponsors.js';
 
 export default function SponsorStrip({
   isModalOpen,
@@ -40,6 +33,9 @@ export default function SponsorStrip({
   onCloseModal,
   onShowToast,
 }) {
+  const [isCollapsed, setIsCollapsed] = useState(false);
+  const [copiedEmail, setCopiedEmail] = useState(false);
+
   // Close the modal cleanly when pressing Escape
   useEffect(() => {
     if (!isModalOpen) return undefined;
@@ -54,69 +50,166 @@ export default function SponsorStrip({
     return () => window.removeEventListener('keydown', handleKeyDown);
   }, [isModalOpen, onCloseModal]);
 
-  // Copies a short sponsor inquiry message to clipboard and fires Toast
-  const handleCopyInquiry = async () => {
+  const handleCopyEmail = async () => {
     try {
-      await navigator.clipboard.writeText(SPONSOR_INQUIRY_TEMPLATE);
-      onShowToast('Sponsor inquiry message copied to clipboard.');
+      await navigator.clipboard.writeText(SPONSOR_CONTACT.email);
+      setCopiedEmail(true);
+      if (onShowToast) {
+        onShowToast(`Copied ${SPONSOR_CONTACT.email} to clipboard.`);
+      }
+      setTimeout(() => setCopiedEmail(false), 1400);
     } catch {
-      onShowToast('Could not access clipboard — please copy manually.');
+      if (onShowToast) {
+        onShowToast('Clipboard unavailable — email: ' + SPONSOR_CONTACT.email);
+      }
     }
   };
 
   return (
     <>
       {/* --------------------------------------------------------------------
-          Horizontal Sponsor Strip
-          Subtle 1px borders keep focus on the tools while inviting sponsors.
+          Compact Collapsible Bento Sponsor Strip
          -------------------------------------------------------------------- */}
-      <section aria-label="Community sponsors" className="mx-auto max-w-6xl px-4 sm:px-6">
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-3 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-          <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-medium text-zinc-600 dark:text-zinc-400">
-              <Sparkles className="h-3.5 w-3.5 text-zinc-500 dark:text-zinc-400" />
-              <span>Supported by friendly developer tools</span>
-            </div>
-
-            <button
-              type="button"
-              onClick={onOpenModal}
-              className="inline-flex items-center gap-1 rounded-md border border-zinc-200 bg-white px-2.5 py-1 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-            >
-              <span>Book a Sponsor Slot</span>
-              <ArrowUpRight className="h-3 w-3" />
-            </button>
-          </div>
-
-          {/* 3 Minimal Placeholder Sponsor Cards */}
-          <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3">
-            {SPONSOR_SLOTS.map((slot) => (
+      <section
+        aria-label="Community sponsors"
+        className="mx-auto max-w-6xl px-4 sm:px-6"
+      >
+        <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-900/40">
+          {/* Top Bar: Headline "Powered by" Slot + Collapse + Book Button */}
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            {HEADLINE_SPONSOR.active ? (
+              <a
+                href={HEADLINE_SPONSOR.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="group flex min-w-0 items-center gap-2 text-xs"
+              >
+                <span className="inline-flex h-5 shrink-0 items-center whitespace-nowrap rounded border border-zinc-200 bg-white px-1.5 font-mono text-[10px] font-medium text-zinc-500 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">
+                  Powered by
+                </span>
+                <span className="shrink-0 font-semibold text-zinc-900 group-hover:underline dark:text-zinc-100">
+                  {HEADLINE_SPONSOR.name}
+                </span>
+                <span className="hidden truncate text-zinc-500 sm:inline dark:text-zinc-400">
+                  — {HEADLINE_SPONSOR.tagline}
+                </span>
+              </a>
+            ) : (
               <button
-                key={slot.id}
                 type="button"
                 onClick={onOpenModal}
-                className="group flex flex-col justify-between rounded-lg border border-dashed border-zinc-300 bg-white p-3 text-left transition-colors hover:border-zinc-400 hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-950/70 dark:hover:border-zinc-600 dark:hover:bg-zinc-900"
+                className="group flex min-w-0 items-center gap-2 text-left text-xs"
               >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {slot.name}
-                  </span>
-                  <span className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-                    {slot.badge}
-                  </span>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-                  {slot.tagline}
-                </p>
+                <span className="inline-flex h-5 shrink-0 items-center gap-1 whitespace-nowrap rounded border border-amber-300/80 bg-amber-50 px-1.5 font-mono text-[10px] font-medium text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300">
+                  <Sparkles className="h-2.5 w-2.5 shrink-0" />
+                  <span>Powered by</span>
+                </span>
+                <span className="shrink-0 font-semibold text-zinc-900 group-hover:underline dark:text-zinc-100">
+                  {HEADLINE_SPONSOR.name}
+                </span>
+                <span className="hidden truncate text-zinc-500 sm:inline dark:text-zinc-400">
+                  — {HEADLINE_SPONSOR.tagline}
+                </span>
               </button>
-            ))}
+            )}
+
+            <div className="flex shrink-0 items-center gap-1.5">
+              <button
+                type="button"
+                onClick={() => setIsCollapsed((prev) => !prev)}
+                aria-expanded={!isCollapsed}
+                className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2 text-[11px] font-medium text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+              >
+                {isCollapsed ? (
+                  <ChevronDown className="h-3 w-3 shrink-0" />
+                ) : (
+                  <ChevronUp className="h-3 w-3 shrink-0" />
+                )}
+                <span>{isCollapsed ? 'Show' : 'Hide'}</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={onOpenModal}
+                className="inline-flex h-7 shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-600 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              >
+                <span>Book a Sponsor Slot</span>
+                <ArrowUpRight className="h-3 w-3 shrink-0" />
+              </button>
+            </div>
           </div>
+
+          {/* 4-Slot Bento Row + Dashed Amber CTA Tile */}
+          {!isCollapsed && (
+            <div className="mt-2.5 grid grid-cols-2 gap-2 lg:grid-cols-5">
+              {SPONSOR_SLOTS.map((slot) => {
+                const tileContent = (
+                  <>
+                    <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-zinc-50 font-mono text-[10px] font-semibold text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300">
+                      {slot.shortCode}
+                    </span>
+
+                    <div className="min-w-0 flex-1">
+                      <div className="truncate text-[11px] font-semibold text-zinc-900 dark:text-zinc-100">
+                        {slot.name}
+                      </div>
+                      <div className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                        {slot.tagline}
+                      </div>
+                    </div>
+
+                    <ArrowRight className="h-3 w-3 shrink-0 text-zinc-400 transition-transform group-hover:translate-x-0.5 group-hover:text-zinc-700 dark:text-zinc-500 dark:group-hover:text-zinc-200" />
+                  </>
+                );
+
+                const tileClasses =
+                  'group flex min-w-0 items-center gap-2 rounded-lg border border-zinc-200 bg-white px-2.5 py-2 text-left transition-colors hover:border-zinc-300 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700 dark:hover:bg-zinc-900';
+
+                return slot.available ? (
+                  <button
+                    key={slot.id}
+                    type="button"
+                    onClick={onOpenModal}
+                    className={tileClasses}
+                  >
+                    {tileContent}
+                  </button>
+                ) : (
+                  <a
+                    key={slot.id}
+                    href={slot.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={tileClasses}
+                  >
+                    {tileContent}
+                  </a>
+                );
+              })}
+
+              {/* Dashed Amber CTA Tile (EveryIcon & JellyKit Inspired) */}
+              <button
+                type="button"
+                onClick={onOpenModal}
+                className="group col-span-2 flex min-w-0 items-center justify-between gap-2 rounded-lg border border-dashed border-amber-400/80 bg-amber-50/70 px-3 py-2 text-left transition-colors hover:border-amber-500 hover:bg-amber-50 lg:col-span-1 dark:border-amber-500/45 dark:bg-amber-950/20 dark:hover:border-amber-500/80 dark:hover:bg-amber-950/35"
+              >
+                <div className="min-w-0">
+                  <div className="truncate text-[11px] font-semibold text-amber-900 dark:text-amber-200">
+                    + Your product here
+                  </div>
+                  <div className="truncate font-mono text-[10px] text-amber-700 dark:text-amber-300/80">
+                    From {SPONSOR_CONTACT.startingPrice}
+                  </div>
+                </div>
+                <ArrowRight className="h-3.5 w-3.5 shrink-0 text-amber-700 transition-transform group-hover:translate-x-0.5 dark:text-amber-300" />
+              </button>
+            </div>
+          )}
         </div>
       </section>
 
       {/* --------------------------------------------------------------------
-          Sponsor Information Modal
-          Triggered by either "Sponsor" in Navbar or "Book a Sponsor Slot".
+          Sponsor Information Modal (3 Placements + Direct Contact)
          -------------------------------------------------------------------- */}
       {isModalOpen && (
         <div
@@ -132,61 +225,72 @@ export default function SponsorStrip({
           >
             <div className="flex items-start justify-between gap-3">
               <div>
+                <div className="inline-flex items-center gap-1.5 rounded-full border border-amber-300 bg-amber-50 px-2 py-0.5 font-mono text-[10px] font-semibold text-amber-800 dark:border-amber-700/60 dark:bg-amber-950/40 dark:text-amber-300">
+                  Starting from {SPONSOR_CONTACT.startingPrice}
+                </div>
                 <h2
                   id="sponsor-modal-title"
-                  className="text-base font-semibold text-zinc-900 dark:text-zinc-100"
+                  className="mt-2 text-base font-semibold text-zinc-900 dark:text-zinc-100"
                 >
                   Sponsor DeveloprKit
                 </h2>
                 <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
-                  Help keep this design directory 100% free and zero-login for everyone.
+                  Put your dev tool, UI kit, or SaaS in front of builders — zero trackers, clean static placements.
                 </p>
               </div>
               <button
                 type="button"
                 onClick={onCloseModal}
-                className="rounded-md border border-zinc-200 p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                className="shrink-0 rounded-md border border-zinc-200 p-1 text-zinc-500 transition-colors hover:bg-zinc-100 hover:text-zinc-900 dark:border-zinc-800 dark:text-zinc-400 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
                 aria-label="Close sponsor modal"
               >
                 <X className="h-4 w-4" />
               </button>
             </div>
 
-            {/* What a sponsor slot includes — edit perks here anytime */}
-            <ul className="mt-4 space-y-2 rounded-lg border border-zinc-200 bg-zinc-50/70 p-3.5 text-xs text-zinc-700 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-300">
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>Clean homepage placement right beneath the hero banner.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>Only 3 sponsor cards at a time so your product stands out.</span>
-              </li>
-              <li className="flex items-start gap-2">
-                <CheckCircle2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-emerald-600 dark:text-emerald-400" />
-                <span>Privacy-friendly direct link with zero ad scripts or popups.</span>
-              </li>
-            </ul>
+            {/* 3 Clear Placement Options */}
+            <div className="mt-4 space-y-2">
+              {SPONSOR_PLACEMENTS.map((item) => (
+                <div
+                  key={item.id}
+                  className="rounded-lg border border-zinc-200 bg-zinc-50/70 p-3 dark:border-zinc-800 dark:bg-zinc-900/50"
+                >
+                  <div className="text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    {item.name}
+                  </div>
+                  <p className="mt-0.5 text-[11px] leading-relaxed text-zinc-600 dark:text-zinc-400">
+                    {item.description}
+                  </p>
+                </div>
+              ))}
+            </div>
 
-            <div className="mt-4 flex flex-wrap items-center justify-end gap-2">
-              <button
-                type="button"
-                onClick={handleCopyInquiry}
-                className="inline-flex items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 py-2 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900"
-              >
-                <Copy className="h-3.5 w-3.5" />
-                <span>Copy Inquiry Note</span>
-              </button>
-
+            {/* Direct Contact Actions: DM on X + Copy Sponsor Email */}
+            <div className="mt-4 grid grid-cols-2 gap-2">
               <a
-                href="https://github.com/frenzyfox13/developrkit"
+                href={SPONSOR_CONTACT.xUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-zinc-900 px-3 py-2 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg bg-zinc-900 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
               >
-                <span>Open GitHub Repo</span>
-                <ArrowUpRight className="h-3.5 w-3.5" />
+                <span>DM on X (@{SPONSOR_CONTACT.xHandle})</span>
+                <ArrowUpRight className="h-3.5 w-3.5 shrink-0" />
               </a>
+
+              <button
+                type="button"
+                onClick={handleCopyEmail}
+                className="inline-flex h-9 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900"
+              >
+                {copiedEmail ? (
+                  <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+                ) : (
+                  <Mail className="h-3.5 w-3.5 shrink-0" />
+                )}
+                <span>
+                  {copiedEmail ? 'Email Copied!' : 'Copy Sponsor Email'}
+                </span>
+              </button>
             </div>
           </div>
         </div>
@@ -194,4 +298,3 @@ export default function SponsorStrip({
     </>
   );
 }
-

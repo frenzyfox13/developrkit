@@ -8,15 +8,33 @@
 // Customize links or add header actions inside the right-hand action group.
 // ============================================================================
 
-import { Search, Sun, Moon, Star, Heart, Layers } from 'lucide-react';
+import {
+  Search,
+  Sun,
+  Moon,
+  Star,
+  Heart,
+  Layers,
+  Compass,
+  Package,
+  Wrench,
+  Bot,
+} from 'lucide-react';
 
 const GITHUB_REPO_URL = 'https://github.com/frenzyfox13/developrkit';
 
 export default function Navbar({
   isDark,
+  activeTab,
+  kitCount = 0,
   onToggleTheme,
   onOpenSearch,
   onOpenSponsor,
+  onOpenDirectory,
+  onOpenSkills,
+  onOpenTools,
+  onOpenAiDocs,
+  onOpenStarterKit,
   onResetHome,
 }) {
   return (
@@ -29,11 +47,11 @@ export default function Navbar({
         <button
           type="button"
           onClick={onResetHome}
-          className="group flex items-center gap-2.5 text-left focus:outline-none"
+          className="group flex shrink-0 items-center gap-2.5 whitespace-nowrap text-left focus:outline-none"
           aria-label="DeveloprKit home"
         >
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 transition-colors group-hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-zinc-700">
-            <Layers className="h-4 w-4" />
+          <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 transition-colors group-hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-zinc-700">
+            <Layers className="h-4 w-4 shrink-0" />
           </span>
           <span className="flex items-baseline gap-2">
             <span className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
@@ -52,7 +70,7 @@ export default function Navbar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 w-full max-w-xs items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 hover:text-zinc-800 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
+          className="flex h-9 min-w-0 flex-1 max-w-[200px] items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 hover:text-zinc-800 xl:max-w-[240px] dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
           aria-label="Search resources (Ctrl+K)"
         >
           <span className="flex items-center gap-2 truncate">
@@ -65,15 +83,98 @@ export default function Navbar({
         </button>
 
         {/* ------------------------------------------------------------------
-            Right Action Controls: Theme Toggle, GitHub Star, Sponsor Button
+            Right Action Controls: Directory, Theme Toggle, GitHub Star, Sponsor
             Add or reorder utility buttons here.
            ------------------------------------------------------------------ */}
-        <div className="flex items-center gap-2">
+        <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+          {/* Quick Jump to Color & Theme Tools */}
+          {onOpenTools && (
+            <button
+              type="button"
+              onClick={onOpenTools}
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors lg:inline-flex xl:px-3 ${
+                activeTab === 'tools'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              <Wrench className="h-3.5 w-3.5 shrink-0" />
+              <span>Tools</span>
+            </button>
+          )}
+
+          {/* Quick Jump to AI Skills Tab */}
+          {onOpenSkills && (
+            <button
+              type="button"
+              onClick={onOpenSkills}
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex xl:px-3 ${
+                activeTab === 'skills'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              <Bot className="h-3.5 w-3.5 shrink-0" />
+              <span>AI Skills</span>
+            </button>
+          )}
+
+          {/* Quick Jump to Curated Directory Tab */}
+          {onOpenDirectory && (
+            <button
+              type="button"
+              onClick={onOpenDirectory}
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors md:inline-flex xl:px-3 ${
+                activeTab === 'directory'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              <Compass className="h-3.5 w-3.5 shrink-0" />
+              <span>Directory</span>
+            </button>
+          )}
+
+          {/* AI Agent Docs / llms.txt Modal Trigger */}
+          {onOpenAiDocs && (
+            <button
+              type="button"
+              onClick={onOpenAiDocs}
+              className="hidden h-9 shrink-0 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 font-mono text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+              title="AI Agent Ready (/llms.txt)"
+            >
+              <span className="text-zinc-400 dark:text-zinc-500">&lt;/&gt;</span>
+              <span>llms.txt</span>
+            </button>
+          )}
+
+          {/* My Starter Kit Drawer Trigger with Live Count Badge */}
+          {onOpenStarterKit && (
+            <button
+              type="button"
+              onClick={onOpenStarterKit}
+              className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-700 dark:hover:bg-zinc-900"
+              title="Open My Starter Kit drawer"
+            >
+              <Package className="h-3.5 w-3.5 shrink-0 text-zinc-500 dark:text-zinc-400" />
+              <span className="hidden sm:inline">Starter Kit</span>
+              <span
+                className={`inline-flex min-w-[18px] items-center justify-center rounded-full px-1.5 py-0.5 font-mono text-[10px] font-semibold ${
+                  kitCount > 0
+                    ? 'bg-emerald-500/15 text-emerald-700 dark:bg-emerald-500/20 dark:text-emerald-300'
+                    : 'bg-zinc-100 text-zinc-500 dark:bg-zinc-900 dark:text-zinc-400'
+                }`}
+              >
+                {kitCount}
+              </span>
+            </button>
+          )}
+
           {/* Dark / Light Mode Toggle */}
           <button
             type="button"
             onClick={onToggleTheme}
-            className="flex h-9 w-9 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
             aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
             title={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
           >
@@ -85,9 +186,9 @@ export default function Navbar({
             href={GITHUB_REPO_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="hidden h-9 items-center gap-1.5 rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 sm:inline-flex dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 sm:inline-flex xl:px-3 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
           >
-            <Star className="h-3.5 w-3.5 text-amber-500" />
+            <Star className="h-3.5 w-3.5 shrink-0 text-amber-500" />
             <span>Star</span>
           </a>
 
@@ -95,9 +196,9 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenSponsor}
-            className="inline-flex h-9 items-center gap-1.5 rounded-lg border border-zinc-900 bg-zinc-900 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-900 bg-zinc-900 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
-            <Heart className="h-3.5 w-3.5" />
+            <Heart className="h-3.5 w-3.5 shrink-0" />
             <span>Sponsor</span>
           </button>
         </div>

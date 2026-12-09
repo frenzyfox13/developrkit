@@ -1,25 +1,75 @@
 // ============================================================================
 // CommandSearch Modal (Ctrl+K / ⌘K) — DeveloprKit
-// Lets visitors quickly filter and jump between all 6 resource tabs using
-// either mouse clicks or keyboard arrows + Enter.
-// Future chunks can also register individual resource items into this modal.
+// Unified global search across:
+//   - All 7 Navigation Sections (DIRECTORY_TABS)
+//   - 18 Full Themes (STARTER_THEMES)          -> pill: Theme
+//   - 18 Tailwind UI Blocks (UI_BLOCKS)         -> pill: UI Block
+//   - 16 Curated Font Pairings (STARTER_PAIRINGS)-> pill: Font
+//   - 12 Curated Color Palettes (CURATED_PALETTES)-> pill: Palette
+//   - 35 Directory Sites (DIRECTORY_SITES)      -> pill: Directory (+ Open ↗)
+// Supports full ↑↓ / Enter / Esc keyboard navigation.
 // ============================================================================
 
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { Search, ArrowRight, X } from 'lucide-react';
+import {
+  Search,
+  ArrowRight,
+  ExternalLink,
+  Compass,
+  Sparkles,
+  LayoutGrid,
+  Type,
+  Palette,
+  Wrench,
+  Bot,
+  X,
+} from 'lucide-react';
 import { DIRECTORY_TABS } from '../data/tabs.js';
+import { STARTER_THEMES } from '../data/themes.js';
+import { UI_BLOCKS } from '../data/uiBlocks.js';
+import { DIRECTORY_SITES } from '../data/directorySites.js';
+import { AGENT_SKILLS } from '../data/agentSkills.js';
+import { STARTER_PAIRINGS } from '../galleries/FontPairingsGallery.jsx';
+import { CURATED_PALETTES } from '../galleries/ColorPalettesGallery.jsx';
+
+const RESOURCE_BADGE_STYLES = {
+  Theme:
+    'border-violet-200 bg-violet-50 text-violet-700 dark:border-violet-900/60 dark:bg-violet-950/40 dark:text-violet-300',
+  'UI Block':
+    'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-300',
+  Font:
+    'border-amber-200 bg-amber-50 text-amber-700 dark:border-amber-900/60 dark:bg-amber-950/40 dark:text-amber-300',
+  Palette:
+    'border-rose-200 bg-rose-50 text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/40 dark:text-rose-300',
+  Directory:
+    'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300',
+  'AI Skill':
+    'border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300',
+  Tool: 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300',
+};
+
+const RESOURCE_ICONS = {
+  Theme: Sparkles,
+  'UI Block': LayoutGrid,
+  Font: Type,
+  Palette: Palette,
+  Directory: Compass,
+  'AI Skill': Bot,
+  Tool: Wrench,
+};
 
 export default function CommandSearch({
   isOpen,
   activeTab,
   onClose,
   onSelectTab,
+  onSelectResource,
 }) {
   const [query, setQuery] = useState('');
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef(null);
 
-  // Filter the 6 tabs by label, description, or keywords
+  // Filter sections by label, description, or keywords
   const filteredTabs = useMemo(() => {
     const clean = query.trim().toLowerCase();
     if (!clean) return DIRECTORY_TABS;
@@ -32,7 +82,195 @@ export default function CommandSearch({
     );
   }, [query]);
 
-  // Reset query and focus the search field each time the modal opens
+  // Unified search across Themes, UI Blocks, Fonts, Palettes & Directory Sites
+  const filteredResources = useMemo(() => {
+    const clean = query.trim().toLowerCase();
+    if (!clean) return [];
+
+    const results = [];
+
+    // 1. All 18 Full Themes
+    STARTER_THEMES.forEach((theme) => {
+      const hay =
+        `${theme.name} ${theme.category} ${theme.mode} ${theme.tagline} ${theme.fonts.heading} ${theme.fonts.body}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `theme-${theme.id}`,
+          kind: 'Theme',
+          tabId: 'themes',
+          searchValue: theme.name,
+          title: theme.name,
+          subtitle: `${theme.category} · ${theme.mode} · ${theme.fonts.heading}`,
+        });
+      }
+    });
+
+    // 2. All 18 UI Blocks
+    UI_BLOCKS.forEach((block) => {
+      const hay =
+        `${block.title} ${block.category} ${block.description}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `block-${block.id}`,
+          kind: 'UI Block',
+          tabId: 'blocks',
+          searchValue: block.title,
+          title: block.title,
+          subtitle: `${block.category} — ${block.description}`,
+        });
+      }
+    });
+
+    // 3. All 16 Curated Font Pairings
+    STARTER_PAIRINGS.forEach((pair) => {
+      const hay =
+        `${pair.heading} ${pair.body} ${pair.vibe} ${pair.note}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `font-${pair.id}`,
+          kind: 'Font',
+          tabId: 'fonts',
+          searchValue: pair.heading,
+          title: `${pair.heading} + ${pair.body}`,
+          subtitle: `${pair.vibe} · ${pair.note}`,
+        });
+      }
+    });
+
+    // 4. All 12 Curated Color Palettes
+    CURATED_PALETTES.forEach((palette) => {
+      const hay =
+        `${palette.name} ${palette.colors.join(' ')}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `palette-${palette.id}`,
+          kind: 'Palette',
+          tabId: 'palettes',
+          searchValue: palette.name,
+          title: palette.name,
+          subtitle: palette.colors.join(' · '),
+        });
+      }
+    });
+
+    // 5. All 35 Directory Sites
+    DIRECTORY_SITES.forEach((site) => {
+      const hay =
+        `${site.name} ${site.category} ${site.description} ${site.url} ${site.tags.join(' ')} ${site.aiReady ? 'ai mcp' : ''}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `dir-${site.id}`,
+          kind: 'Directory',
+          tabId: 'directory',
+          searchValue: site.name,
+          title: site.name,
+          subtitle: `${site.category} · ${site.description}`,
+          url: site.url,
+          pricing: site.pricing,
+          aiReady: site.aiReady,
+        });
+      }
+    });
+
+    // 6. All 10 AI Agent Skills (SKILL.md packs)
+    AGENT_SKILLS.forEach((skill) => {
+      const hay =
+        `${skill.name} ${skill.category} ${skill.summary} ${skill.tags.join(' ')} ${skill.compatibleWith.join(' ')}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `skill-${skill.id}`,
+          kind: 'AI Skill',
+          tabId: 'skills',
+          searchValue: skill.name,
+          title: skill.name,
+          subtitle: `${skill.category} · ${skill.summary}`,
+        });
+      }
+    });
+
+    // 7. Built-in Color & Theme Studio Tools
+    [
+      {
+        id: 'tool-shades',
+        title: 'Tailwind 50–950 Shade Generator',
+        subtitle: 'Compute perceptual OKLCH & HSL 50–950 scales and export CSS / Tailwind config.',
+        searchValue: 'shade',
+      },
+      {
+        id: 'tool-contrast',
+        title: 'WCAG 2.1 Contrast Checker',
+        subtitle: 'Check AA/AAA contrast ratios with live preview and one-click Auto-Fix.',
+        searchValue: 'contrast',
+      },
+      {
+        id: 'tool-mesh',
+        title: 'Mesh Gradient & Pattern Studio',
+        subtitle: 'Create mesh gradients with SVG noise or CSS dot/grid patterns.',
+        searchValue: 'mesh gradient pattern',
+      },
+      {
+        id: 'tool-wave',
+        title: 'SVG Wave & Section Divider Generator',
+        subtitle: 'Build multi-layer cubic-bezier SVG section waves and export JSX/SVG.',
+        searchValue: 'wave divider',
+      },
+      {
+        id: 'tool-clamp',
+        title: 'CSS clamp() Fluid Calculator',
+        subtitle: 'Calculate responsive fluid px/rem typography with Tailwind clamp output.',
+        searchValue: 'clamp fluid',
+      },
+      {
+        id: 'tool-bezier',
+        title: 'Cubic-Bezier Easing Studio',
+        subtitle: 'Edit easing curves visually and compare transitions against linear.',
+        searchValue: 'bezier easing',
+      },
+      {
+        id: 'tool-json',
+        title: 'JSON Formatter & JSON -> TypeScript',
+        subtitle: 'Format, minify, sort keys, or generate TypeScript interfaces from JSON.',
+        searchValue: 'json typescript',
+      },
+      {
+        id: 'tool-regex',
+        title: 'Regex Tester',
+        subtitle: 'Test regular expressions live with flags, presets, highlights & capture groups.',
+        searchValue: 'regex',
+      },
+      {
+        id: 'tool-jwt',
+        title: 'JWT Decoder',
+        subtitle: 'Decode JWT header, payload, iat/exp timestamps locally in your browser.',
+        searchValue: 'jwt',
+      },
+    ].forEach((tool) => {
+      if (`${tool.title} ${tool.subtitle}`.toLowerCase().includes(clean)) {
+        results.push({
+          id: tool.id,
+          kind: 'Tool',
+          tabId: 'tools',
+          searchValue: tool.searchValue,
+          title: tool.title,
+          subtitle: tool.subtitle,
+        });
+      }
+    });
+
+    return results.slice(0, 20);
+  }, [query]);
+
+  // Combined flat list for ↑↓ / Enter keyboard navigation
+  const combinedResults = useMemo(() => {
+    const tabEntries = filteredTabs.map((tab) => ({ type: 'tab', item: tab }));
+    const resEntries = filteredResources.map((res) => ({
+      type: 'resource',
+      item: res,
+    }));
+    return [...tabEntries, ...resEntries];
+  }, [filteredTabs, filteredResources]);
+
+  // Reset query and focus input whenever modal opens
   useEffect(() => {
     if (!isOpen) return;
     setQuery('');
@@ -45,14 +283,27 @@ export default function CommandSearch({
     return () => clearTimeout(timer);
   }, [isOpen]);
 
-  // Keep highlighted index valid when filtering narrows the list
+  // Keep highlighted index in bounds as results change
   useEffect(() => {
-    if (highlightedIndex >= filteredTabs.length) {
+    if (highlightedIndex >= combinedResults.length) {
       setHighlightedIndex(0);
     }
-  }, [filteredTabs.length, highlightedIndex]);
+  }, [combinedResults.length, highlightedIndex]);
 
-  // Keyboard navigation inside the open search modal
+  const activateEntry = (entry) => {
+    if (!entry) return;
+    if (entry.type === 'tab') {
+      onSelectTab(entry.item.id);
+    } else if (entry.type === 'resource') {
+      if (onSelectResource) {
+        onSelectResource(entry.item.tabId, entry.item.searchValue);
+      } else {
+        onSelectTab(entry.item.tabId);
+      }
+    }
+    onClose();
+  };
+
   const handleKeyDown = (event) => {
     if (event.key === 'Escape') {
       event.preventDefault();
@@ -60,21 +311,19 @@ export default function CommandSearch({
       return;
     }
 
-    if (filteredTabs.length === 0) return;
+    if (combinedResults.length === 0) return;
 
     if (event.key === 'ArrowDown') {
       event.preventDefault();
-      setHighlightedIndex((prev) => (prev + 1) % filteredTabs.length);
+      setHighlightedIndex((prev) => (prev + 1) % combinedResults.length);
     } else if (event.key === 'ArrowUp') {
       event.preventDefault();
-      setHighlightedIndex((prev) => (prev - 1 + filteredTabs.length) % filteredTabs.length);
+      setHighlightedIndex(
+        (prev) => (prev - 1 + combinedResults.length) % combinedResults.length
+      );
     } else if (event.key === 'Enter') {
       event.preventDefault();
-      const target = filteredTabs[highlightedIndex];
-      if (target) {
-        onSelectTab(target.id);
-        onClose();
-      }
+      activateEntry(combinedResults[highlightedIndex]);
     }
   };
 
@@ -82,14 +331,14 @@ export default function CommandSearch({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-start justify-center bg-zinc-950/50 px-4 pt-20 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-start justify-center bg-zinc-950/50 px-4 pt-16 backdrop-blur-sm sm:pt-20"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-label="Quick command search"
     >
       <div
-        className="w-full max-w-lg overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
+        className="w-full max-w-xl overflow-hidden rounded-xl border border-zinc-200 bg-white shadow-2xl dark:border-zinc-800 dark:bg-zinc-950"
         onClick={(event) => event.stopPropagation()}
         onKeyDown={handleKeyDown}
       >
@@ -103,7 +352,7 @@ export default function CommandSearch({
             type="text"
             value={query}
             onChange={(event) => setQuery(event.target.value)}
-            placeholder="Jump to Color Palettes, Font Pairings, SVG Icons..."
+            placeholder="Search themes, blocks, fonts, palettes, or directory sites..."
             className="w-full bg-transparent text-sm text-zinc-900 placeholder:text-zinc-400 focus:outline-none dark:text-zinc-100 dark:placeholder:text-zinc-500"
           />
           <button
@@ -117,57 +366,140 @@ export default function CommandSearch({
         </div>
 
         {/* ------------------------------------------------------------------
-            Matching Tab Results
+            Matching Sections + Unified Resource Results
            ------------------------------------------------------------------ */}
-        <div className="max-h-80 overflow-y-auto p-2">
-          <div className="px-2 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-            Jump to Section
-          </div>
-
-          {filteredTabs.length === 0 ? (
+        <div className="max-h-96 overflow-y-auto p-2">
+          {combinedResults.length === 0 ? (
             <div className="px-3 py-6 text-center text-xs text-zinc-500 dark:text-zinc-400">
-              No sections match &ldquo;{query}&rdquo;. Try palettes, fonts, icons, or radar.
+              No resources match &ldquo;{query}&rdquo;. Try Linear, Bento, Playfair, Mobbin, or MCP.
             </div>
           ) : (
-            <ul className="space-y-1">
-              {filteredTabs.map((tab, index) => {
-                const isHighlighted = index === highlightedIndex;
-                const isCurrent = tab.id === activeTab;
+            <div className="space-y-3">
+              {filteredTabs.length > 0 && (
+                <div>
+                  <div className="px-2 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                    Jump to Section
+                  </div>
+                  <ul className="space-y-1">
+                    {filteredTabs.map((tab, index) => {
+                      const isHighlighted = index === highlightedIndex;
+                      const isCurrent = tab.id === activeTab;
 
-                return (
-                  <li key={tab.id}>
-                    <button
-                      type="button"
-                      onMouseEnter={() => setHighlightedIndex(index)}
-                      onClick={() => {
-                        onSelectTab(tab.id);
-                        onClose();
-                      }}
-                      className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2.5 text-left transition-colors ${
-                        isHighlighted
-                          ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
-                          : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900/60'
-                      }`}
-                    >
-                      <div className="min-w-0">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold">{tab.label}</span>
-                          {isCurrent && (
-                            <span className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
-                              Active
-                            </span>
-                          )}
-                        </div>
-                        <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
-                          {tab.description}
-                        </p>
-                      </div>
-                      <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
-                    </button>
-                  </li>
-                );
-              })}
-            </ul>
+                      return (
+                        <li key={tab.id}>
+                          <button
+                            type="button"
+                            onMouseEnter={() => setHighlightedIndex(index)}
+                            onClick={() =>
+                              activateEntry({ type: 'tab', item: tab })
+                            }
+                            className={`flex w-full items-center justify-between gap-3 rounded-lg px-3 py-2 text-left transition-colors ${
+                              isHighlighted
+                                ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
+                                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900/60'
+                            }`}
+                          >
+                            <div className="min-w-0">
+                              <div className="flex items-center gap-2">
+                                <span className="text-xs font-semibold">
+                                  {tab.label}
+                                </span>
+                                {isCurrent && (
+                                  <span className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                                    Active
+                                  </span>
+                                )}
+                              </div>
+                              <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
+                                {tab.description}
+                              </p>
+                            </div>
+                            <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                          </button>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+
+              {filteredResources.length > 0 && (
+                <div>
+                  <div className="px-2 pb-1.5 pt-1 text-[11px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                    Matching Resources ({filteredResources.length})
+                  </div>
+                  <ul className="space-y-1">
+                    {filteredResources.map((res, resIdx) => {
+                      const combinedIdx = filteredTabs.length + resIdx;
+                      const isHighlighted = combinedIdx === highlightedIndex;
+                      const Icon = RESOURCE_ICONS[res.kind] || Sparkles;
+                      const pillStyle =
+                        RESOURCE_BADGE_STYLES[res.kind] ||
+                        RESOURCE_BADGE_STYLES.Theme;
+
+                      return (
+                        <li key={res.id}>
+                          <div
+                            onMouseEnter={() => setHighlightedIndex(combinedIdx)}
+                            className={`flex items-center justify-between gap-2 rounded-lg px-3 py-2 transition-colors ${
+                              isHighlighted
+                                ? 'bg-zinc-100 text-zinc-900 dark:bg-zinc-900 dark:text-zinc-100'
+                                : 'text-zinc-700 hover:bg-zinc-50 dark:text-zinc-300 dark:hover:bg-zinc-900/60'
+                            }`}
+                          >
+                            <button
+                              type="button"
+                              onClick={() =>
+                                activateEntry({ type: 'resource', item: res })
+                              }
+                              className="flex min-w-0 flex-1 items-center gap-2.5 text-left"
+                            >
+                              <Icon className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                              <div className="min-w-0">
+                                <div className="flex flex-wrap items-center gap-1.5">
+                                  <span className="truncate text-xs font-semibold">
+                                    {res.title}
+                                  </span>
+                                  <span
+                                    className={`rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium ${pillStyle}`}
+                                  >
+                                    {res.kind}
+                                  </span>
+                                  {res.aiReady && (
+                                    <span className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] text-zinc-500 dark:border-zinc-700 dark:text-zinc-400">
+                                      AI/MCP
+                                    </span>
+                                  )}
+                                </div>
+                                <p className="mt-0.5 truncate text-xs text-zinc-500 dark:text-zinc-400">
+                                  {res.subtitle}
+                                </p>
+                              </div>
+                            </button>
+
+                            {res.url ? (
+                              <a
+                                href={res.url}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={(event) => event.stopPropagation()}
+                                className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                                title={`Open ${res.title} in new tab`}
+                                aria-label={`Open ${res.title} in new tab`}
+                              >
+                                <ExternalLink className="h-3.5 w-3.5" />
+                              </a>
+                            ) : (
+                              <ArrowRight className="h-3.5 w-3.5 shrink-0 text-zinc-400" />
+                            )}
+                          </div>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                </div>
+              )}
+            </div>
           )}
         </div>
 
@@ -175,11 +507,10 @@ export default function CommandSearch({
             Keyboard Shortcut Footer Hints
            ------------------------------------------------------------------ */}
         <div className="flex items-center justify-between border-t border-zinc-200 bg-zinc-50/70 px-3.5 py-2 text-[11px] text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/50 dark:text-zinc-400">
-          <span>Use ↑↓ to move, Enter to open</span>
+          <span>Use ↑↓ to move, Enter to jump</span>
           <span className="font-mono">Esc to close</span>
         </div>
       </div>
     </div>
   );
 }
-

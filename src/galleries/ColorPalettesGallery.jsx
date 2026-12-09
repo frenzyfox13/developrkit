@@ -20,6 +20,7 @@ import {
   Sparkles,
   Check,
   RefreshCw,
+  Plus,
 } from 'lucide-react';
 
 const PALETTES_CDN_URL =
@@ -40,7 +41,7 @@ const FILTER_OPTIONS = [
 // 12 Curated SaaS & Editorial Starter Palettes
 // Add, reorder, or tweak these 5-color arrays anytime to shape the top rows.
 // ============================================================================
-const CURATED_PALETTES = [
+export const CURATED_PALETTES = [
   {
     id: 'curated-linear-dark',
     name: 'Linear Dark',
@@ -329,12 +330,24 @@ function hydratePalette(raw) {
 // ============================================================================
 // Main Gallery Component
 // ============================================================================
-export default function ColorPalettesGallery({ onShowToast }) {
+export default function ColorPalettesGallery({
+  onShowToast,
+  initialSearchSeed,
+  starterKit,
+  onPinPalette,
+}) {
   const [remotePalettes, setRemotePalettes] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [loadError, setLoadError] = useState('');
 
   const [searchQuery, setSearchQuery] = useState('');
+
+  useEffect(() => {
+    if (initialSearchSeed?.query) {
+      setSearchQuery(initialSearchSeed.query);
+      setActiveFilter('all');
+    }
+  }, [initialSearchSeed]);
   const [activeFilter, setActiveFilter] = useState('all');
   const [viewMode, setViewMode] = useState('preview'); // 'preview' | 'swatches'
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
@@ -579,7 +592,7 @@ export default function ColorPalettesGallery({ onShowToast }) {
                 key={palette.id}
                 className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
               >
-                {/* Card Header: Palette Name + Curated/Tone Tag */}
+                {/* Card Header: Palette Name + Curated/Tone Tag + Pin to Kit */}
                 <div className="flex items-center justify-between gap-2 border-b border-zinc-100 px-3.5 py-2.5 dark:border-zinc-900">
                   <div className="flex min-w-0 items-center gap-2">
                     <h3 className="truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
@@ -591,10 +604,45 @@ export default function ColorPalettesGallery({ onShowToast }) {
                       </span>
                     )}
                   </div>
-                  <span className="shrink-0 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
-                    {palette.meta.isDark ? 'Dark' : 'Light'} ·{' '}
-                    {palette.meta.isWarm ? 'Warm' : 'Cool'}
-                  </span>
+
+                  <div className="flex shrink-0 items-center gap-2">
+                    <span className="hidden font-mono text-[10px] text-zinc-400 sm:inline dark:text-zinc-500">
+                      {palette.meta.isDark ? 'Dark' : 'Light'} ·{' '}
+                      {palette.meta.isWarm ? 'Warm' : 'Cool'}
+                    </span>
+
+                    {onPinPalette && (() => {
+                      const isPinned =
+                        starterKit?.palette?.name === palette.name &&
+                        JSON.stringify(starterKit?.palette?.colors) ===
+                          JSON.stringify(palette.colors);
+                      return (
+                        <button
+                          type="button"
+                          onClick={() =>
+                            onPinPalette({
+                              id: palette.id,
+                              name: palette.name,
+                              colors: palette.colors,
+                            })
+                          }
+                          className={`inline-flex items-center gap-1 rounded border px-1.5 py-0.5 text-[10px] font-medium transition-colors ${
+                            isPinned
+                              ? 'border-emerald-500/60 bg-emerald-50 text-emerald-700 dark:border-emerald-500/50 dark:bg-emerald-950/50 dark:text-emerald-300'
+                              : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100'
+                          }`}
+                          title={isPinned ? 'Remove from Starter Kit' : 'Pin palette to Starter Kit'}
+                        >
+                          {isPinned ? (
+                            <Check className="h-2.5 w-2.5" />
+                          ) : (
+                            <Plus className="h-2.5 w-2.5" />
+                          )}
+                          <span>{isPinned ? 'In Kit' : '+ Kit'}</span>
+                        </button>
+                      );
+                    })()}
+                  </div>
                 </div>
 
                 {/* Main Visual Area: Either "UI Preview" SaaS Mini-Card or "Swatches" */}

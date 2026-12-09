@@ -1,0 +1,97 @@
+# DeveloprKit
+
+> 100% browser-local, zero-login MIT UI & Design Resource Hub for builders and AI coding agents.
+> Repository: https://github.com/frenzyfox13/developrkit
+
+DeveloprKit brings together ready-made color palettes, live Google Font pairings, multi-pack SVG icons, SVGL brand logos, copy-paste Tailwind v3 UI blocks, 18 complete `DESIGN.md` & `SKILL.md` starter design systems, an automated multi-site design radar, and a 35-site curated design directory.
+
+---
+
+## Deep-Link URL Format (`?tab=<id>`)
+
+Jump directly to any gallery using query parameters:
+- `?tab=palettes` — Color Palettes (`1,012` palettes)
+- `?tab=fonts` — Font Pairings (`16` curated + live Google Fonts shuffler)
+- `?tab=icons` — SVG Icons & Brand Logos (`6` Iconify packs + SVGL)
+- `?tab=blocks` — Tailwind UI Blocks (`18` copy-paste HTML blocks)
+- `?tab=themes` — Full Themes (`18` starter design systems)
+- `?tab=radar` — Live Design Radar (`12`-hour automated feed)
+- `?tab=directory` — Curated Directory (`35` design & AI/MCP sites)
+- `?tab=skills` — AI Skills (`10` ready-to-use `SKILL.md` packs + 5 skill hubs)
+- `?tab=tools` — Tools Studio (`9` browser-local color, SVG & dev utilities)
+
+---
+
+## Available Resource Categories
+
+### 1. Color Palettes (`?tab=palettes`)
+- 12 curated SaaS/Editorial palettes + 1,000 MIT palettes (`nice-color-palettes@4.0.0`).
+- Live mini UI preview cards, luminance/temperature filters (`Dark`, `Light`, `Warm`, `Cool`), `:root` CSS variables, and AI color prompts.
+
+### 2. Font Pairings (`?tab=fonts`)
+- 16 hand-picked heading + body pairings across `SaaS`, `Editorial`, `Minimal`, `Bold`, and `Mono` vibes.
+- Dynamic Google Fonts loading, custom live Preview Text testing, and 12-pair shuffler from `hasinhayder/google-fonts`.
+
+### 3. SVG Icons & Brand Logos (`?tab=icons`)
+- **6 On-Demand Iconify Packs:** `lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`.
+- **EveryIcon-Style Controls:** Instant Click Mode (`Inspect | SVG | JSX`), Grid Density (`S | M | L`), Color Swatches + custom hex picker, `16px–64px` slider, and `localStorage` Favorites (`developrkit_fav_icons`).
+- **SVGL Brand Logos:** Live integration with `https://api.svgl.app` for brand & tech SVG copy/download.
+
+### 4. Tailwind UI Blocks (`?tab=blocks`)
+- 18 responsive Tailwind CSS v3 HTML blocks across `Hero & CTA`, `Cards & Bento`, `Navigation`, `Micro-UI`, `Footers`, and `CTA & Pricing`.
+- Per-card `Preview / Code` toggle, `Copy HTML`, and `Copy AI Prompt`.
+
+### 5. Full Themes — `DESIGN.md` & `SKILL.md` (`?tab=themes`)
+18 complete starter design systems with `colors`, `fonts`, `radius`, `:root` CSS Vars, `DESIGN.md`, and Agent `SKILL.md`:
+- **SaaS & Tech:** `Linear Dark`, `Vercel Monochrome`, `Stripe Crisp`, `Supabase Emerald`, `Raycast Midnight`
+- **AI & Productivity:** `Warm Paper`, `Notion Minimal`, `Bento SaaS`, `Soft Slate`
+- **Editorial & Luxury:** `Editorial Serif`, `Swiss Grid`, `Obsidian Gold`, `Nordic Frost`
+- **Indie & Bold:** `Neo-Brutalist`, `Retro Terminal`, `Cyber Neon`, `Pastel Candy`, `Earthy Solarpunk`
+
+### 6. Live Design Radar (`?tab=radar`)
+- Automated 12-hour Python stdlib aggregator (`scripts/sync_feeds.py`) writing `/live-feed.json`.
+- Pulls Codrops, CSS-Tricks, Smashing Magazine, Product Hunt, DEV.to, Hacker News Show HN, and GitHub Tailwind UI repos.
+
+### 7. Curated Design & AI UI Directory (`?tab=directory` — 35 Sites)
+- **UI Components & Motion:** `21st.dev` (https://21st.dev, AI/MCP), `AffectUI` (https://www.affectui.com, AI/MCP), `Magic UI` (https://magicui.design, AI/MCP), `Aceternity UI` (https://ui.aceternity.com), `React Bits` (https://reactbits.dev), `Animate UI` (https://animate-ui.com), `Wensity UI` (https://ui.wensity.com, AI/SKILL.md), `Scrolltide` (https://www.scrolltide.co, AI), `ScrollShaders` (https://scrollshaders.com), `Movin Design` (https://movin.design, AI/MCP), `HorizonX` (https://horizonx.so), `Winkfold` (https://winkfold.akoder.xyz), `MotionSites` (https://motionsites.ai, AI), `MotionSites Studio` (https://studio.motionsites.ai, AI)
+- **Icons, Fonts & Logos:** `EveryIcon` (https://everyicon.dev, AI), `SVGL` (https://svgl.app), `IconsRoom` (https://iconsroom.com, AI/MCP), `IconsRoom Motion` (https://motion.iconsroom.com), `Neat Icons` (https://neaticons.com), `Fontshare` (https://www.fontshare.com), `LogoSystem` (https://logosystem.co), `Component Gallery` (https://component.gallery)
+- **UI Flows & Inspiration:** `Mobbin` (https://mobbin.com), `Refero` (https://refero.design), `60fps` (https://60fps.design), `Footer Design` (https://footer.design), `CTA Gallery` (https://cta.gallery), `Inspora` (https://www.inspora.design), `Devault` (https://devault.design, AI/MCP), `Stringers` (https://stringers.io, AI/MCP)
+- **Kits, Moodboards & Tools:** `DesignBookmark` (https://designbookmark.com/m), `Memorables` (https://memorabl.es, AI/MCP), `Dject Studio` (https://djectstudio.com), `Untitled UI` (https://www.untitledui.com), `ShotReel` (https://shotreel.app)
+
+### 8. AI Skills — Ready-Made `SKILL.md` Library (`?tab=skills` — 10 Skills + 5 Hubs)
+Copy-paste portable `SKILL.md` rulebooks compatible with Cursor, Claude Code, Antigravity, and Codex:
+- **UI & Aesthetics:** `anti-slop-frontend`, `bento-saas-layout`, `landing-page-conversion`
+- **Tailwind & CSS:** `tailwind-composition`, `dark-mode-tokens`, `design-system-enforcer`
+- **Accessibility & UX:** `accessible-forms-ux`, `responsive-mobile-audit`
+- **Motion & Polish:** `micro-interaction-polish`, `svg-icon-consistency`
+- **External Skill Directories:** `Anthropic Frontend Design Skill` (https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), `MengTo Web & Tailwind Skills` (https://github.com/mengto/skills), `UI/UX Pro Max Design System Skill` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), `VoltAgent Awesome Agent Skills` (https://github.com/VoltAgent/awesome-agent-skills), `The Agent Skills Directory` (https://www.skills.sh)
+
+### 9. Interactive Color, SVG & Dev Tools Studio (`?tab=tools`)
+- **Color & SVG:** `Tailwind 50–950 Shade Generator`, `WCAG 2.1 Contrast Checker`, `Mesh Gradient & Pattern Studio`, `SVG Wave & Section Divider Generator`
+- **Frontend & Dev Utilities:** `CSS clamp() Fluid Calculator`, `Cubic-Bezier Easing Studio`, `JSON Formatter & JSON -> TypeScript`, `Regex Tester`, `JWT Decoder`
+
+---
+
+## Direct JSON & CDN Endpoints
+
+- **Live Design Radar JSON:** `/live-feed.json`
+- **Color Palettes (MIT):** `https://cdn.jsdelivr.net/npm/nice-color-palettes@4.0.0/1000.json`
+- **Google Fonts Index (MIT):**
+  - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/serif/fonts.json`
+  - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/sans-serif/fonts.json`
+  - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/display/fonts.json`
+  - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/monospace/fonts.json`
+- **Iconify Icon Packs (Open Source):** `https://cdn.jsdelivr.net/npm/@iconify-json/<prefix>/icons.json` (`lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`)
+- **SVGL Brand Logos API:** `https://api.svgl.app`
+
+---
+
+## Example Prompt for Cursor, Claude Code, Windsurf, or Antigravity
+
+```text
+Use the design tokens, typography rules, and UI patterns from DeveloprKit (/llms.txt)
+to style this web app:
+1. Pick one of the 18 starter themes (e.g., Linear Dark, Warm Paper, or Stripe Crisp) from ?tab=themes and copy its CSS variables, DESIGN.md, or SKILL.md rules.
+2. Pair heading and body Google Fonts from ?tab=fonts with -0.02em heading tracking.
+3. Build sections using subtle 1px borders, WCAG AA+ contrast, and Light/Dark mode support.
+```
