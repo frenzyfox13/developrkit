@@ -19,9 +19,11 @@ import {
   Package,
   Wrench,
   Bot,
+  Coffee,
 } from 'lucide-react';
+import { SUPPORT_LINKS } from '../data/sponsors.js';
 
-const GITHUB_REPO_URL = 'https://github.com/frenzyfox13/developrkit';
+const GITHUB_REPO_URL = SUPPORT_LINKS.githubUrl;
 
 export default function Navbar({
   isDark,
@@ -70,7 +72,7 @@ export default function Navbar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 min-w-0 flex-1 max-w-[200px] items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 hover:text-zinc-800 xl:max-w-[240px] dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
+          className="flex h-9 min-w-[120px] flex-1 max-w-[175px] items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 hover:text-zinc-800 xl:px-3 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
           aria-label="Search resources (Ctrl+K)"
         >
           <span className="flex items-center gap-2 truncate">
@@ -180,6 +182,18 @@ export default function Navbar({
           >
             {isDark ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
           </button>
+
+          {/* Buy Me a Coffee Support Link */}
+          <a
+            href={SUPPORT_LINKS.coffeeUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-amber-300/80 bg-amber-50 px-2.5 text-xs font-medium text-amber-900 transition-colors hover:border-amber-400 hover:bg-amber-100/80 sm:inline-flex dark:border-amber-700/60 dark:bg-amber-950/35 dark:text-amber-200 dark:hover:border-amber-600 dark:hover:bg-amber-950/60"
+            title="Support DeveloprKit on Buy Me a Coffee"
+          >
+            <Coffee className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
+            <span>Support</span>
+          </a>
 
           {/* GitHub Star Link */}
           <a

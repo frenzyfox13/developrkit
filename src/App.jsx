@@ -25,6 +25,7 @@ import Navbar from './components/Navbar.jsx';
 import SponsorStrip from './components/SponsorStrip.jsx';
 import AiDocsModal from './components/AiDocsModal.jsx';
 import StarterKitDrawer from './components/StarterKitDrawer.jsx';
+import SupportToast from './components/SupportToast.jsx';
 import Toast from './components/Toast.jsx';
 import ColorPalettesGallery from './galleries/ColorPalettesGallery.jsx';
 import { DIRECTORY_TABS } from './data/tabs.js';
@@ -622,6 +623,9 @@ export default function App() {
         onNavigateTab={(tabId) => setActiveTab(tabId)}
         showToast={showToast}
       />
+
+      {/* Dismissible Support Card (45s delay) */}
+      <SupportToast />
 
       {/* Reusable Bottom-Right Copy Feedback Toast */}
       <Toast message={toastMessage} onDismiss={() => setToastMessage('')} />

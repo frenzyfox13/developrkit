@@ -5,6 +5,13 @@ Record every completed change here in reverse chronological order (newest entrie
 ---
 
 ## [2026-12-09]
+### Added — GitHub `FUNDING.yml`, Navbar Support Link & 45s Support Reminder Card
+- Created [.github/FUNDING.yml](file:///d:/projects/developrkit/.github/FUNDING.yml) (`buy_me_a_coffee: keval13`) to enable the native GitHub Sponsor button.
+- Exported `SUPPORT_LINKS` (`https://buymeacoffee.com/keval13` and `https://github.com/frenzyfox13/developrkit`) from [src/data/sponsors.js](file:///d:/projects/developrkit/src/data/sponsors.js).
+- Added a compact single-line **Support** button (`h-9 whitespace-nowrap shrink-0`) in [src/components/Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx) linking directly to Buy Me a Coffee.
+- Built [src/components/SupportToast.jsx](file:///d:/projects/developrkit/src/components/SupportToast.jsx) and mounted it in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx): appears smoothly in the bottom-right corner after 45 seconds (unless dismissed via `developrkit_support_dismissed` in `localStorage`) with **Buy me a coffee**, **Star on GitHub**, **Maybe later**, and `×` dismiss actions.
+- Verified with `npm run build`: `2236` modules transformed cleanly with zero errors or warnings (`dist/assets/index-DQzufoMX.js` at `310.25 kB`, built in `4.91s`).
+
 ### Added — Contributing Guide, Issue Template & "Submit Resource" Buttons
 - Created [CONTRIBUTING.md](file:///d:/projects/developrkit/CONTRIBUTING.md) establishing the **"Open for Data, Protected Core"** policy (PRs welcome for `directorySites.js`, `themes.js`, `uiBlocks.js`, and `agentSkills.js` under zero-dependency/HTTPS/build-passing rules; core `App.jsx`, `Tools`, and sponsor files maintained by `@frenzyfox13`).
 - Created [.github/ISSUE_TEMPLATE/submit-resource.md](file:///d:/projects/developrkit/.github/ISSUE_TEMPLATE/submit-resource.md) with frontmatter (`name: Submit a Resource`, `labels: resource-submission`) and structured fields for URL, Category, Pricing, and 1-line summary.

@@ -1,11 +1,17 @@
 // ============================================================================
-// Sponsor Placements Single Source of Truth — DeveloprKit
-// Edit any sponsor details below to activate live sponsors or adjust pricing:
+// Sponsor Placements & Support Links — DeveloprKit
+// Edit any details below to activate live sponsors or update support URLs:
+//   - SUPPORT_LINKS: Direct Buy Me a Coffee & GitHub star URLs
 //   - SPONSOR_CONTACT: X handle, contact email & starting monthly rate
 //   - HEADLINE_SPONSOR: Top "Powered by" spotlight slot
 //   - SPONSOR_SLOTS: 4 homepage Bento strip mini-tiles
 //   - IN_GRID_SPONSOR: Native AD card inside Icons & Directory grids
 // ============================================================================
+
+export const SUPPORT_LINKS = {
+  coffeeUrl: 'https://buymeacoffee.com/keval13',
+  githubUrl: 'https://github.com/frenzyfox13/developrkit',
+};
 
 export const SPONSOR_CONTACT = {
   xHandle: 'frenzyfox13',
