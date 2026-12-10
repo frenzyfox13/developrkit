@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-cursor-ide",
+  "type": "registry:style",
+  "title": "Cursor IDE Theme",
+  "description": "Developer (dark mode) — Deep charcoal editor surfaces, hairline dividers, and monospace telemetry labels.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "8px"
+    },
+    "dark": {
+      "background": "#0D0D0F",
+      "card": "#151519",
+      "foreground": "#F4F4F5",
+      "muted-foreground": "#8E8E98",
+      "primary": "#F4F4F5",
+      "accent": "#60A5FA",
+      "border": "#232329",
+      "radius": "8px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-cursor-ide.css",
+      "type": "registry:style",
+      "content": "/* Cursor IDE (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #0D0D0F;\n  --color-surface: #151519;\n  --color-text: #F4F4F5;\n  --color-muted: #8E8E98;\n  --color-primary: #F4F4F5;\n  --color-accent: #60A5FA;\n  --color-border: #232329;\n  --font-heading: 'Inter', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 8px;\n}\n.dark {\n  --color-bg: #0D0D0F;\n  --color-surface: #151519;\n  --color-text: #F4F4F5;\n  --color-muted: #8E8E98;\n  --color-primary: #F4F4F5;\n  --color-accent: #60A5FA;\n  --color-border: #232329;\n}\n/* Tailwind CSS v4 @theme — Cursor IDE */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #0D0D0F;\n  --color-surface: #151519;\n  --color-text: #F4F4F5;\n  --color-muted: #8E8E98;\n  --color-primary: #F4F4F5;\n  --color-accent: #60A5FA;\n  --color-border: #232329;\n  --font-heading: \"Inter\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 8px;\n}\n"
+    }
+  ]
+}

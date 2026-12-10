@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-raycast-midnight",
+  "type": "registry:style",
+  "title": "Raycast Midnight Theme",
+  "description": "Developer (dark mode) — Deep graphite command-palette surfaces energized by coral red accents.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "10px"
+    },
+    "dark": {
+      "background": "#0C0C0E",
+      "card": "#16161A",
+      "foreground": "#FAFAFA",
+      "muted-foreground": "#9CA3AF",
+      "primary": "#FF6363",
+      "accent": "#FF8787",
+      "border": "#27272E",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-raycast-midnight.css",
+      "type": "registry:style",
+      "content": "/* Raycast Midnight (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #0C0C0E;\n  --color-surface: #16161A;\n  --color-text: #FAFAFA;\n  --color-muted: #9CA3AF;\n  --color-primary: #FF6363;\n  --color-accent: #FF8787;\n  --color-border: #27272E;\n  --font-heading: 'Space Grotesk', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 10px;\n}\n.dark {\n  --color-bg: #0C0C0E;\n  --color-surface: #16161A;\n  --color-text: #FAFAFA;\n  --color-muted: #9CA3AF;\n  --color-primary: #FF6363;\n  --color-accent: #FF8787;\n  --color-border: #27272E;\n}\n/* Tailwind CSS v4 @theme — Raycast Midnight */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #0C0C0E;\n  --color-surface: #16161A;\n  --color-text: #FAFAFA;\n  --color-muted: #9CA3AF;\n  --color-primary: #FF6363;\n  --color-accent: #FF8787;\n  --color-border: #27272E;\n  --font-heading: \"Space Grotesk\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

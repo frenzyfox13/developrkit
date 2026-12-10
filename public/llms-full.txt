@@ -1,0 +1,549 @@
+# DeveloprKit — Full AI Agent Context (`llms-full.txt`)
+
+> Single-request reference combining all 14 shadcn-compatible Lab components, 30 Design Systems, 13 SKILL.md packs, and verified zero-login CDN endpoints.
+> Registry Manifest: https://developrkit.netlify.app/r/registry.json
+> Compact Index: https://developrkit.netlify.app/llms.txt
+
+---
+
+## 1. Interactive Lab & Device Mockup Frames (14 `registry:ui` Items)
+
+- **ClosingTiles** (`closing-tiles`): Interactive 3D rotating sphere of mosaic tiles with pointer drag/hover boost and a real WebGL shader CTA button.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/closing-tiles.json`
+- **WebGLAurora** (`webgl-aurora`): Hardware-accelerated GLSL FBM fragment shader rendering fluid atmospheric aurora ribbons with offscreen pause.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/webgl-aurora.json`
+- **WebGLShaderOrb** (`webgl-shader-orb`): Glowing 3D Fresnel plasma sphere built in raw WebGL GLSL with adjustable chromatic dispersion and rim bloom.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/webgl-shader-orb.json`
+- **SpotlightTiltCard** (`spotlight-tilt-card`): Mouse-tracking 3D perspective tilt surface paired with a smooth radial cursor glare layer and crisp border craft.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/spotlight-tilt-card.json`
+- **MagneticDock** (`magnetic-dock`): macOS-style magnification dock using smooth cosine distance falloff, hover tooltips, and Lucide icons.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/magnetic-dock.json`
+- **BorderBeamCard** (`border-beam-card`): Animated rotating conic gradient border-beam card powered by pure CSS keyframes and mask layering.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/border-beam-card.json`
+- **BentoGrid** (`bento-grid`): Responsive 3-column feature bento grid with subtle hover lift, Lucide icon badges, and configurable spans.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/bento-grid.json`
+- **SlidingPillTabs** (`sliding-pill-tabs`): Accessible tablist with spring CSS sliding active-pill indicator and ArrowLeft / ArrowRight keyboard navigation.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/sliding-pill-tabs.json`
+- **StepperWizard** (`stepper-wizard`): Multi-step onboarding/checkout wizard with clickable step circles, progress track, error & complete states.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/stepper-wizard.json`
+- **NumberTicker** (`number-ticker`): Intersection-observed animated number counter with cubic-out easing, prefix/suffix, decimals & Replay button.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/number-ticker.json`
+- **AiPromptInput** (`ai-prompt-input`): Modern AI chat composer with auto-growing textarea, model switcher chips, file chip, and Send/Stop toggle.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/ai-prompt-input.json`
+- **BrowserFrame** (`browser-frame`): Clean macOS/Arc-style browser window wrapper with HTTPS lock pill, traffic lights, and Light/Dark chrome.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/browser-frame.json`
+- **TerminalFrame** (`terminal-frame`): Developer CLI terminal frame with window controls, 1-click Copy button, prompt accent, and command output.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/terminal-frame.json`
+- **PhoneFrame** (`phone-frame`): Responsive iPhone device bezel with Dynamic Island, status bar indicators, and customizable screen slot.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/phone-frame.json`
+
+---
+
+## 2. Verified Free CDN Endpoints (Zero Auth / MIT & CC0)
+
+- **UI Icons (Iconify):** `https://cdn.jsdelivr.net/npm/@iconify-json/<prefix>/icons.json` (`lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`)
+- **Soft 3D Icons (1,000 MIT):** `https://cdn.jsdelivr.net/npm/@iconify-json/withicons-soft3d/icons.json`
+- **Clay 3D Icons (1,000 MIT):** `https://cdn.jsdelivr.net/npm/@iconify-json/withicons-clay/icons.json`
+- **unDraw Full Scenes (MIT):** `https://data.jsdelivr.com/v1/package/gh/balazser/undraw-svg-collection@main`
+- **3D Fluent Objects (MIT):** `https://data.jsdelivr.com/v1/package/gh/microsoft/fluentui-emoji@main?structure=flat`
+- **Color Palettes (1,000 MIT):** `https://cdn.jsdelivr.net/npm/nice-color-palettes@4.0.0/1000.json`
+- **Google Fonts Index (MIT):** `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/<serif|sans-serif|display|monospace>/fonts.json`
+
+---
+
+## 3. All 30 Starter Design Systems (`registry:style`)
+
+### Linear Dark (`linear-dark`)
+- **Industry:** SaaS · **Mode:** dark · **Radius:** `8px`
+- **Tagline:** Obsidian zinc surfaces, hair-thin borders, and electric indigo focus.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#09090B`, surface `#111114`, text `#F4F4F5`, muted `#A1A1AA`, primary `#5E6AD2`, accent `#818CF8`, border `#27272A`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-linear-dark.json`
+
+### Vercel Monochrome (`vercel-monochrome`)
+- **Industry:** Developer · **Mode:** light · **Radius:** `6px`
+- **Tagline:** Stark black-and-white Swiss precision with razor-sharp contrast.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFFFFF`, surface `#FAFAFA`, text `#09090B`, muted `#52525B`, primary `#09090B`, accent `#0070F3`, border `#E4E4E7`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-vercel-monochrome.json`
+
+### Stripe Crisp (`stripe-crisp`)
+- **Industry:** Fintech · **Mode:** light · **Radius:** `12px`
+- **Tagline:** Confident navy slate typography paired with iconic blurple depth.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#F6F9FC`, surface `#FFFFFF`, text `#0A2540`, muted `#425466`, primary `#635BFF`, accent `#00D4B6`, border `#E2E8F0`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-stripe-crisp.json`
+
+### Supabase Emerald (`supabase-emerald`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `6px`
+- **Tagline:** Developer-first dark charcoal paired with signature emerald green.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#121212`, surface `#1C1C1C`, text `#EDEDED`, muted `#8F8F8F`, primary `#3ECF8E`, accent `#24B47E`, border `#2E2E2E`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-supabase-emerald.json`
+
+### Raycast Midnight (`raycast-midnight`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `10px`
+- **Tagline:** Deep graphite command-palette surfaces energized by coral red accents.
+- **Fonts:** Heading `Space Grotesk`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#0C0C0E`, surface `#16161A`, text `#FAFAFA`, muted `#9CA3AF`, primary `#FF6363`, accent `#FF8787`, border `#27272E`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-raycast-midnight.json`
+
+### Warm Paper (`warm-paper`)
+- **Industry:** AI · **Mode:** light · **Radius:** `12px`
+- **Tagline:** Claude-style warm parchment canvas with calm terracotta clarity.
+- **Fonts:** Heading `Newsreader`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#FAF8F5`, surface `#FFFFFF`, text `#1F1E1B`, muted `#6E6B64`, primary `#D97757`, accent `#B45309`, border `#E8E3D9`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-warm-paper.json`
+
+### Notion Minimal (`notion-minimal`)
+- **Industry:** SaaS · **Mode:** light · **Radius:** `8px`
+- **Tagline:** Friendly off-white workspace paper with relaxed human readability.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `IBM Plex Mono`
+- **Colors:** bg `#FFFEFC`, surface `#F7F6F3`, text `#37352F`, muted `#787774`, primary `#2383E2`, accent `#E16259`, border `#E7E5E4`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-notion-minimal.json`
+
+### Bento SaaS (`bento-saas`)
+- **Industry:** AI · **Mode:** light · **Radius:** `16px`
+- **Tagline:** Modular rounded tile system built for clean AI dashboards and grids.
+- **Fonts:** Heading `Outfit`, Body `Plus Jakarta Sans`, Mono `JetBrains Mono`
+- **Colors:** bg `#F4F5F7`, surface `#FFFFFF`, text `#111827`, muted `#6B7280`, primary `#4F46E5`, accent `#0EA5E9`, border `#E5E7EB`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-bento-saas.json`
+
+### Soft Slate (`soft-slate`)
+- **Industry:** SaaS · **Mode:** light · **Radius:** `10px`
+- **Tagline:** Cool daylight slate surfaces with trustworthy cobalt accents.
+- **Fonts:** Heading `Manrope`, Body `Inter`, Mono `Fira Code`
+- **Colors:** bg `#F8FAFC`, surface `#FFFFFF`, text `#0F172A`, muted `#64748B`, primary `#2563EB`, accent `#06B6D4`, border `#CBD5E1`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-soft-slate.json`
+
+### Editorial Serif (`editorial-serif`)
+- **Industry:** Media · **Mode:** light · **Radius:** `10px`
+- **Tagline:** Magazine-grade storytelling pairing classic serif headlines with terracotta.
+- **Fonts:** Heading `Playfair Display`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#FAF7F2`, surface `#FFFFFF`, text `#1F1B18`, muted `#6B625B`, primary `#C85A32`, accent `#8C3B1F`, border `#E6DFD5`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-editorial-serif.json`
+
+### Swiss Grid (`swiss-grid`)
+- **Industry:** Studio · **Mode:** light · **Radius:** `0px`
+- **Tagline:** Strict 0px geometric typography driven by Vermilion red focal blocks.
+- **Fonts:** Heading `Space Grotesk`, Body `DM Sans`, Mono `Space Mono`
+- **Colors:** bg `#F7F7F5`, surface `#FFFFFF`, text `#111111`, muted `#555555`, primary `#E63946`, accent `#111111`, border `#D4D4D0`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-swiss-grid.json`
+
+### Obsidian Gold (`obsidian-gold`)
+- **Industry:** Studio · **Mode:** dark · **Radius:** `6px`
+- **Tagline:** Velvet obsidian dark canvas illuminated by champagne gold typography.
+- **Fonts:** Heading `Cormorant Garamond`, Body `Inter`, Mono `IBM Plex Mono`
+- **Colors:** bg `#0A0908`, surface `#141210`, text `#F5EFE6`, muted `#A89F91`, primary `#D4AF37`, accent `#F3E5AB`, border `#2A251E`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-obsidian-gold.json`
+
+### Nordic Frost (`nordic-frost`)
+- **Industry:** Studio · **Mode:** light · **Radius:** `12px`
+- **Tagline:** Serene Scandinavian mist palette with fjord teal accents and calm poise.
+- **Fonts:** Heading `Instrument Serif`, Body `Plus Jakarta Sans`, Mono `JetBrains Mono`
+- **Colors:** bg `#F3F6F7`, surface `#FFFFFF`, text `#1B2A30`, muted `#5D727A`, primary `#2F6F7E`, accent `#5FA8B8`, border `#D5E0E4`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-nordic-frost.json`
+
+### Neo-Brutalist (`neo-brutalist`)
+- **Industry:** Commerce · **Mode:** light · **Radius:** `4px`
+- **Tagline:** High-energy creator aesthetic with thick black strokes and hard shadows.
+- **Fonts:** Heading `Space Grotesk`, Body `DM Sans`, Mono `Space Mono`
+- **Colors:** bg `#F4F4F0`, surface `#FFFFFF`, text `#000000`, muted `#3F3F46`, primary `#FF90E8`, accent `#FFC900`, border `#000000`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-neo-brutalist.json`
+
+### Retro Terminal (`retro-terminal`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `2px`
+- **Tagline:** CRT phosphor-green monospace craft built for hackers and CLI tools.
+- **Fonts:** Heading `JetBrains Mono`, Body `JetBrains Mono`, Mono `JetBrains Mono`
+- **Colors:** bg `#050A06`, surface `#0B140D`, text `#4ADE80`, muted `#22C55E`, primary `#22C55E`, accent `#86EFAC`, border `#14532D`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-retro-terminal.json`
+
+### Cyber Neon (`cyber-neon`)
+- **Industry:** Media · **Mode:** dark · **Radius:** `8px`
+- **Tagline:** Midnight synthwave canvas electrified by cyan and neon magenta.
+- **Fonts:** Heading `Sora`, Body `Inter`, Mono `Fira Code`
+- **Colors:** bg `#070614`, surface `#110E26`, text `#F0F9FF`, muted `#94A3B8`, primary `#00F5D4`, accent `#F72585`, border `#2E2656`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-cyber-neon.json`
+
+### Pastel Candy (`pastel-candy`)
+- **Industry:** Commerce · **Mode:** light · **Radius:** `16px`
+- **Tagline:** Playful soft-lilac and coral SaaS palette with friendly rounded corners.
+- **Fonts:** Heading `Bricolage Grotesque`, Body `Plus Jakarta Sans`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFF7FA`, surface `#FFFFFF`, text `#2B193D`, muted `#6E5A82`, primary `#EC4899`, accent `#8B5CF6`, border `#F3D5E5`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-pastel-candy.json`
+
+### Earthy Solarpunk (`earthy-solarpunk`)
+- **Industry:** Studio · **Mode:** light · **Radius:** `12px`
+- **Tagline:** Organic moss, warm cream, and sunlit ochre built for sustainable tools.
+- **Fonts:** Heading `Fraunces`, Body `DM Sans`, Mono `IBM Plex Mono`
+- **Colors:** bg `#F4F1EA`, surface `#FFFDF8`, text `#1C2B1E`, muted `#5A6B5C`, primary `#2D6A4F`, accent `#D97706`, border `#D8D2C5`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-earthy-solarpunk.json`
+
+### ElevenLabs Dark (`elevenlabs-dark`)
+- **Industry:** AI · **Mode:** dark · **Radius:** `12px`
+- **Tagline:** Cinematic midnight black canvas with crisp white type and electric indigo focus.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#0B0B0F`, surface `#14141B`, text `#FAFAFA`, muted `#A1A1AA`, primary `#FFFFFF`, accent `#6366F1`, border `#23232E`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-elevenlabs-dark.json`
+
+### Cursor IDE (`cursor-ide`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `8px`
+- **Tagline:** Deep charcoal editor surfaces, hairline dividers, and monospace telemetry labels.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#0D0D0F`, surface `#151519`, text `#F4F4F5`, muted `#8E8E98`, primary `#F4F4F5`, accent `#60A5FA`, border `#232329`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-cursor-ide.json`
+
+### Resend Dark (`resend-dark`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `8px`
+- **Tagline:** Pure OLED black canvas with subtle emerald delivery glow and mono clarity.
+- **Fonts:** Heading `Space Grotesk`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#000000`, surface `#0A0B0D`, text `#EDEDED`, muted `#8A8F98`, primary `#EDEDED`, accent `#10B981`, border `#1F2227`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-resend-dark.json`
+
+### Replit Warm (`replit-warm`)
+- **Industry:** AI · **Mode:** light · **Radius:** `12px`
+- **Tagline:** Warm cream workspace canvas energized by bold Replit orange bento tiles.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `IBM Plex Mono`
+- **Colors:** bg `#FCFAF6`, surface `#FFFFFF`, text `#1C2333`, muted `#5F6777`, primary `#F26207`, accent `#0079F2`, border `#E6E1D6`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-replit-warm.json`
+
+### Mercury Fintech (`mercury-fintech`)
+- **Industry:** Fintech · **Mode:** light · **Radius:** `10px`
+- **Tagline:** Calm #F8F9FB surface, poised slate navy ink, and crisp indigo control accents.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#F8F9FB`, surface `#FFFFFF`, text `#1E293B`, muted `#64748B`, primary `#4F46E5`, accent `#1E293B`, border `#E2E8F0`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-mercury-fintech.json`
+
+### Clerk Auth (`clerk-auth`)
+- **Industry:** SaaS · **Mode:** light · **Radius:** `8px`
+- **Tagline:** Crisp white authentication cards with signature #6C47FF violet focus.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFFFFF`, surface `#FAFAFC`, text `#131316`, muted `#5E5F6E`, primary `#6C47FF`, accent `#8B5CF6`, border `#E4E4E9`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-clerk-auth.json`
+
+### Spotify Dark (`spotify-dark`)
+- **Industry:** Media · **Mode:** dark · **Radius:** `12px`
+- **Tagline:** Iconic #121212 media canvas driven by #1DB954 emerald CTAs and bold sans.
+- **Fonts:** Heading `Outfit`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#121212`, surface `#1E1E1E`, text `#FFFFFF`, muted `#B3B3B3`, primary `#1DB954`, accent `#1ED760`, border `#2A2A2A`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-spotify-dark.json`
+
+### Airbnb Warm (`airbnb-warm`)
+- **Industry:** Commerce · **Mode:** light · **Radius:** `16px`
+- **Tagline:** Friendly #FFFFFF marketplace canvas with #FF385C coral and soft 16px cards.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `DM Sans`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFFFFF`, surface `#F7F7F7`, text `#222222`, muted `#717171`, primary `#FF385C`, accent `#E00B41`, border `#DDDDDD`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-airbnb-warm.json`
+
+### Duolingo Playful (`duolingo-playful`)
+- **Industry:** Media · **Mode:** light · **Radius:** `14px`
+- **Tagline:** Cheerful white canvas, #58CC02 lime energy, and tactile 3D bottom-border buttons.
+- **Fonts:** Heading `Outfit`, Body `Plus Jakarta Sans`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFFFFF`, surface `#F7F7F7`, text `#3C3C3C`, muted `#777777`, primary `#58CC02`, accent `#1CB0F6`, border `#E5E5E5`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-duolingo-playful.json`
+
+### Teenage Engineering (`teenage-engineering`)
+- **Industry:** Studio · **Mode:** light · **Radius:** `2px`
+- **Tagline:** Industrial #EDEDEB hardware aluminum, #FF4D00 safety orange, and technical mono.
+- **Fonts:** Heading `Space Mono`, Body `IBM Plex Mono`, Mono `JetBrains Mono`
+- **Colors:** bg `#EDEDEB`, surface `#F7F7F5`, text `#141414`, muted `#5E5E5B`, primary `#FF4D00`, accent `#141414`, border `#C9C9C4`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-teenage-engineering.json`
+
+### Mintlify Docs (`mintlify-docs`)
+- **Industry:** Developer · **Mode:** light · **Radius:** `10px`
+- **Tagline:** Reading-optimized white documentation canvas paired with #0D9373 mint clarity.
+- **Fonts:** Heading `Inter`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#FFFFFF`, surface `#F8FAF9`, text `#0F172A`, muted `#475569`, primary `#0D9373`, accent `#16A34A`, border `#E2E8F0`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-mintlify-docs.json`
+
+### Nuxt Emerald (`nuxt-emerald`)
+- **Industry:** Developer · **Mode:** dark · **Radius:** `10px`
+- **Tagline:** Deep #020420 midnight navy canvas illuminated by #00DC82 green glow.
+- **Fonts:** Heading `Plus Jakarta Sans`, Body `Inter`, Mono `JetBrains Mono`
+- **Colors:** bg `#020420`, surface `#0B102E`, text `#F8FAFC`, muted `#94A3B8`, primary `#00DC82`, accent `#38BDF8`, border `#1E293B`
+- **shadcn CLI:** `npx shadcn@latest add https://developrkit.netlify.app/r/theme-nuxt-emerald.json`
+
+---
+
+## 4. Ready-Made Frontend & UI AI Skills (`SKILL.md`)
+
+### anti-slop-frontend (`anti-slop-frontend` · UI & Aesthetics)
+Eliminates generic AI purple-gradient templates; enforces intentional typography, hierarchy, and restraint.
+
+---
+name: anti-slop-frontend
+description: Build distinctive, human-crafted web interfaces instead of generic AI templates, neon purple gradients, or repetitive centered hero clutter.
+---
+
+# Anti-Slop Frontend Craft Rules
+
+## Core Aesthetic Mandate
+1. Reject default AI clichés: never default to violet-to-pink hero gradients, glowing orb backdrops behind every card, or random Lucide icons dropped next to every bullet point.
+2. Lead with typography and spacing before decoration: establish contrast through font weight (`600`/`700` vs `400`), tight display tracking (`-0.025em`), and generous surface breathing room.
+3. Limit the palette to a grounded base (`#FFFFFF` / `#09090B`), a subtle secondary surface (`#F8FAFC` / `#18181B`), one crisp hairline border token, and at most one intentional accent color.
+
+## Layout & Copy Discipline
+- Write concise, concrete UI copy (2–6 word headings, specific action labels like "Export JSON" instead of "Get Started Today").
+- Avoid filling empty space with decorative stat counters, fake testimonials, or unrequested floating badges.
+- Keep card internals scannable: max 3 data points per card before moving details into an inspect modal or drawer.
+
+## Verification Checklist
+- Strip any shadow, blur, or gradient that does not serve hierarchy or readability.
+- Confirm dark and light modes both maintain crisp text contrast and calm visual balance.
+
+---
+
+### tailwind-composition (`tailwind-composition` · Tailwind & CSS)
+Clean utility composition, responsive breakpoints, darkMode class patterns, and zero arbitrary-value bloat.
+
+---
+name: tailwind-composition
+description: Write clean, predictable Tailwind CSS utility classes with consistent responsive breakpoints and darkMode class variants while avoiding arbitrary-value sprawl.
+---
+
+# Tailwind Composition Standards
+
+## Utility Hygiene
+1. Prefer standard Tailwind scale tokens (`p-4`, `gap-3`, `rounded-xl`, `text-xs`, `max-w-6xl`) over arbitrary bracket values (`p-[17px]`, `text-[13.5px]`) unless matching an exact external spec.
+2. Pair every light surface class explicitly with its `dark:` counterpart (`border-zinc-200 bg-white dark:border-zinc-800 dark:bg-zinc-950`) when `darkMode: "class"` is active.
+3. Keep class strings ordered cleanly: layout (`flex`, `grid`), sizing (`h-9`, `w-full`), spacing (`gap-2`, `px-3`), border/bg, typography, and interactive states (`hover:`, `focus-visible:`).
+
+## Component Extraction
+- Never copy-paste 120-character button class strings across 8 components without extracting a shared constant map (`VARIANT_STYLES`) or small UI component.
+- Use CSS Grid (`grid-cols-1 sm:grid-cols-2 lg:grid-cols-3`) instead of brittle manual flex-basis percentages for card grids.
+- Apply `tabular-nums` on dynamic counters, metrics, prices, and timer readouts to prevent layout jitter.
+
+---
+
+### bento-saas-layout (`bento-saas-layout` · UI & Aesthetics)
+Asymmetric bento grids, clear visual rhythm, and crisp card borders & spacing scales for SaaS dashboards.
+
+---
+name: bento-saas-layout
+description: Design balanced asymmetric bento grids and SaaS feature showcases with consistent card radii, hairline borders, and visual rhythm.
+---
+
+# Bento SaaS Layout Architecture
+
+## Grid Proportions
+1. Use a 12-column or 6-column desktop grid (`lg:grid-cols-6`) so tiles mix spans cleanly (`lg:col-span-4` + `lg:col-span-2`, then `lg:col-span-2` + `lg:col-span-4`) rather than uniform boxes everywhere.
+2. Reserve wide spans (`col-span-4`) for interactive mini-UI previews, charts, or code snippets; use compact spans (`col-span-2`) for single focal metrics or concise feature callouts.
+3. Collapse cleanly to a single column (`grid-cols-1`) on small screens and a 2-column grid (`md:grid-cols-2`) on tablets.
+
+## Surface & Border Discipline
+- Use consistent outer padding (`p-5` or `p-6`), uniform grid gaps (`gap-4`), and nested border radii (`rounded-2xl` outer card framing `rounded-xl` inner preview elements).
+- Favor subtle `1px` borders over heavy drop shadows so dense bento layouts feel sharp and engineered.
+
+---
+
+### dark-mode-tokens (`dark-mode-tokens` · Tailwind & CSS)
+Layered surface elevation (#09090b -> #18181b), hairline borders, and readable muted text contrast.
+
+---
+name: dark-mode-tokens
+description: Structure dark-mode surfaces using layered zinc/slate elevation, subtle translucent borders, and WCAG-compliant muted foreground ink.
+---
+
+# Dark Mode Token System
+
+## Surface Elevation Ladder
+1. Avoid pure `#000000` canvas backgrounds unless aiming for high-contrast OLED art direction; prefer deep neutral `#09090B` (`bg-zinc-950`) for page background.
+2. Step elevated cards and popovers cleanly to `#111114` / `#18181B` (`bg-zinc-900`), keeping sticky headers translucent (`bg-zinc-950/85 backdrop-blur-md`).
+3. Separate surfaces using crisp `1px` hairline borders (`border-zinc-800` or `rgba(255,255,255,0.08)`) rather than gray murky shadows.
+
+## Ink & Accent Contrast
+- Primary body text: `#F4F4F5` (`text-zinc-100`).
+- Secondary/muted labels: `#A1A1AA` (`text-zinc-400`) — never dip below zinc-500 on dark cards for readable prose.
+- Keep accent colors slightly luminous on dark surfaces and tone down saturated backgrounds (`bg-indigo-500/15 text-indigo-300 border-indigo-500/30`).
+
+---
+
+### accessible-forms-ux (`accessible-forms-ux` · Accessibility & UX)
+Semantic labels, keyboard focus rings, inline validation states, and clear disabled/loading feedback.
+
+---
+name: accessible-forms-ux
+description: Implement accessible forms, modals, and interactive controls with proper semantic HTML, visible focus rings, and clear inline validation feedback.
+---
+
+# Accessible Forms & Interactive UX Rules
+
+## Semantics & Keyboard Navigation
+1. Every `<input>`, `<textarea>`, and `<select>` must have an explicit visible `<label>` (linked via wrapping or `htmlFor`) — never rely solely on `placeholder` text as the field label.
+2. Preserve visible keyboard focus styling (`focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500`) instead of stripping focus indicators globally.
+3. Support `Escape` to close modals/drawers/popovers, `aria-modal="true"`, and clickable backdrop dismissal.
+
+## Feedback & Validation States
+- Associate validation errors right beneath the field using crisp text + icon indicators (not color alone) and `aria-invalid="true"`.
+- Reflect async submission or clipboard actions cleanly via disabled button states (`disabled:opacity-50`) and brief status feedback (`Copied`, spinner, or toast notification).
+
+---
+
+### micro-interaction-polish (`micro-interaction-polish` · Motion & Polish)
+150–250ms cubic-bezier transitions, reduced-motion respect, and tactile hover/active states.
+
+---
+name: micro-interaction-polish
+description: Add crisp, purposeful micro-interactions using GPU-composited properties, fast timings, and reduced-motion fallbacks.
+---
+
+# Micro-Interaction & Motion Polish
+
+## Timing & Easing
+1. Keep UI state transitions snappy: `150ms` for hover/color/border shifts and `200ms–260ms` for drawers, popovers, and reveal states.
+2. Prefer expressive easing (`cubic-bezier(0.16, 1, 0.3, 1)` or Tailwind `transition-colors`) over sluggish default `ease` curves on interactive controls.
+3. Animate only GPU-friendly properties (`transform`, `opacity`, `color`, `border-color`) — never transition `width`, `height`, or `top/left` layout geometry on hover.
+
+## Tactile States & Respecting Preferences
+- Give primary clickable buttons subtle feedback (`active:scale-[0.98] transition`) and clean icon state swaps (e.g., Copy icon swapping to a green Check icon for 1200ms).
+- Honor `@media (prefers-reduced-motion: reduce)` (`motion-reduce:transition-none`) on animated marquees, floating cards, or looping tracks.
+
+---
+
+### landing-page-conversion (`landing-page-conversion` · UI & Aesthetics)
+Above-the-fold clarity, social proof placement, pricing hierarchy, and crisp high-contrast CTAs.
+
+---
+name: landing-page-conversion
+description: Structure SaaS and product landing pages around clear value communication, visual proof, scannable pricing, and uncluttered CTAs.
+---
+
+# Landing Page Conversion Architecture
+
+## Above-the-Fold Focus
+1. Pair a specific value headline (`6–12` words) with a concrete 1-sentence subtitle explaining who it serves and why it matters.
+2. Present one primary CTA ("Start Free" / "Try Live Demo") paired optionally with one secondary text/outline action — never three competing equal-weight buttons.
+3. Show real product UI or an interactive live preview immediately below or beside the hero rather than abstract stock illustrations.
+
+## Trust, Pricing & Footer Rhythm
+- Anchor claims with real proof near decision points (open-source stars, partner logos, concise customer quotes with name + role).
+- Highlight one recommended pricing tier cleanly using border contrast and a concise badge ("Popular"), keeping feature comparison bullets scannable (`<= 6` rows per card).
+
+---
+
+### responsive-mobile-audit (`responsive-mobile-audit` · Accessibility & UX)
+Overflow prevention, 44px touch targets, fluid clamp() typography, and clean mobile navigation patterns.
+
+---
+name: responsive-mobile-audit
+description: Audit layouts across 375px mobile through 1440px desktop viewports to prevent horizontal overflow, cramped touch targets, and clipped code blocks.
+---
+
+# Responsive Mobile Audit Rules
+
+## Layout & Overflow Protection
+1. Ensure zero unwanted horizontal page scroll (`overflow-x-hidden` only if children are disciplined; use `min-w-0` on flex/grid children containing `truncate` or `<pre>` code blocks).
+2. Wrap horizontal tab bars or filter pill groups cleanly (`flex-wrap` or `overflow-x-auto`) with generous side padding (`px-4 sm:px-6`).
+3. Use fluid `clamp()` sizing or responsive step classes (`text-xl sm:text-3xl`) so display headlines never force single-word wrapping on `375px` viewports.
+
+## Touch Targets & Density
+- Maintain comfortable tap areas (`min-h-[36px]` to `44px` on primary mobile controls and icon buttons) with at least `8px` (`gap-2`) separation between adjacent actions.
+- Stack two-column inspector/code panels cleanly on mobile (`grid-cols-1 lg:grid-cols-2`).
+
+---
+
+### svg-icon-consistency (`svg-icon-consistency` · Motion & Polish)
+Unified stroke widths, currentColor inheritance, and accessible aria-hidden vs aria-label SVG rules.
+
+---
+name: svg-icon-consistency
+description: Keep inline SVG icons and UI illustrations crisp, theme-aware, consistent in optical weight, and screen-reader safe.
+---
+
+# SVG & Icon Consistency Guidelines
+
+## Optical & Visual Alignment
+1. Stick to one icon system and matching stroke weight across an interface (`stroke-width="2"` for `16px–24px` UI icons, `1.5` for larger display graphics).
+2. Always use `stroke="currentColor"` (or `fill="currentColor"` for solid icons) instead of hardcoded `#000000` or `#FFFFFF` fills so icons adapt automatically to Light/Dark mode and hover states.
+3. Explicitly include `xmlns="http://www.w3.org/2000/svg"`, `viewBox="0 0 24 24"`, and `shrink-0` in flex rows so labels never squish icons.
+
+## Accessibility Attributes
+- Decorative icons paired alongside text labels must carry `aria-hidden="true"` so screen readers skip redundant announcements.
+- Icon-only buttons (`Copy`, `Close`, `Settings`) must provide an explicit `aria-label` on the parent `<button>`.
+
+---
+
+### design-system-enforcer (`design-system-enforcer` · Tailwind & CSS)
+Strict DESIGN.md / tokens.css adherence so AI coding tools never invent random hex codes or mismatched radii.
+
+---
+name: design-system-enforcer
+description: Enforce strict adherence to the project DESIGN.md specification and CSS custom properties so AI agents never introduce off-brand colors, fonts, or border radii.
+---
+
+# Design System Enforcer
+
+## Source-of-Truth Protocol
+1. Before creating or styling any UI component, read `DESIGN.md` or `:root` tokens (`tokens.css`) and reuse the exact declared background, surface, border, ink, primary, and accent tokens.
+2. Never invent one-off hex colors (`#3B82F6`, `#A855F7`) or substitute a different border radius (`rounded-full` when the system specifies `8px`) unless explicitly requested.
+3. Match the declared Heading, Body, and Mono font families and verify font `<link>` / CSS imports exist in `index.html` or root CSS.
+
+## Review Before Finishing
+- Scan the diff for rogue inline styles, unapproved color literals, or mixed component styles.
+- Verify every new screen looks like it belongs to the exact same product family as existing views.
+
+---
+
+### oil-ui-design-review (`oil-ui-design-review` · UI & Aesthetics)
+MIT design-review workflow: 3-direction visual exploration, DESIGN.md enforcement, and screenshot self-audit.
+
+---
+name: oil-ui-design-review
+description: Apply a structured 3-direction visual exploration, DESIGN.md token enforcement, and final screenshot self-audit before shipping UI work (oil-oil/oil-ui MIT workflow).
+---
+
+# Oil-UI Design Review & Exploration Skill
+
+## 1. Explore 3 Distinct Directions First
+1. Before writing final layout code on a major page or screen, sketch three clear aesthetic directions (e.g., Minimal Typographic, High-Density Modular Bento, Warm Editorial) and compare visual hierarchy rather than picking the first cliché layout.
+2. Anchor every layout decision in user flow: clear primary action, calm breathing room, and zero ornamental clutter.
+
+## 2. Enforce DESIGN.md & Visual Restraint
+- Lock palette, font pairings, border widths, and radius directly to the project `DESIGN.md` tokens.
+- Ensure card density stays readable: align badges, keep action bars single-line (`whitespace-nowrap`), and separate metadata from primary CTAs.
+
+## 3. Screenshot & Viewport Self-Audit
+- Verify desktop (`1440px`), tablet (`768px`), and mobile (`375px`) viewports before declaring done.
+- Inspect contrast, clipping, popovers near viewport edges, and both Light + Dark mode surfaces.
+
+---
+
+### ai-chat-interface (`ai-chat-interface` · Accessibility & UX)
+MIT conversational UI patterns: streaming states, tool-call cards, reasoning blocks, and auto-growing prompt inputs.
+
+---
+name: ai-chat-interface
+description: Build resilient, legible AI chat & agent interfaces featuring streaming response feedback, collapsible reasoning blocks, tool-call status cards, and auto-growing prompt composers (prompt-kit / kokonutui MIT patterns).
+---
+
+# AI Chat & Agent Interface Patterns
+
+## 1. Auto-Growing Prompt Composer
+1. Start at 1–2 rows, auto-grow smoothly up to `~160px`, and submit on `Enter` (`Shift+Enter` for newline).
+2. Show crisp model/attachment chips and toggle the Send arrow directly into an accessible **Stop** button (`aria-label="Stop generating"`) while streaming.
+
+## 2. Streaming, Reasoning & Tool-Call Clarity
+- Render assistant responses incrementally with subtle cursor/pulse feedback and zero layout shift.
+- Wrap internal chain-of-thought or multi-step tool calls inside collapsible `<details>` or accordion surfaces so the main answer stays calm and scannable.
+- Include one-click **Copy Message** and **Regenerate** controls plus clear error/retry banners if generation fails.
+
+---
+
+### shadcn-cli-v4-oklch (`shadcn-cli-v4-oklch` · Tailwind & CSS)
+2026 shadcn/ui CLI v4 registry workflows, OKLCH @theme inline tokens, Base UI/Radix hygiene, and lint checks.
+
+---
+name: shadcn-cli-v4-oklch
+description: Author and install 2026 shadcn/ui CLI v4 components and static /r/*.json registry items using perceptual OKLCH @theme inline tokens, Base UI / Radix accessibility primitives, and registry lint verification.
+---
+
+# shadcn CLI v4 & OKLCH Registry Skill
+
+## 1. Perceptual OKLCH & Tailwind v4 Tokens
+1. Declare semantic surface, foreground, muted, primary, and border tokens using `oklch(...)` inside `:root` / `.dark` and expose them via Tailwind v4 `@theme inline`.
+2. Keep component surfaces strictly token-driven (`bg-background`, `text-foreground`, `border-border`) so themes swap cleanly via CLI.
+
+## 2. Static Registry & Primitive Discipline
+- Serve valid JSON manifests matching `https://ui.shadcn.com/schema/registry-item.json` (`registry:ui` or `registry:style`) with accurate `dependencies` arrays.
+- Preserve keyboard navigation, focus-visible rings, and ARIA attributes when using Radix UI or Base UI primitives.
+- Run project build and `shadcn-ui/lint` / schema checks after updating registry outputs.

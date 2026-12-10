@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-editorial-serif",
+  "type": "registry:style",
+  "title": "Editorial Serif Theme",
+  "description": "Media (light mode) — Magazine-grade storytelling pairing classic serif headlines with terracotta.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "10px"
+    },
+    "light": {
+      "background": "#FAF7F2",
+      "card": "#FFFFFF",
+      "foreground": "#1F1B18",
+      "muted-foreground": "#6B625B",
+      "primary": "#C85A32",
+      "accent": "#8C3B1F",
+      "border": "#E6DFD5",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-editorial-serif.css",
+      "type": "registry:style",
+      "content": "/* Editorial Serif (Media · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FAF7F2;\n  --color-surface: #FFFFFF;\n  --color-text: #1F1B18;\n  --color-muted: #6B625B;\n  --color-primary: #C85A32;\n  --color-accent: #8C3B1F;\n  --color-border: #E6DFD5;\n  --font-heading: 'Playfair Display', serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 10px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Editorial Serif */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FAF7F2;\n  --color-surface: #FFFFFF;\n  --color-text: #1F1B18;\n  --color-muted: #6B625B;\n  --color-primary: #C85A32;\n  --color-accent: #8C3B1F;\n  --color-border: #E6DFD5;\n  --font-heading: \"Playfair Display\", serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

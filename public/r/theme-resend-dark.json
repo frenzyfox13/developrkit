@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-resend-dark",
+  "type": "registry:style",
+  "title": "Resend Dark Theme",
+  "description": "Developer (dark mode) — Pure OLED black canvas with subtle emerald delivery glow and mono clarity.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "8px"
+    },
+    "dark": {
+      "background": "#000000",
+      "card": "#0A0B0D",
+      "foreground": "#EDEDED",
+      "muted-foreground": "#8A8F98",
+      "primary": "#EDEDED",
+      "accent": "#10B981",
+      "border": "#1F2227",
+      "radius": "8px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-resend-dark.css",
+      "type": "registry:style",
+      "content": "/* Resend Dark (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #000000;\n  --color-surface: #0A0B0D;\n  --color-text: #EDEDED;\n  --color-muted: #8A8F98;\n  --color-primary: #EDEDED;\n  --color-accent: #10B981;\n  --color-border: #1F2227;\n  --font-heading: 'Space Grotesk', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 8px;\n}\n.dark {\n  --color-bg: #000000;\n  --color-surface: #0A0B0D;\n  --color-text: #EDEDED;\n  --color-muted: #8A8F98;\n  --color-primary: #EDEDED;\n  --color-accent: #10B981;\n  --color-border: #1F2227;\n}\n/* Tailwind CSS v4 @theme — Resend Dark */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #000000;\n  --color-surface: #0A0B0D;\n  --color-text: #EDEDED;\n  --color-muted: #8A8F98;\n  --color-primary: #EDEDED;\n  --color-accent: #10B981;\n  --color-border: #1F2227;\n  --font-heading: \"Space Grotesk\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 8px;\n}\n"
+    }
+  ]
+}

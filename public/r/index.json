@@ -1,0 +1,376 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "developrkit",
+  "homepage": "https://developrkit.netlify.app",
+  "count": 44,
+  "items": [
+    {
+      "name": "closing-tiles",
+      "type": "registry:ui",
+      "title": "ClosingTiles",
+      "description": "Interactive 3D rotating sphere of mosaic tiles with pointer drag/hover boost and a real WebGL shader CTA button.",
+      "url": "https://developrkit.netlify.app/r/closing-tiles.json"
+    },
+    {
+      "name": "webgl-aurora",
+      "type": "registry:ui",
+      "title": "WebGLAurora",
+      "description": "Hardware-accelerated GLSL FBM fragment shader rendering fluid atmospheric aurora ribbons with offscreen pause.",
+      "url": "https://developrkit.netlify.app/r/webgl-aurora.json"
+    },
+    {
+      "name": "webgl-shader-orb",
+      "type": "registry:ui",
+      "title": "WebGLShaderOrb",
+      "description": "Glowing 3D Fresnel plasma sphere built in raw WebGL GLSL with adjustable chromatic dispersion and rim bloom.",
+      "url": "https://developrkit.netlify.app/r/webgl-shader-orb.json"
+    },
+    {
+      "name": "spotlight-tilt-card",
+      "type": "registry:ui",
+      "title": "SpotlightTiltCard",
+      "description": "Mouse-tracking 3D perspective tilt surface paired with a smooth radial cursor glare layer and crisp border craft.",
+      "url": "https://developrkit.netlify.app/r/spotlight-tilt-card.json"
+    },
+    {
+      "name": "magnetic-dock",
+      "type": "registry:ui",
+      "title": "MagneticDock",
+      "description": "macOS-style magnification dock using smooth cosine distance falloff, hover tooltips, and Lucide icons.",
+      "url": "https://developrkit.netlify.app/r/magnetic-dock.json"
+    },
+    {
+      "name": "border-beam-card",
+      "type": "registry:ui",
+      "title": "BorderBeamCard",
+      "description": "Animated rotating conic gradient border-beam card powered by pure CSS keyframes and mask layering.",
+      "url": "https://developrkit.netlify.app/r/border-beam-card.json"
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "BentoGrid",
+      "description": "Responsive 3-column feature bento grid with subtle hover lift, Lucide icon badges, and configurable spans.",
+      "url": "https://developrkit.netlify.app/r/bento-grid.json"
+    },
+    {
+      "name": "sliding-pill-tabs",
+      "type": "registry:ui",
+      "title": "SlidingPillTabs",
+      "description": "Accessible tablist with spring CSS sliding active-pill indicator and ArrowLeft / ArrowRight keyboard navigation.",
+      "url": "https://developrkit.netlify.app/r/sliding-pill-tabs.json"
+    },
+    {
+      "name": "stepper-wizard",
+      "type": "registry:ui",
+      "title": "StepperWizard",
+      "description": "Multi-step onboarding/checkout wizard with clickable step circles, progress track, error & complete states.",
+      "url": "https://developrkit.netlify.app/r/stepper-wizard.json"
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "NumberTicker",
+      "description": "Intersection-observed animated number counter with cubic-out easing, prefix/suffix, decimals & Replay button.",
+      "url": "https://developrkit.netlify.app/r/number-ticker.json"
+    },
+    {
+      "name": "ai-prompt-input",
+      "type": "registry:ui",
+      "title": "AiPromptInput",
+      "description": "Modern AI chat composer with auto-growing textarea, model switcher chips, file chip, and Send/Stop toggle.",
+      "url": "https://developrkit.netlify.app/r/ai-prompt-input.json"
+    },
+    {
+      "name": "browser-frame",
+      "type": "registry:ui",
+      "title": "BrowserFrame",
+      "description": "Clean macOS/Arc-style browser window wrapper with HTTPS lock pill, traffic lights, and Light/Dark chrome.",
+      "url": "https://developrkit.netlify.app/r/browser-frame.json"
+    },
+    {
+      "name": "terminal-frame",
+      "type": "registry:ui",
+      "title": "TerminalFrame",
+      "description": "Developer CLI terminal frame with window controls, 1-click Copy button, prompt accent, and command output.",
+      "url": "https://developrkit.netlify.app/r/terminal-frame.json"
+    },
+    {
+      "name": "phone-frame",
+      "type": "registry:ui",
+      "title": "PhoneFrame",
+      "description": "Responsive iPhone device bezel with Dynamic Island, status bar indicators, and customizable screen slot.",
+      "url": "https://developrkit.netlify.app/r/phone-frame.json"
+    },
+    {
+      "name": "theme-linear-dark",
+      "type": "registry:style",
+      "title": "Linear Dark Theme",
+      "industry": "SaaS",
+      "mode": "dark",
+      "description": "Obsidian zinc surfaces, hair-thin borders, and electric indigo focus.",
+      "url": "https://developrkit.netlify.app/r/theme-linear-dark.json"
+    },
+    {
+      "name": "theme-vercel-monochrome",
+      "type": "registry:style",
+      "title": "Vercel Monochrome Theme",
+      "industry": "Developer",
+      "mode": "light",
+      "description": "Stark black-and-white Swiss precision with razor-sharp contrast.",
+      "url": "https://developrkit.netlify.app/r/theme-vercel-monochrome.json"
+    },
+    {
+      "name": "theme-stripe-crisp",
+      "type": "registry:style",
+      "title": "Stripe Crisp Theme",
+      "industry": "Fintech",
+      "mode": "light",
+      "description": "Confident navy slate typography paired with iconic blurple depth.",
+      "url": "https://developrkit.netlify.app/r/theme-stripe-crisp.json"
+    },
+    {
+      "name": "theme-supabase-emerald",
+      "type": "registry:style",
+      "title": "Supabase Emerald Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "Developer-first dark charcoal paired with signature emerald green.",
+      "url": "https://developrkit.netlify.app/r/theme-supabase-emerald.json"
+    },
+    {
+      "name": "theme-raycast-midnight",
+      "type": "registry:style",
+      "title": "Raycast Midnight Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "Deep graphite command-palette surfaces energized by coral red accents.",
+      "url": "https://developrkit.netlify.app/r/theme-raycast-midnight.json"
+    },
+    {
+      "name": "theme-warm-paper",
+      "type": "registry:style",
+      "title": "Warm Paper Theme",
+      "industry": "AI",
+      "mode": "light",
+      "description": "Claude-style warm parchment canvas with calm terracotta clarity.",
+      "url": "https://developrkit.netlify.app/r/theme-warm-paper.json"
+    },
+    {
+      "name": "theme-notion-minimal",
+      "type": "registry:style",
+      "title": "Notion Minimal Theme",
+      "industry": "SaaS",
+      "mode": "light",
+      "description": "Friendly off-white workspace paper with relaxed human readability.",
+      "url": "https://developrkit.netlify.app/r/theme-notion-minimal.json"
+    },
+    {
+      "name": "theme-bento-saas",
+      "type": "registry:style",
+      "title": "Bento SaaS Theme",
+      "industry": "AI",
+      "mode": "light",
+      "description": "Modular rounded tile system built for clean AI dashboards and grids.",
+      "url": "https://developrkit.netlify.app/r/theme-bento-saas.json"
+    },
+    {
+      "name": "theme-soft-slate",
+      "type": "registry:style",
+      "title": "Soft Slate Theme",
+      "industry": "SaaS",
+      "mode": "light",
+      "description": "Cool daylight slate surfaces with trustworthy cobalt accents.",
+      "url": "https://developrkit.netlify.app/r/theme-soft-slate.json"
+    },
+    {
+      "name": "theme-editorial-serif",
+      "type": "registry:style",
+      "title": "Editorial Serif Theme",
+      "industry": "Media",
+      "mode": "light",
+      "description": "Magazine-grade storytelling pairing classic serif headlines with terracotta.",
+      "url": "https://developrkit.netlify.app/r/theme-editorial-serif.json"
+    },
+    {
+      "name": "theme-swiss-grid",
+      "type": "registry:style",
+      "title": "Swiss Grid Theme",
+      "industry": "Studio",
+      "mode": "light",
+      "description": "Strict 0px geometric typography driven by Vermilion red focal blocks.",
+      "url": "https://developrkit.netlify.app/r/theme-swiss-grid.json"
+    },
+    {
+      "name": "theme-obsidian-gold",
+      "type": "registry:style",
+      "title": "Obsidian Gold Theme",
+      "industry": "Studio",
+      "mode": "dark",
+      "description": "Velvet obsidian dark canvas illuminated by champagne gold typography.",
+      "url": "https://developrkit.netlify.app/r/theme-obsidian-gold.json"
+    },
+    {
+      "name": "theme-nordic-frost",
+      "type": "registry:style",
+      "title": "Nordic Frost Theme",
+      "industry": "Studio",
+      "mode": "light",
+      "description": "Serene Scandinavian mist palette with fjord teal accents and calm poise.",
+      "url": "https://developrkit.netlify.app/r/theme-nordic-frost.json"
+    },
+    {
+      "name": "theme-neo-brutalist",
+      "type": "registry:style",
+      "title": "Neo-Brutalist Theme",
+      "industry": "Commerce",
+      "mode": "light",
+      "description": "High-energy creator aesthetic with thick black strokes and hard shadows.",
+      "url": "https://developrkit.netlify.app/r/theme-neo-brutalist.json"
+    },
+    {
+      "name": "theme-retro-terminal",
+      "type": "registry:style",
+      "title": "Retro Terminal Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "CRT phosphor-green monospace craft built for hackers and CLI tools.",
+      "url": "https://developrkit.netlify.app/r/theme-retro-terminal.json"
+    },
+    {
+      "name": "theme-cyber-neon",
+      "type": "registry:style",
+      "title": "Cyber Neon Theme",
+      "industry": "Media",
+      "mode": "dark",
+      "description": "Midnight synthwave canvas electrified by cyan and neon magenta.",
+      "url": "https://developrkit.netlify.app/r/theme-cyber-neon.json"
+    },
+    {
+      "name": "theme-pastel-candy",
+      "type": "registry:style",
+      "title": "Pastel Candy Theme",
+      "industry": "Commerce",
+      "mode": "light",
+      "description": "Playful soft-lilac and coral SaaS palette with friendly rounded corners.",
+      "url": "https://developrkit.netlify.app/r/theme-pastel-candy.json"
+    },
+    {
+      "name": "theme-earthy-solarpunk",
+      "type": "registry:style",
+      "title": "Earthy Solarpunk Theme",
+      "industry": "Studio",
+      "mode": "light",
+      "description": "Organic moss, warm cream, and sunlit ochre built for sustainable tools.",
+      "url": "https://developrkit.netlify.app/r/theme-earthy-solarpunk.json"
+    },
+    {
+      "name": "theme-elevenlabs-dark",
+      "type": "registry:style",
+      "title": "ElevenLabs Dark Theme",
+      "industry": "AI",
+      "mode": "dark",
+      "description": "Cinematic midnight black canvas with crisp white type and electric indigo focus.",
+      "url": "https://developrkit.netlify.app/r/theme-elevenlabs-dark.json"
+    },
+    {
+      "name": "theme-cursor-ide",
+      "type": "registry:style",
+      "title": "Cursor IDE Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "Deep charcoal editor surfaces, hairline dividers, and monospace telemetry labels.",
+      "url": "https://developrkit.netlify.app/r/theme-cursor-ide.json"
+    },
+    {
+      "name": "theme-resend-dark",
+      "type": "registry:style",
+      "title": "Resend Dark Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "Pure OLED black canvas with subtle emerald delivery glow and mono clarity.",
+      "url": "https://developrkit.netlify.app/r/theme-resend-dark.json"
+    },
+    {
+      "name": "theme-replit-warm",
+      "type": "registry:style",
+      "title": "Replit Warm Theme",
+      "industry": "AI",
+      "mode": "light",
+      "description": "Warm cream workspace canvas energized by bold Replit orange bento tiles.",
+      "url": "https://developrkit.netlify.app/r/theme-replit-warm.json"
+    },
+    {
+      "name": "theme-mercury-fintech",
+      "type": "registry:style",
+      "title": "Mercury Fintech Theme",
+      "industry": "Fintech",
+      "mode": "light",
+      "description": "Calm #F8F9FB surface, poised slate navy ink, and crisp indigo control accents.",
+      "url": "https://developrkit.netlify.app/r/theme-mercury-fintech.json"
+    },
+    {
+      "name": "theme-clerk-auth",
+      "type": "registry:style",
+      "title": "Clerk Auth Theme",
+      "industry": "SaaS",
+      "mode": "light",
+      "description": "Crisp white authentication cards with signature #6C47FF violet focus.",
+      "url": "https://developrkit.netlify.app/r/theme-clerk-auth.json"
+    },
+    {
+      "name": "theme-spotify-dark",
+      "type": "registry:style",
+      "title": "Spotify Dark Theme",
+      "industry": "Media",
+      "mode": "dark",
+      "description": "Iconic #121212 media canvas driven by #1DB954 emerald CTAs and bold sans.",
+      "url": "https://developrkit.netlify.app/r/theme-spotify-dark.json"
+    },
+    {
+      "name": "theme-airbnb-warm",
+      "type": "registry:style",
+      "title": "Airbnb Warm Theme",
+      "industry": "Commerce",
+      "mode": "light",
+      "description": "Friendly #FFFFFF marketplace canvas with #FF385C coral and soft 16px cards.",
+      "url": "https://developrkit.netlify.app/r/theme-airbnb-warm.json"
+    },
+    {
+      "name": "theme-duolingo-playful",
+      "type": "registry:style",
+      "title": "Duolingo Playful Theme",
+      "industry": "Media",
+      "mode": "light",
+      "description": "Cheerful white canvas, #58CC02 lime energy, and tactile 3D bottom-border buttons.",
+      "url": "https://developrkit.netlify.app/r/theme-duolingo-playful.json"
+    },
+    {
+      "name": "theme-teenage-engineering",
+      "type": "registry:style",
+      "title": "Teenage Engineering Theme",
+      "industry": "Studio",
+      "mode": "light",
+      "description": "Industrial #EDEDEB hardware aluminum, #FF4D00 safety orange, and technical mono.",
+      "url": "https://developrkit.netlify.app/r/theme-teenage-engineering.json"
+    },
+    {
+      "name": "theme-mintlify-docs",
+      "type": "registry:style",
+      "title": "Mintlify Docs Theme",
+      "industry": "Developer",
+      "mode": "light",
+      "description": "Reading-optimized white documentation canvas paired with #0D9373 mint clarity.",
+      "url": "https://developrkit.netlify.app/r/theme-mintlify-docs.json"
+    },
+    {
+      "name": "theme-nuxt-emerald",
+      "type": "registry:style",
+      "title": "Nuxt Emerald Theme",
+      "industry": "Developer",
+      "mode": "dark",
+      "description": "Deep #020420 midnight navy canvas illuminated by #00DC82 green glow.",
+      "url": "https://developrkit.netlify.app/r/theme-nuxt-emerald.json"
+    }
+  ]
+}

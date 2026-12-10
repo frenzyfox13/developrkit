@@ -1,7 +1,7 @@
 // ============================================================================
-// SVG Icons & Brand Logos Gallery — DeveloprKit (Chunk 8)
+// SVG Icons & Illustrations Gallery — DeveloprKit
 // Features:
-//   - Top view switch: "UI Icons" vs "Brand Logos (SVGL)" + "★ Favorites" filter
+//   - Top view switch: "UI Icons" vs "Illustrations" + "★ Favorites" filter
 //   - 6 on-demand Iconify packs cached in memory (Lucide, Tabler, Phosphor,
 //     Solar, Heroicons, Pixelarticons) with 120-per-page pagination
 //   - EveryIcon-style toolbar:
@@ -11,11 +11,11 @@
 //         16px-64px size slider + Reset)
 //   - Hover Copy & Star (★) actions persisted to localStorage (developrkit_fav_icons)
 //   - Inspect modal with large preview, Copy SVG, Copy React JSX, Download .svg
-//   - SVGL Brand Logos mode with sessionStorage cache, search, Copy SVG, Download .svg
+//   - Illustrations mode (unDraw Full Scenes & 3D Fluent Objects)
 // Add more Iconify packs in ICON_PACKS or color swatches in COLOR_SWATCHES below.
 // ============================================================================
 
-import { Fragment, useEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
 import NativeSponsorCard from '../components/NativeSponsorCard.jsx';
 import {
   Search,
@@ -29,18 +29,19 @@ import {
   X,
   RotateCcw,
   Shapes,
-  Sparkles,
   Plus,
+  Box,
 } from 'lucide-react';
+
+const IllustrationsPanel = lazy(() =>
+  import('../components/icons/IllustrationsPanel.jsx')
+);
 
 // ============================================================================
 // Configuration & Constants
 // ============================================================================
 const ICONIFY_PAGE_SIZE = 120;
-const SVGL_PAGE_SIZE = 60;
 const FAV_STORAGE_KEY = 'developrkit_fav_icons';
-const SVGL_SESSION_KEY = 'developrkit_svgl_cache_v1';
-const SVGL_API_URL = 'https://api.svgl.app';
 
 const DEFAULT_ICON_SIZE = 26;
 const DEFAULT_ICON_COLOR = 'currentColor';
@@ -80,8 +81,6 @@ const COLOR_SWATCHES = [
 // Module-Level Memory Caches (instant switching across packs & tabs)
 // ============================================================================
 const iconPackCache = new Map();
-let svglListCache = null;
-const svglSvgTextCache = new Map();
 
 // ============================================================================
 // SVG, JSX & Storage Helpers
@@ -193,23 +192,6 @@ function loadSavedFavorites() {
   }
 }
 
-function resolveSvglRoute(route) {
-  if (!route) return '';
-  if (typeof route === 'string') return route;
-  if (typeof route === 'object') {
-    const isDarkDoc = document.documentElement.classList.contains('dark');
-    return isDarkDoc
-      ? route.dark || route.light || ''
-      : route.light || route.dark || '';
-  }
-  return '';
-}
-
-function normalizeSvglCategory(category) {
-  if (Array.isArray(category)) return category.join(', ');
-  return String(category || 'Brand');
-}
-
 // ============================================================================
 // Main Gallery Component
 // ============================================================================
@@ -219,12 +201,43 @@ export default function SvgIconsGallery({
   starterKit,
   onToggleKitIcon,
   onOpenSponsor,
+  initialSearchSeed,
 }) {
   const notify = showToast || onShowToast || (() => {});
 
-  // Top-level mode: 'icons' | 'svgl'
+  // Top-level mode: 'icons' | 'illustrations'
   const [viewMode, setViewMode] = useState('icons');
+  const [initialIllusStyle, setInitialIllusStyle] = useState('undraw');
   const [favoritesOnly, setFavoritesOnly] = useState(false);
+
+  useEffect(() => {
+    const q = initialSearchSeed?.query?.trim().toLowerCase();
+    if (!q) return;
+
+    if (
+      q.includes('undraw') ||
+      q.includes('soft 3d') ||
+      q.includes('soft3d') ||
+      q.includes('clay') ||
+      q.includes('3d') ||
+      q.includes('fluent') ||
+      q.includes('illustration') ||
+      q.includes('vector') ||
+      q.includes('scene')
+    ) {
+      setViewMode('illustrations');
+      setFavoritesOnly(false);
+      if (q.includes('clay')) {
+        setInitialIllusStyle('clay');
+      } else if (q.includes('soft')) {
+        setInitialIllusStyle('soft3d');
+      } else if (q.includes('3d') || q.includes('fluent')) {
+        setInitialIllusStyle('3d');
+      } else {
+        setInitialIllusStyle('undraw');
+      }
+    }
+  }, [initialSearchSeed]);
 
   // UI Icons state
   const [activePack, setActivePack] = useState('lucide');
@@ -251,12 +264,6 @@ export default function SvgIconsGallery({
 
   // Persistent favorites stored in localStorage
   const [favorites, setFavorites] = useState(loadSavedFavorites);
-
-  // Brand Logos (SVGL) state
-  const [svglLogos, setSvglLogos] = useState(() => svglListCache || []);
-  const [isSvglLoading, setIsSvglLoading] = useState(false);
-  const [svglError, setSvglError] = useState('');
-  const [svglVisibleCount, setSvglVisibleCount] = useState(SVGL_PAGE_SIZE);
 
   const filtersPopoverRef = useRef(null);
 
@@ -369,71 +376,9 @@ export default function SvgIconsGallery({
     }
   }, [activePack, viewMode, favoritesOnly]);
 
-  // --------------------------------------------------------------------------
-  // SVGL Brand Logos Loader (Fetched on Switch + Cached in sessionStorage)
-  // --------------------------------------------------------------------------
-  const loadSvglLogos = async (forceRefresh = false) => {
-    if (!forceRefresh && svglListCache) {
-      setSvglLogos(svglListCache);
-      return;
-    }
-
-    if (!forceRefresh) {
-      try {
-        const cached = sessionStorage.getItem(SVGL_SESSION_KEY);
-        if (cached) {
-          const parsed = JSON.parse(cached);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            svglListCache = parsed;
-            setSvglLogos(parsed);
-            return;
-          }
-        }
-      } catch {
-        // Ignore invalid cache
-      }
-    }
-
-    setIsSvglLoading(true);
-    setSvglError('');
-
-    try {
-      const response = await fetch(SVGL_API_URL);
-      if (!response.ok) {
-        throw new Error(`HTTP ${response.status}`);
-      }
-      const data = await response.json();
-      if (!Array.isArray(data)) {
-        throw new Error('Unexpected SVGL response');
-      }
-
-      svglListCache = data;
-      setSvglLogos(data);
-
-      try {
-        sessionStorage.setItem(SVGL_SESSION_KEY, JSON.stringify(data));
-      } catch {
-        // Ignore storage quota errors
-      }
-    } catch {
-      setSvglError(
-        'Could not reach https://api.svgl.app right now. Please check your connection or retry.'
-      );
-    } finally {
-      setIsSvglLoading(false);
-    }
-  };
-
-  useEffect(() => {
-    if (viewMode === 'svgl') {
-      loadSvglLogos(false);
-    }
-  }, [viewMode]);
-
   // Reset pagination when filters change
   useEffect(() => {
     setVisibleCount(ICONIFY_PAGE_SIZE);
-    setSvglVisibleCount(SVGL_PAGE_SIZE);
   }, [searchQuery, activePack, favoritesOnly, viewMode]);
 
   // Active icon dataset (either saved Favorites across packs or current pack)
@@ -457,27 +402,6 @@ export default function SvgIconsGallery({
   const remainingIconsCount = Math.max(
     0,
     filteredIcons.length - visibleIcons.length
-  );
-
-  // Filtered SVGL brand logos
-  const filteredLogos = useMemo(() => {
-    const clean = searchQuery.trim().toLowerCase();
-    if (!clean) return svglLogos;
-    return svglLogos.filter((logo) => {
-      const title = String(logo.title || '').toLowerCase();
-      const cat = normalizeSvglCategory(logo.category).toLowerCase();
-      return title.includes(clean) || cat.includes(clean);
-    });
-  }, [svglLogos, searchQuery]);
-
-  const visibleLogos = useMemo(
-    () => filteredLogos.slice(0, svglVisibleCount),
-    [filteredLogos, svglVisibleCount]
-  );
-
-  const remainingLogosCount = Math.max(
-    0,
-    filteredLogos.length - visibleLogos.length
   );
 
   // --------------------------------------------------------------------------
@@ -545,59 +469,6 @@ export default function SvgIconsGallery({
     notify(`Downloaded ${icon.name}.svg`);
   };
 
-  // Fetches raw SVG from SVGL route URL (cached per URL)
-  const fetchSvglRawSvg = async (logoUrl) => {
-    if (svglSvgTextCache.has(logoUrl)) {
-      return svglSvgTextCache.get(logoUrl);
-    }
-    const response = await fetch(logoUrl);
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    const text = await response.text();
-    svglSvgTextCache.set(logoUrl, text);
-    return text;
-  };
-
-  const handleCopySvgl = async (logo) => {
-    const logoUrl = resolveSvglRoute(logo.route);
-    if (!logoUrl) {
-      notify('No SVG route found for this brand.');
-      return;
-    }
-
-    try {
-      const rawSvg = await fetchSvglRawSvg(logoUrl);
-      await copyText(rawSvg, `Copied ${logo.title} SVG.`, `svgl-${logo.id}`);
-    } catch {
-      notify(`Could not fetch ${logo.title} SVG directly — try opening SVGL.`);
-    }
-  };
-
-  const handleDownloadSvgl = async (logo) => {
-    const logoUrl = resolveSvglRoute(logo.route);
-    if (!logoUrl) return;
-
-    try {
-      const rawSvg = await fetchSvglRawSvg(logoUrl);
-      const blob = new Blob([rawSvg], { type: 'image/svg+xml;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
-      const slug = String(logo.title || 'logo')
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, '-');
-
-      const anchor = document.createElement('a');
-      anchor.href = blobUrl;
-      anchor.download = `${slug}.svg`;
-      document.body.appendChild(anchor);
-      anchor.click();
-      document.body.removeChild(anchor);
-      URL.revokeObjectURL(blobUrl);
-
-      notify(`Downloaded ${slug}.svg`);
-    } catch {
-      notify(`Could not download ${logo.title}.svg directly.`);
-    }
-  };
-
   const resetPreviewControls = () => {
     setIconColor(DEFAULT_ICON_COLOR);
     setIconSize(DEFAULT_ICON_SIZE);
@@ -611,7 +482,7 @@ export default function SvgIconsGallery({
     <div className="mt-5 space-y-5">
       {/* --------------------------------------------------------------------
           Top Controls Bar:
-          Row 1: View Switch (UI Icons | Brand Logos SVGL) + ★ Favorites Pill
+          Row 1: View Switch (UI Icons | Illustrations) + ★ Favorites Pill
           Row 2: Search + EveryIcon Controls (Click Mode, S/M/L, Filters Popover)
           Row 3: Pack Selector Pills (in UI Icons mode)
          -------------------------------------------------------------------- */}
@@ -642,19 +513,19 @@ export default function SvgIconsGallery({
               <button
                 type="button"
                 role="tab"
-                aria-selected={viewMode === 'svgl'}
+                aria-selected={viewMode === 'illustrations'}
                 onClick={() => {
-                  setViewMode('svgl');
+                  setViewMode('illustrations');
                   setFavoritesOnly(false);
                 }}
-                className={`inline-flex items-center gap-1.5 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  viewMode === 'svgl'
+                className={`inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                  viewMode === 'illustrations'
                     ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
                     : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
                 }`}
               >
-                <Sparkles className="h-3.5 w-3.5" />
-                <span>Brand Logos (SVGL)</span>
+                <Box className="h-3.5 w-3.5 shrink-0" />
+                <span>Illustrations</span>
               </button>
             </div>
 
@@ -682,10 +553,8 @@ export default function SvgIconsGallery({
           </div>
 
           <span className="font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-            {viewMode === 'svgl'
-              ? isSvglLoading
-                ? 'Loading SVGL logos...'
-                : `${filteredLogos.length.toLocaleString()} brand logos`
+            {viewMode === 'illustrations'
+              ? 'unDraw Scenes · Fluent 3D'
               : isPackLoading && !favoritesOnly
                 ? `Loading ${activePackLabel}...`
                 : `${filteredIcons.length.toLocaleString()} icons`}
@@ -701,8 +570,8 @@ export default function SvgIconsGallery({
               value={searchQuery}
               onChange={(event) => setSearchQuery(event.target.value)}
               placeholder={
-                viewMode === 'svgl'
-                  ? 'Search brand logos (e.g. React, Stripe, Vercel)...'
+                viewMode === 'illustrations'
+                  ? 'Search unDraw scenes or 3D Fluent objects...'
                   : `Search ${favoritesOnly ? 'favorites' : activePackLabel} (e.g. arrow, mail, sparkles)...`
               }
               className="h-9 w-full rounded-lg border border-zinc-200 bg-white pl-8 pr-8 text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-600"
@@ -936,7 +805,7 @@ export default function SvgIconsGallery({
           )}
         </div>
 
-        {/* Row 3: 6 Iconify Pack Selector Pills (hidden when viewing Favorites or SVGL) */}
+        {/* Row 3: 6 Iconify Pack Selector Pills (hidden when viewing Favorites or Illustrations) */}
         {viewMode === 'icons' && !favoritesOnly && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 pt-2.5 dark:border-zinc-800/80">
             <div className="flex flex-wrap items-center gap-1.5">
@@ -969,7 +838,7 @@ export default function SvgIconsGallery({
           </div>
         )}
 
-        {/* Friendly Error Banners */}
+        {/* Friendly Error Banner */}
         {viewMode === 'icons' && !favoritesOnly && packError && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
             <span>{packError}</span>
@@ -983,26 +852,12 @@ export default function SvgIconsGallery({
             </button>
           </div>
         )}
-
-        {viewMode === 'svgl' && svglError && (
-          <div className="flex flex-wrap items-center justify-between gap-2 rounded-lg border border-amber-200 bg-amber-50 px-3 py-2 text-xs text-amber-800 dark:border-amber-900/50 dark:bg-amber-950/30 dark:text-amber-300">
-            <span>{svglError}</span>
-            <button
-              type="button"
-              onClick={() => loadSvglLogos(true)}
-              className="inline-flex items-center gap-1 font-medium underline underline-offset-2"
-            >
-              <RefreshCw className="h-3 w-3" />
-              <span>Retry</span>
-            </button>
-          </div>
-        )}
       </div>
 
       {/* --------------------------------------------------------------------
           MODE A: UI Icons Grid (Multi-Pack Iconify + Favorites)
          -------------------------------------------------------------------- */}
-      {viewMode === 'icons' ? (
+      {viewMode === 'icons' && (
         isPackLoading && !favoritesOnly && packIcons.length === 0 ? (
           <div className={`grid gap-2.5 ${CARD_DENSITIES[cardDensity]}`}>
             {Array.from({ length: 24 }).map((_, idx) => (
@@ -1192,102 +1047,25 @@ export default function SvgIconsGallery({
             )}
           </>
         )
-      ) : /* ------------------------------------------------------------------
-             MODE B: Brand Logos (SVGL)
-            ------------------------------------------------------------------ */
-      isSvglLoading && svglLogos.length === 0 ? (
-        <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-          {Array.from({ length: 18 }).map((_, idx) => (
-            <div
-              key={idx}
-              className="h-32 animate-pulse rounded-xl border border-zinc-200 bg-zinc-100/70 dark:border-zinc-800 dark:bg-zinc-900/50"
-            />
-          ))}
-        </div>
-      ) : filteredLogos.length === 0 ? (
-        <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-10 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/30 dark:text-zinc-400">
-          No brand logos match &ldquo;{searchQuery}&rdquo;.
-        </div>
-      ) : (
-        <>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6">
-            {visibleLogos.map((logo) => {
-              const logoUrl = resolveSvglRoute(logo.route);
-              const categoryText = normalizeSvglCategory(logo.category);
-              const isCopied = copiedKey === `svgl-${logo.id}`;
+      )}
 
-              return (
-                <article
-                  key={`${logo.id}-${logo.title}`}
-                  className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white p-3 transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
-                >
-                  <div className="flex flex-col items-center text-center">
-                    <div className="flex h-14 w-full items-center justify-center rounded-lg bg-zinc-50/70 p-2 dark:bg-zinc-900/50">
-                      {logoUrl ? (
-                        <img
-                          src={logoUrl}
-                          alt={logo.title}
-                          loading="lazy"
-                          className="max-h-9 max-w-[72px] object-contain"
-                        />
-                      ) : (
-                        <span className="text-[10px] text-zinc-400">No SVG</span>
-                      )}
-                    </div>
-
-                    <h3 className="mt-2.5 w-full truncate text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                      {logo.title}
-                    </h3>
-                    <span className="mt-0.5 w-full truncate text-[10px] text-zinc-500 dark:text-zinc-400">
-                      {categoryText}
-                    </span>
-                  </div>
-
-                  <div className="mt-3 flex items-center gap-1.5 border-t border-zinc-100 pt-2 dark:border-zinc-900">
-                    <button
-                      type="button"
-                      onClick={() => handleCopySvgl(logo)}
-                      className="inline-flex h-7 flex-1 items-center justify-center gap-1 rounded-md border border-zinc-200 bg-white px-2 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-                    >
-                      {isCopied ? (
-                        <Check className="h-3 w-3 text-emerald-500" />
-                      ) : (
-                        <Copy className="h-3 w-3" />
-                      )}
-                      <span>{isCopied ? 'Copied' : 'Copy SVG'}</span>
-                    </button>
-
-                    <button
-                      type="button"
-                      onClick={() => handleDownloadSvgl(logo)}
-                      className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md border border-zinc-200 bg-white text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
-                      aria-label={`Download ${logo.title}.svg`}
-                      title={`Download ${logo.title}.svg`}
-                    >
-                      <Download className="h-3 w-3" />
-                    </button>
-                  </div>
-                </article>
-              );
-            })}
-          </div>
-
-          {remainingLogosCount > 0 && (
-            <div className="flex justify-center pt-2">
-              <button
-                type="button"
-                onClick={() =>
-                  setSvglVisibleCount((prev) => prev + SVGL_PAGE_SIZE)
-                }
-                className="inline-flex items-center gap-2 rounded-lg border border-zinc-200 bg-white px-4 py-2 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
-              >
-                <span>
-                  Load more ({remainingLogosCount.toLocaleString()} remaining)
-                </span>
-              </button>
+      {/* --------------------------------------------------------------------
+          MODE B: Modern MIT Illustrations (Lazy Loaded)
+         -------------------------------------------------------------------- */}
+      {viewMode === 'illustrations' && (
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+              Loading Illustrations studio...
             </div>
-          )}
-        </>
+          }
+        >
+          <IllustrationsPanel
+            searchQuery={searchQuery}
+            initialStyleTab={initialIllusStyle}
+            notify={notify}
+          />
+        </Suspense>
       )}
 
       {/* --------------------------------------------------------------------

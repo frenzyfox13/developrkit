@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-teenage-engineering",
+  "type": "registry:style",
+  "title": "Teenage Engineering Theme",
+  "description": "Studio (light mode) — Industrial #EDEDEB hardware aluminum, #FF4D00 safety orange, and technical mono.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'IBM Plex Mono', monospace",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "2px"
+    },
+    "light": {
+      "background": "#EDEDEB",
+      "card": "#F7F7F5",
+      "foreground": "#141414",
+      "muted-foreground": "#5E5E5B",
+      "primary": "#FF4D00",
+      "accent": "#141414",
+      "border": "#C9C9C4",
+      "radius": "2px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-teenage-engineering.css",
+      "type": "registry:style",
+      "content": "/* Teenage Engineering (Studio · light mode) — DeveloprKit */\n:root {\n  --color-bg: #EDEDEB;\n  --color-surface: #F7F7F5;\n  --color-text: #141414;\n  --color-muted: #5E5E5B;\n  --color-primary: #FF4D00;\n  --color-accent: #141414;\n  --color-border: #C9C9C4;\n  --font-heading: 'Space Mono', monospace;\n  --font-body: 'IBM Plex Mono', monospace;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 2px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Teenage Engineering */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #EDEDEB;\n  --color-surface: #F7F7F5;\n  --color-text: #141414;\n  --color-muted: #5E5E5B;\n  --color-primary: #FF4D00;\n  --color-accent: #141414;\n  --color-border: #C9C9C4;\n  --font-heading: \"Space Mono\", monospace;\n  --font-body: \"IBM Plex Mono\", monospace;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 2px;\n}\n"
+    }
+  ]
+}

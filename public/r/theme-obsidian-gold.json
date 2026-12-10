@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-obsidian-gold",
+  "type": "registry:style",
+  "title": "Obsidian Gold Theme",
+  "description": "Studio (dark mode) — Velvet obsidian dark canvas illuminated by champagne gold typography.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'IBM Plex Mono', monospace",
+      "radius-base": "6px"
+    },
+    "dark": {
+      "background": "#0A0908",
+      "card": "#141210",
+      "foreground": "#F5EFE6",
+      "muted-foreground": "#A89F91",
+      "primary": "#D4AF37",
+      "accent": "#F3E5AB",
+      "border": "#2A251E",
+      "radius": "6px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-obsidian-gold.css",
+      "type": "registry:style",
+      "content": "/* Obsidian Gold (Studio · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #0A0908;\n  --color-surface: #141210;\n  --color-text: #F5EFE6;\n  --color-muted: #A89F91;\n  --color-primary: #D4AF37;\n  --color-accent: #F3E5AB;\n  --color-border: #2A251E;\n  --font-heading: 'Cormorant Garamond', serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'IBM Plex Mono', monospace;\n  --radius-base: 6px;\n}\n.dark {\n  --color-bg: #0A0908;\n  --color-surface: #141210;\n  --color-text: #F5EFE6;\n  --color-muted: #A89F91;\n  --color-primary: #D4AF37;\n  --color-accent: #F3E5AB;\n  --color-border: #2A251E;\n}\n/* Tailwind CSS v4 @theme — Obsidian Gold */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #0A0908;\n  --color-surface: #141210;\n  --color-text: #F5EFE6;\n  --color-muted: #A89F91;\n  --color-primary: #D4AF37;\n  --color-accent: #F3E5AB;\n  --color-border: #2A251E;\n  --font-heading: \"Cormorant Garamond\", serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"IBM Plex Mono\", monospace;\n  --radius-base: 6px;\n}\n"
+    }
+  ]
+}

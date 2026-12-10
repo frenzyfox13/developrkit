@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-stripe-crisp",
+  "type": "registry:style",
+  "title": "Stripe Crisp Theme",
+  "description": "Fintech (light mode) — Confident navy slate typography paired with iconic blurple depth.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "12px"
+    },
+    "light": {
+      "background": "#F6F9FC",
+      "card": "#FFFFFF",
+      "foreground": "#0A2540",
+      "muted-foreground": "#425466",
+      "primary": "#635BFF",
+      "accent": "#00D4B6",
+      "border": "#E2E8F0",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-stripe-crisp.css",
+      "type": "registry:style",
+      "content": "/* Stripe Crisp (Fintech · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F6F9FC;\n  --color-surface: #FFFFFF;\n  --color-text: #0A2540;\n  --color-muted: #425466;\n  --color-primary: #635BFF;\n  --color-accent: #00D4B6;\n  --color-border: #E2E8F0;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 12px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Stripe Crisp */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F6F9FC;\n  --color-surface: #FFFFFF;\n  --color-text: #0A2540;\n  --color-muted: #425466;\n  --color-primary: #635BFF;\n  --color-accent: #00D4B6;\n  --color-border: #E2E8F0;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

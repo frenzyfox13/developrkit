@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-mercury-fintech",
+  "type": "registry:style",
+  "title": "Mercury Fintech Theme",
+  "description": "Fintech (light mode) — Calm #F8F9FB surface, poised slate navy ink, and crisp indigo control accents.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "10px"
+    },
+    "light": {
+      "background": "#F8F9FB",
+      "card": "#FFFFFF",
+      "foreground": "#1E293B",
+      "muted-foreground": "#64748B",
+      "primary": "#4F46E5",
+      "accent": "#1E293B",
+      "border": "#E2E8F0",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-mercury-fintech.css",
+      "type": "registry:style",
+      "content": "/* Mercury Fintech (Fintech · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F8F9FB;\n  --color-surface: #FFFFFF;\n  --color-text: #1E293B;\n  --color-muted: #64748B;\n  --color-primary: #4F46E5;\n  --color-accent: #1E293B;\n  --color-border: #E2E8F0;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 10px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Mercury Fintech */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F8F9FB;\n  --color-surface: #FFFFFF;\n  --color-text: #1E293B;\n  --color-muted: #64748B;\n  --color-primary: #4F46E5;\n  --color-accent: #1E293B;\n  --color-border: #E2E8F0;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

@@ -110,26 +110,50 @@ export default function AiDocsModal({ isOpen, onClose, showToast }) {
           </button>
         </div>
 
-        {/* Live /llms.txt Link Box */}
-        <div className="mt-4 flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
-          <div className="min-w-0">
-            <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
-              Endpoint
+        {/* Live /llms.txt + /llms-full.txt + /r/registry.json Endpoints */}
+        <div className="mt-4 space-y-2">
+          <div className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-3 py-2.5 dark:border-zinc-800 dark:bg-zinc-900/50">
+            <div className="min-w-0">
+              <div className="text-[10px] font-medium uppercase tracking-wider text-zinc-400 dark:text-zinc-500">
+                Compact Index
+              </div>
+              <div className="truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">
+                {llmsUrl}
+              </div>
             </div>
-            <div className="truncate font-mono text-xs text-zinc-800 dark:text-zinc-200">
-              {llmsUrl}
-            </div>
+
+            <a
+              href="/llms.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-600"
+            >
+              <span>Open</span>
+              <ExternalLink className="h-3 w-3" />
+            </a>
           </div>
 
-          <a
-            href="/llms.txt"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 rounded-md border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:border-zinc-600"
-          >
-            <span>Open</span>
-            <ExternalLink className="h-3 w-3" />
-          </a>
+          <div className="grid grid-cols-2 gap-2">
+            <a
+              href="/llms-full.txt"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/60 px-3 py-2 text-xs font-mono text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-300 dark:hover:border-zinc-700"
+            >
+              <span className="truncate">/llms-full.txt</span>
+              <ExternalLink className="h-3 w-3 shrink-0" />
+            </a>
+
+            <a
+              href="/r/registry.json"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/60 px-3 py-2 text-xs font-mono text-zinc-700 transition-colors hover:border-zinc-300 hover:text-zinc-950 dark:border-zinc-800 dark:bg-zinc-900/40 dark:text-zinc-300 dark:hover:border-zinc-700"
+            >
+              <span className="truncate">/r/registry.json</span>
+              <ExternalLink className="h-3 w-3 shrink-0" />
+            </a>
+          </div>
         </div>
 
         {/* Preview of AI IDE Prompt */}

@@ -20,6 +20,7 @@ import {
   Wrench,
   Bot,
   Eye,
+  Cpu,
 } from 'lucide-react';
 
 import Navbar from './components/Navbar.jsx';
@@ -48,6 +49,9 @@ const AgentSkillsGallery = lazy(() =>
   import('./galleries/AgentSkillsGallery.jsx')
 );
 const ToolsGallery = lazy(() => import('./galleries/ToolsGallery.jsx'));
+const InteractiveLabGallery = lazy(() =>
+  import('./galleries/InteractiveLabGallery.jsx')
+);
 
 const THEME_STORAGE_KEY = 'developrkit-theme';
 const STARTER_KIT_STORAGE_KEY = 'developrkit_starter_kit';
@@ -60,6 +64,7 @@ const EMPTY_STARTER_KIT = {
   font: null,
   icons: [],
   skills: [],
+  labComponents: [],
 };
 
 // UTF-8 safe base64url helpers for ?kit= shareable Starter Kit links
@@ -98,6 +103,7 @@ const TAB_ICONS = {
   directory: Compass,
   skills: Bot,
   tools: Wrench,
+  lab: Cpu,
 };
 
 export default function App() {
@@ -203,6 +209,9 @@ export default function App() {
           font: parsed?.font || null,
           icons: Array.isArray(parsed?.icons) ? parsed.icons.slice(0, 24) : [],
           skills: Array.isArray(parsed?.skills) ? parsed.skills : [],
+          labComponents: Array.isArray(parsed?.labComponents)
+            ? parsed.labComponents
+            : [],
         };
       }
     } catch {
@@ -431,6 +440,40 @@ export default function App() {
     [showToast]
   );
 
+  const toggleKitLab = useCallback(
+    (component) => {
+      setStarterKit((prev) => {
+        const currentLab = Array.isArray(prev.labComponents)
+          ? prev.labComponents
+          : [];
+        const exists = currentLab.some((item) => item.id === component.id);
+        if (exists) {
+          showToast(`Removed "${component.name}" from Starter Kit.`);
+          return {
+            ...prev,
+            labComponents: currentLab.filter(
+              (item) => item.id !== component.id
+            ),
+          };
+        }
+        showToast(`Pinned "${component.name}" to Starter Kit.`);
+        return {
+          ...prev,
+          labComponents: [
+            ...currentLab,
+            {
+              id: component.id,
+              name: component.name,
+              category: component.category,
+              fileName: component.fileName,
+            },
+          ],
+        };
+      });
+    },
+    [showToast]
+  );
+
   const clearKit = useCallback(() => {
     setStarterKit(EMPTY_STARTER_KIT);
     showToast('Cleared your Starter Kit.');
@@ -447,10 +490,11 @@ export default function App() {
         const decoded = decodeKitBase64Url(rawKit);
         if (!decoded || typeof decoded !== 'object') return;
 
-        const [themesMod, skillsMod, fontsMod] = await Promise.all([
+        const [themesMod, skillsMod, fontsMod, labMod] = await Promise.all([
           import('./data/themes.js'),
           import('./data/agentSkills.js'),
           import('./galleries/FontPairingsGallery.jsx'),
+          import('./data/labComponents.js'),
         ]);
 
         if (cancelled) return;
@@ -458,6 +502,7 @@ export default function App() {
         const themesList = themesMod.STARTER_THEMES || [];
         const skillsList = skillsMod.AGENT_SKILLS || [];
         const fontsList = fontsMod.STARTER_PAIRINGS || [];
+        const labList = labMod.LAB_COMPONENTS || [];
 
         const matchedTheme = decoded.t
           ? themesList.find(
@@ -532,11 +577,23 @@ export default function App() {
               }))
           : [];
 
+        const matchedLab = Array.isArray(decoded.l)
+          ? labList
+              .filter((item) => decoded.l.includes(item.id))
+              .map((item) => ({
+                id: item.id,
+                name: item.name,
+                category: item.category,
+                fileName: item.fileName,
+              }))
+          : [];
+
         if (
           matchedTheme ||
           matchedPalette ||
           matchedFont ||
-          matchedSkills.length > 0
+          matchedSkills.length > 0 ||
+          matchedLab.length > 0
         ) {
           setStarterKit((prev) => ({
             theme: matchedTheme
@@ -557,6 +614,7 @@ export default function App() {
             font: matchedFont,
             icons: Array.isArray(prev.icons) ? prev.icons : [],
             skills: matchedSkills,
+            labComponents: matchedLab,
           }));
           setIsStarterKitOpen(true);
           showToast('Loaded shared Starter Kit!');
@@ -597,6 +655,7 @@ export default function App() {
         ? starterKit.font.id || starterKit.font.heading
         : null,
       s: (starterKit.skills || []).map((sk) => sk.id),
+      l: (starterKit.labComponents || []).map((lb) => lb.id),
     };
     const encoded = encodeKitBase64Url(payload);
     return `${window.location.origin}/?kit=${encoded}`;
@@ -607,7 +666,8 @@ export default function App() {
     (starterKit.palette ? 1 : 0) +
     (starterKit.font ? 1 : 0) +
     starterKit.icons.length +
-    (starterKit.skills?.length || 0);
+    (starterKit.skills?.length || 0) +
+    (starterKit.labComponents?.length || 0);
 
   const currentTab =
     DIRECTORY_TABS.find((tab) => tab.id === activeTab) ?? DIRECTORY_TABS[0];
@@ -633,6 +693,10 @@ export default function App() {
           setActiveTab('skills');
         }}
         onOpenTools={() => setActiveTab('tools')}
+        onOpenLab={() => {
+          setSearchQuery('');
+          setActiveTab('lab');
+        }}
         onResetHome={() => setActiveTab(DIRECTORY_TABS[0].id)}
       />
 
@@ -761,6 +825,9 @@ export default function App() {
                     starterKit={starterKit}
                     onToggleKitIcon={toggleKitIcon}
                     onOpenSponsor={() => setIsSponsorOpen(true)}
+                    initialSearchSeed={
+                      tabSearchSeed.tab === 'icons' ? tabSearchSeed : null
+                    }
                   />
                 </div>
               ) : activeTab === 'blocks' ? (
@@ -806,13 +873,26 @@ export default function App() {
                     showToast={showToast}
                   />
                 </div>
-              ) : (
+              ) : activeTab === 'tools' ? (
                 <div role="tabpanel">
                   <ToolsGallery
                     showToast={showToast}
                     initialSearchSeed={
                       tabSearchSeed.tab === 'tools' ? tabSearchSeed : null
                     }
+                  />
+                </div>
+              ) : (
+                <div role="tabpanel">
+                  <InteractiveLabGallery
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    initialSearchSeed={
+                      tabSearchSeed.tab === 'lab' ? tabSearchSeed : null
+                    }
+                    starterKit={starterKit}
+                    onToggleKitLab={toggleKitLab}
+                    showToast={showToast}
                   />
                 </div>
               )}
@@ -882,6 +962,7 @@ export default function App() {
         }
         onRemoveIcon={(icon) => toggleKitIcon(icon)}
         onRemoveSkill={(skill) => toggleKitSkill(skill)}
+        onRemoveLab={(item) => toggleKitLab(item)}
         onClearKit={clearKit}
         onGetShareUrl={getShareableKitUrl}
         onNavigateTab={(tabId) => setActiveTab(tabId)}

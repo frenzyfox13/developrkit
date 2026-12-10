@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-supabase-emerald",
+  "type": "registry:style",
+  "title": "Supabase Emerald Theme",
+  "description": "Developer (dark mode) — Developer-first dark charcoal paired with signature emerald green.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "6px"
+    },
+    "dark": {
+      "background": "#121212",
+      "card": "#1C1C1C",
+      "foreground": "#EDEDED",
+      "muted-foreground": "#8F8F8F",
+      "primary": "#3ECF8E",
+      "accent": "#24B47E",
+      "border": "#2E2E2E",
+      "radius": "6px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-supabase-emerald.css",
+      "type": "registry:style",
+      "content": "/* Supabase Emerald (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #121212;\n  --color-surface: #1C1C1C;\n  --color-text: #EDEDED;\n  --color-muted: #8F8F8F;\n  --color-primary: #3ECF8E;\n  --color-accent: #24B47E;\n  --color-border: #2E2E2E;\n  --font-heading: 'Inter', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 6px;\n}\n.dark {\n  --color-bg: #121212;\n  --color-surface: #1C1C1C;\n  --color-text: #EDEDED;\n  --color-muted: #8F8F8F;\n  --color-primary: #3ECF8E;\n  --color-accent: #24B47E;\n  --color-border: #2E2E2E;\n}\n/* Tailwind CSS v4 @theme — Supabase Emerald */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #121212;\n  --color-surface: #1C1C1C;\n  --color-text: #EDEDED;\n  --color-muted: #8F8F8F;\n  --color-primary: #3ECF8E;\n  --color-accent: #24B47E;\n  --color-border: #2E2E2E;\n  --font-heading: \"Inter\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 6px;\n}\n"
+    }
+  ]
+}

@@ -14,6 +14,10 @@ import { lazy, Suspense, useEffect, useMemo, useState } from 'react';
 
 const DevUtilities = lazy(() => import('../components/tools/DevUtilities'));
 const OgFaviconMaker = lazy(() => import('../components/tools/OgFaviconMaker'));
+const CssPatternsGallery = lazy(() =>
+  import('../components/tools/CssPatternsGallery')
+);
+const MockDataStudio = lazy(() => import('../components/tools/MockDataStudio'));
 import {
   Wrench,
   Copy,
@@ -42,6 +46,7 @@ const SUB_TOOLS = [
   { id: 'regex', label: 'Regex Tester' },
   { id: 'jwt', label: 'JWT Decoder' },
   { id: 'og', label: 'OG & Favicon' },
+  { id: 'mocks', label: 'Mock & Avatars' },
 ];
 
 const MESH_PRESETS = [
@@ -598,7 +603,7 @@ export default function ToolsGallery({
       q.includes('pattern')
     ) {
       setActiveTool('mesh');
-      if (q.includes('pattern')) setStudioMode('pattern');
+      if (q.includes('pattern')) setStudioMode('presets');
       else setStudioMode('mesh');
     } else if (q.includes('wave') || q.includes('divider')) {
       setActiveTool('waves');
@@ -620,6 +625,13 @@ export default function ToolsGallery({
     ) {
       setActiveTool('og');
       setOgModeSeed(q.includes('favicon') ? 'favicon' : 'og');
+    } else if (
+      q.includes('mock') ||
+      q.includes('avatar') ||
+      q.includes('dummy') ||
+      q.includes('seed')
+    ) {
+      setActiveTool('mocks');
     } else if (q.includes('shade') || q.includes('oklch')) {
       setActiveTool('shades');
     }
@@ -965,7 +977,7 @@ export default function ToolsGallery({
               Color, SVG &amp; Dev Utilities Studio
             </h2>
             <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              10 browser-local frontend, color &amp; developer utilities with zero backend calls.
+              11 browser-local frontend, color &amp; developer utilities with zero backend calls.
             </p>
           </div>
         </div>
@@ -1332,37 +1344,61 @@ export default function ToolsGallery({
       )}
 
       {/* ====================================================================
-          TOOL 3: Mesh Gradient & Pattern Studio
+          TOOL 3: Mesh Gradient & 16 CSS Patterns Studio
          ==================================================================== */}
       {activeTool === 'mesh' && (
+        <div className="space-y-4">
+          {/* Top Sub-Mode Switch: Pattern Craft (16) | Mesh Gradient + Noise | Custom Grid */}
+          <div className="inline-flex flex-wrap rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
+            <button
+              type="button"
+              onClick={() => setStudioMode('presets')}
+              className={`inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-xs font-medium transition-colors ${
+                studioMode === 'presets'
+                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              }`}
+            >
+              CSS Patterns (16)
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode('mesh')}
+              className={`inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-xs font-medium transition-colors ${
+                studioMode === 'mesh'
+                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              }`}
+            >
+              Mesh Gradient + Noise
+            </button>
+            <button
+              type="button"
+              onClick={() => setStudioMode('pattern')}
+              className={`inline-flex h-8 shrink-0 items-center whitespace-nowrap rounded-md px-3 text-xs font-medium transition-colors ${
+                studioMode === 'pattern'
+                  ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
+              }`}
+            >
+              Custom Grid Builder
+            </button>
+          </div>
+
+          {studioMode === 'presets' ? (
+            <Suspense
+              fallback={
+                <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+                  Loading CSS Patterns gallery...
+                </div>
+              }
+            >
+              <CssPatternsGallery copyText={copyText} copiedKey={copiedKey} />
+            </Suspense>
+          ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
           {/* Left Controls */}
           <div className="space-y-4 rounded-xl border border-zinc-200 bg-white p-4 lg:col-span-5 dark:border-zinc-800 dark:bg-zinc-950">
-            {/* Mode Switch: Mesh Gradient + Noise vs CSS Grid & Dot Patterns */}
-            <div className="inline-flex w-full rounded-lg border border-zinc-200 bg-zinc-50 p-0.5 dark:border-zinc-800 dark:bg-zinc-900">
-              <button
-                type="button"
-                onClick={() => setStudioMode('mesh')}
-                className={`flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  studioMode === 'mesh'
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
-                }`}
-              >
-                Mesh Gradient + Noise
-              </button>
-              <button
-                type="button"
-                onClick={() => setStudioMode('pattern')}
-                className={`flex-1 rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
-                  studioMode === 'pattern'
-                    ? 'bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900'
-                    : 'text-zinc-600 hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100'
-                }`}
-              >
-                CSS Grid &amp; Patterns
-              </button>
-            </div>
 
             {studioMode === 'mesh' ? (
               <>
@@ -1691,6 +1727,8 @@ export default function ToolsGallery({
             </div>
           </div>
         </div>
+          )}
+        </div>
       )}
 
       {/* ====================================================================
@@ -1973,6 +2011,21 @@ export default function ToolsGallery({
             notify={notify}
             initialMode={ogModeSeed}
           />
+        </Suspense>
+      )}
+
+      {/* ====================================================================
+          TOOL 11: Mock Data & SVG Avatar Studio
+         ==================================================================== */}
+      {activeTool === 'mocks' && (
+        <Suspense
+          fallback={
+            <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+              Loading Mock Data &amp; Avatar studio...
+            </div>
+          }
+        >
+          <MockDataStudio copyText={copyText} copiedKey={copiedKey} />
         </Suspense>
       )}
 

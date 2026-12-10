@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-earthy-solarpunk",
+  "type": "registry:style",
+  "title": "Earthy Solarpunk Theme",
+  "description": "Studio (light mode) — Organic moss, warm cream, and sunlit ochre built for sustainable tools.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'DM Sans', sans-serif",
+      "font-mono": "'IBM Plex Mono', monospace",
+      "radius-base": "12px"
+    },
+    "light": {
+      "background": "#F4F1EA",
+      "card": "#FFFDF8",
+      "foreground": "#1C2B1E",
+      "muted-foreground": "#5A6B5C",
+      "primary": "#2D6A4F",
+      "accent": "#D97706",
+      "border": "#D8D2C5",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-earthy-solarpunk.css",
+      "type": "registry:style",
+      "content": "/* Earthy Solarpunk (Studio · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F4F1EA;\n  --color-surface: #FFFDF8;\n  --color-text: #1C2B1E;\n  --color-muted: #5A6B5C;\n  --color-primary: #2D6A4F;\n  --color-accent: #D97706;\n  --color-border: #D8D2C5;\n  --font-heading: 'Fraunces', serif;\n  --font-body: 'DM Sans', sans-serif;\n  --font-mono: 'IBM Plex Mono', monospace;\n  --radius-base: 12px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Earthy Solarpunk */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F4F1EA;\n  --color-surface: #FFFDF8;\n  --color-text: #1C2B1E;\n  --color-muted: #5A6B5C;\n  --color-primary: #2D6A4F;\n  --color-accent: #D97706;\n  --color-border: #D8D2C5;\n  --font-heading: \"Fraunces\", serif;\n  --font-body: \"DM Sans\", sans-serif;\n  --font-mono: \"IBM Plex Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

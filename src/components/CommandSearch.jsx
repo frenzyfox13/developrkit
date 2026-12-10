@@ -1,12 +1,15 @@
 // ============================================================================
 // CommandSearch Modal (Ctrl+K / ⌘K) — DeveloprKit
 // Unified global search across:
-//   - All 7 Navigation Sections (DIRECTORY_TABS)
-//   - 18 Full Themes (STARTER_THEMES)          -> pill: Theme
-//   - 18 Tailwind UI Blocks (UI_BLOCKS)         -> pill: UI Block
+//   - All Navigation Sections (DIRECTORY_TABS)
+//   - 30 Full Themes (STARTER_THEMES)          -> pill: Theme
+//   - 50 Tailwind UI Blocks (UI_BLOCKS)         -> pill: UI Block
 //   - 16 Curated Font Pairings (STARTER_PAIRINGS)-> pill: Font
 //   - 12 Curated Color Palettes (CURATED_PALETTES)-> pill: Palette
 //   - 35 Directory Sites (DIRECTORY_SITES)      -> pill: Directory (+ Open ↗)
+//   - 13 AI Agent Skills (AGENT_SKILLS)         -> pill: AI Skill
+//   - 10 Studio Tools & 11 Interactive Lab items -> pill: Tool / Lab
+//   - 2 MIT Illustration Packs (unDraw / Fluent 3D) -> pill: Illustration
 // Supports full ↑↓ / Enter / Esc keyboard navigation.
 // ============================================================================
 
@@ -22,6 +25,7 @@ import {
   Palette,
   Wrench,
   Bot,
+  Cpu,
   X,
 } from 'lucide-react';
 import { DIRECTORY_TABS } from '../data/tabs.js';
@@ -29,6 +33,7 @@ import { STARTER_THEMES } from '../data/themes.js';
 import { UI_BLOCKS } from '../data/uiBlocks.js';
 import { DIRECTORY_SITES } from '../data/directorySites.js';
 import { AGENT_SKILLS } from '../data/agentSkills.js';
+import { LAB_COMPONENTS } from '../data/labComponents.js';
 import { STARTER_PAIRINGS } from '../galleries/FontPairingsGallery.jsx';
 import { CURATED_PALETTES } from '../galleries/ColorPalettesGallery.jsx';
 
@@ -46,6 +51,9 @@ const RESOURCE_BADGE_STYLES = {
   'AI Skill':
     'border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300',
   Tool: 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300',
+  Lab: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-900/60 dark:bg-fuchsia-950/40 dark:text-fuchsia-300',
+  Illustration:
+    'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/40 dark:text-orange-300',
 };
 
 const RESOURCE_ICONS = {
@@ -56,6 +64,8 @@ const RESOURCE_ICONS = {
   Directory: Compass,
   'AI Skill': Bot,
   Tool: Wrench,
+  Lab: Cpu,
+  Illustration: Sparkles,
 };
 
 export default function CommandSearch({
@@ -89,10 +99,10 @@ export default function CommandSearch({
 
     const results = [];
 
-    // 1. All 18 Full Themes
+    // 1. All 30 Full Themes (Themes 2.0)
     STARTER_THEMES.forEach((theme) => {
       const hay =
-        `${theme.name} ${theme.category} ${theme.mode} ${theme.tagline} ${theme.fonts.heading} ${theme.fonts.body}`.toLowerCase();
+        `${theme.name} ${theme.industry || ''} ${theme.category} ${theme.mode} ${theme.tagline} ${theme.bestFor || ''} ${theme.fonts.heading} ${theme.fonts.body}`.toLowerCase();
       if (hay.includes(clean)) {
         results.push({
           id: `theme-${theme.id}`,
@@ -100,12 +110,12 @@ export default function CommandSearch({
           tabId: 'themes',
           searchValue: theme.name,
           title: theme.name,
-          subtitle: `${theme.category} · ${theme.mode} · ${theme.fonts.heading}`,
+          subtitle: `${theme.industry || theme.category} · ${theme.mode} · ${theme.fonts.heading}`,
         });
       }
     });
 
-    // 2. All 18 UI Blocks
+    // 2. All UI Blocks (Buttons, Loaders, Cards, Navbars, AI Chats, Auth, Testimonials & Sections)
     UI_BLOCKS.forEach((block) => {
       const hay =
         `${block.title} ${block.category} ${block.description}`.toLowerCase();
@@ -204,8 +214,8 @@ export default function CommandSearch({
       },
       {
         id: 'tool-mesh',
-        title: 'Mesh Gradient & Pattern Studio',
-        subtitle: 'Create mesh gradients with SVG noise or CSS dot/grid patterns.',
+        title: 'Mesh Gradient & 16 CSS Pattern Craft Presets',
+        subtitle: 'Create mesh gradients with SVG noise or browse 16 CSS/Tailwind background patterns.',
         searchValue: 'mesh gradient pattern',
       },
       {
@@ -256,6 +266,12 @@ export default function CommandSearch({
         subtitle: 'Create SVG and 32×32 PNG favicons with live 16px/32px/64px previews.',
         searchValue: 'favicon',
       },
+      {
+        id: 'tool-mocks',
+        title: 'SVG Avatar Pack & SaaS Mock Data Studio',
+        subtitle: 'Generate deterministic SVG avatars (zero broken URLs) and JSON/TypeScript mock datasets.',
+        searchValue: 'mock avatar',
+      },
     ].forEach((tool) => {
       if (`${tool.title} ${tool.subtitle}`.toLowerCase().includes(clean)) {
         results.push({
@@ -265,6 +281,65 @@ export default function CommandSearch({
           searchValue: tool.searchValue,
           title: tool.title,
           subtitle: tool.subtitle,
+        });
+      }
+    });
+
+    // 8. Interactive Lab (WebGL/3D & Motion Playground)
+    LAB_COMPONENTS.forEach((item) => {
+      const hay =
+        `${item.name} ${item.category} ${item.description} webgl 3d shader`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `lab-${item.id}`,
+          kind: 'Lab',
+          tabId: 'lab',
+          searchValue: item.name,
+          title: item.name,
+          subtitle: `${item.category} · ${item.description}`,
+        });
+      }
+    });
+
+    // 9. Illustrations & 3D Assets inside SVG Icons tab
+    [
+      {
+        id: 'illus-undraw',
+        title: 'unDraw Full Scenes (MIT)',
+        subtitle: 'Illustrations · Open-source SVG scenes with live brand color picker & JSX export.',
+        searchValue: 'undraw illustration',
+        extra: 'undraw illustration scene svg brand color vector',
+      },
+      {
+        id: 'illus-soft3d',
+        title: 'Soft 3D Icons (1,000 MIT)',
+        subtitle: 'Illustrations · Multicolor gradient soft 3D SVGs from withicons via jsDelivr.',
+        searchValue: 'soft 3d',
+        extra: 'soft3d soft 3d withicons gradient svg',
+      },
+      {
+        id: 'illus-clay',
+        title: 'Clay 3D Icons (1,000 MIT)',
+        subtitle: 'Illustrations · Tactile clay-style 3D SVGs from withicons via jsDelivr.',
+        searchValue: 'clay 3d',
+        extra: 'clay 3d withicons tactile svg',
+      },
+      {
+        id: 'illus-3d',
+        title: '3D Fluent Objects (Microsoft MIT)',
+        subtitle: 'Illustrations · High-res 3D PNG objects with PNG download, CDN URL & <img> JSX.',
+        searchValue: '3d fluent',
+        extra: '3d illustration fluent object png',
+      },
+    ].forEach((illus) => {
+      if (`${illus.title} ${illus.subtitle} ${illus.extra}`.toLowerCase().includes(clean)) {
+        results.push({
+          id: illus.id,
+          kind: 'Illustration',
+          tabId: 'icons',
+          searchValue: illus.searchValue,
+          title: illus.title,
+          subtitle: illus.subtitle,
         });
       }
     });

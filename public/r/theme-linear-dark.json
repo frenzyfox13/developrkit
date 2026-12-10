@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-linear-dark",
+  "type": "registry:style",
+  "title": "Linear Dark Theme",
+  "description": "SaaS (dark mode) — Obsidian zinc surfaces, hair-thin borders, and electric indigo focus.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "8px"
+    },
+    "dark": {
+      "background": "#09090B",
+      "card": "#111114",
+      "foreground": "#F4F4F5",
+      "muted-foreground": "#A1A1AA",
+      "primary": "#5E6AD2",
+      "accent": "#818CF8",
+      "border": "#27272A",
+      "radius": "8px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-linear-dark.css",
+      "type": "registry:style",
+      "content": "/* Linear Dark (SaaS · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #09090B;\n  --color-surface: #111114;\n  --color-text: #F4F4F5;\n  --color-muted: #A1A1AA;\n  --color-primary: #5E6AD2;\n  --color-accent: #818CF8;\n  --color-border: #27272A;\n  --font-heading: 'Inter', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 8px;\n}\n.dark {\n  --color-bg: #09090B;\n  --color-surface: #111114;\n  --color-text: #F4F4F5;\n  --color-muted: #A1A1AA;\n  --color-primary: #5E6AD2;\n  --color-accent: #818CF8;\n  --color-border: #27272A;\n}\n/* Tailwind CSS v4 @theme — Linear Dark */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #09090B;\n  --color-surface: #111114;\n  --color-text: #F4F4F5;\n  --color-muted: #A1A1AA;\n  --color-primary: #5E6AD2;\n  --color-accent: #818CF8;\n  --color-border: #27272A;\n  --font-heading: \"Inter\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 8px;\n}\n"
+    }
+  ]
+}

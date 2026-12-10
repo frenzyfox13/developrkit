@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-neo-brutalist",
+  "type": "registry:style",
+  "title": "Neo-Brutalist Theme",
+  "description": "Commerce (light mode) — High-energy creator aesthetic with thick black strokes and hard shadows.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'DM Sans', sans-serif",
+      "font-mono": "'Space Mono', monospace",
+      "radius-base": "4px"
+    },
+    "light": {
+      "background": "#F4F4F0",
+      "card": "#FFFFFF",
+      "foreground": "#000000",
+      "muted-foreground": "#3F3F46",
+      "primary": "#FF90E8",
+      "accent": "#FFC900",
+      "border": "#000000",
+      "radius": "4px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-neo-brutalist.css",
+      "type": "registry:style",
+      "content": "/* Neo-Brutalist (Commerce · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F4F4F0;\n  --color-surface: #FFFFFF;\n  --color-text: #000000;\n  --color-muted: #3F3F46;\n  --color-primary: #FF90E8;\n  --color-accent: #FFC900;\n  --color-border: #000000;\n  --font-heading: 'Space Grotesk', sans-serif;\n  --font-body: 'DM Sans', sans-serif;\n  --font-mono: 'Space Mono', monospace;\n  --radius-base: 4px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Neo-Brutalist */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F4F4F0;\n  --color-surface: #FFFFFF;\n  --color-text: #000000;\n  --color-muted: #3F3F46;\n  --color-primary: #FF90E8;\n  --color-accent: #FFC900;\n  --color-border: #000000;\n  --font-heading: \"Space Grotesk\", sans-serif;\n  --font-body: \"DM Sans\", sans-serif;\n  --font-mono: \"Space Mono\", monospace;\n  --radius-base: 4px;\n}\n"
+    }
+  ]
+}

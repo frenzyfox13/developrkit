@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-vercel-monochrome",
+  "type": "registry:style",
+  "title": "Vercel Monochrome Theme",
+  "description": "Developer (light mode) — Stark black-and-white Swiss precision with razor-sharp contrast.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "6px"
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "card": "#FAFAFA",
+      "foreground": "#09090B",
+      "muted-foreground": "#52525B",
+      "primary": "#09090B",
+      "accent": "#0070F3",
+      "border": "#E4E4E7",
+      "radius": "6px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-vercel-monochrome.css",
+      "type": "registry:style",
+      "content": "/* Vercel Monochrome (Developer · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFFFFF;\n  --color-surface: #FAFAFA;\n  --color-text: #09090B;\n  --color-muted: #52525B;\n  --color-primary: #09090B;\n  --color-accent: #0070F3;\n  --color-border: #E4E4E7;\n  --font-heading: 'Inter', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 6px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Vercel Monochrome */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFFFFF;\n  --color-surface: #FAFAFA;\n  --color-text: #09090B;\n  --color-muted: #52525B;\n  --color-primary: #09090B;\n  --color-accent: #0070F3;\n  --color-border: #E4E4E7;\n  --font-heading: \"Inter\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 6px;\n}\n"
+    }
+  ]
+}

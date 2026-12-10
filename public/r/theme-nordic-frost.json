@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-nordic-frost",
+  "type": "registry:style",
+  "title": "Nordic Frost Theme",
+  "description": "Studio (light mode) — Serene Scandinavian mist palette with fjord teal accents and calm poise.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Plus Jakarta Sans', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "12px"
+    },
+    "light": {
+      "background": "#F3F6F7",
+      "card": "#FFFFFF",
+      "foreground": "#1B2A30",
+      "muted-foreground": "#5D727A",
+      "primary": "#2F6F7E",
+      "accent": "#5FA8B8",
+      "border": "#D5E0E4",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-nordic-frost.css",
+      "type": "registry:style",
+      "content": "/* Nordic Frost (Studio · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F3F6F7;\n  --color-surface: #FFFFFF;\n  --color-text: #1B2A30;\n  --color-muted: #5D727A;\n  --color-primary: #2F6F7E;\n  --color-accent: #5FA8B8;\n  --color-border: #D5E0E4;\n  --font-heading: 'Instrument Serif', serif;\n  --font-body: 'Plus Jakarta Sans', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 12px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Nordic Frost */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F3F6F7;\n  --color-surface: #FFFFFF;\n  --color-text: #1B2A30;\n  --color-muted: #5D727A;\n  --color-primary: #2F6F7E;\n  --color-accent: #5FA8B8;\n  --color-border: #D5E0E4;\n  --font-heading: \"Instrument Serif\", serif;\n  --font-body: \"Plus Jakarta Sans\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

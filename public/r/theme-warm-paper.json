@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-warm-paper",
+  "type": "registry:style",
+  "title": "Warm Paper Theme",
+  "description": "AI (light mode) — Claude-style warm parchment canvas with calm terracotta clarity.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "12px"
+    },
+    "light": {
+      "background": "#FAF8F5",
+      "card": "#FFFFFF",
+      "foreground": "#1F1E1B",
+      "muted-foreground": "#6E6B64",
+      "primary": "#D97757",
+      "accent": "#B45309",
+      "border": "#E8E3D9",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-warm-paper.css",
+      "type": "registry:style",
+      "content": "/* Warm Paper (AI · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FAF8F5;\n  --color-surface: #FFFFFF;\n  --color-text: #1F1E1B;\n  --color-muted: #6E6B64;\n  --color-primary: #D97757;\n  --color-accent: #B45309;\n  --color-border: #E8E3D9;\n  --font-heading: 'Newsreader', serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 12px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Warm Paper */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FAF8F5;\n  --color-surface: #FFFFFF;\n  --color-text: #1F1E1B;\n  --color-muted: #6E6B64;\n  --color-primary: #D97757;\n  --color-accent: #B45309;\n  --color-border: #E8E3D9;\n  --font-heading: \"Newsreader\", serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

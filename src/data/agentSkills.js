@@ -1,9 +1,9 @@
 // ============================================================================
 // Curated Agent Skills & External Skill Directories — DeveloprKit
 // Exports:
-//   - EXTERNAL_SKILL_DIRS: 5 verified open-source SKILL.md repositories & hubs
+//   - EXTERNAL_SKILL_DIRS: Verified open-source SKILL.md hubs & MIT directories
 //   - SKILL_CATEGORIES: Category tabs for filtering
-//   - AGENT_SKILLS: 10 ready-to-use SKILL.md rules for AI coding assistants
+//   - AGENT_SKILLS: 13 ready-to-use SKILL.md rules for AI coding assistants
 // Customize or append new SKILL.md blueprints to AGENT_SKILLS below.
 // ============================================================================
 
@@ -37,6 +37,42 @@ export const EXTERNAL_SKILL_DIRS = [
     name: 'The Agent Skills Directory',
     url: 'https://www.skills.sh',
     description: 'Searchable open directory of portable AI agent skills.',
+  },
+  {
+    id: 'oil-ui',
+    name: 'oil-oil/oil-ui',
+    url: 'https://github.com/oil-oil/oil-ui',
+    description: 'MIT design-first AI workflow & UI review skill.',
+  },
+  {
+    id: 'motion-primitives',
+    name: 'ibelick/motion-primitives',
+    url: 'https://github.com/ibelick/motion-primitives',
+    description: 'Open-source MIT motion & micro-interaction primitives.',
+  },
+  {
+    id: 'prompt-kit',
+    name: 'ibelick/prompt-kit',
+    url: 'https://github.com/ibelick/prompt-kit',
+    description: 'MIT building blocks for AI chat & prompt interfaces.',
+  },
+  {
+    id: 'magicui-repo',
+    name: 'magicuidesign/magicui',
+    url: 'https://github.com/magicuidesign/magicui',
+    description: 'MIT React & Tailwind animated UI component registry.',
+  },
+  {
+    id: 'pattern-craft',
+    name: 'megh-bari/pattern-craft',
+    url: 'https://github.com/megh-bari/pattern-craft',
+    description: 'Curated MIT CSS & Tailwind background pattern library.',
+  },
+  {
+    id: 'shadcn-directory',
+    name: 'ui.shadcn.com/docs/directory',
+    url: 'https://ui.shadcn.com/docs/directory',
+    description: 'Official shadcn/ui community registry directory.',
   },
 ];
 
@@ -315,6 +351,87 @@ export const AGENT_SKILLS = [
       '## Review Before Finishing',
       '- Scan the diff for rogue inline styles, unapproved color literals, or mixed component styles.',
       '- Verify every new screen looks like it belongs to the exact same product family as existing views.',
+    ].join('\n'),
+  },
+  {
+    id: 'oil-ui-design-review',
+    name: 'oil-ui-design-review',
+    category: 'UI & Aesthetics',
+    summary:
+      'MIT design-review workflow: 3-direction visual exploration, DESIGN.md enforcement, and screenshot self-audit.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['design-review', 'oil-ui', 'DESIGN.md', 'audit', 'screenshot'],
+    skillMd: [
+      '---',
+      'name: oil-ui-design-review',
+      'description: Apply a structured 3-direction visual exploration, DESIGN.md token enforcement, and final screenshot self-audit before shipping UI work (oil-oil/oil-ui MIT workflow).',
+      '---',
+      '',
+      '# Oil-UI Design Review & Exploration Skill',
+      '',
+      '## 1. Explore 3 Distinct Directions First',
+      '1. Before writing final layout code on a major page or screen, sketch three clear aesthetic directions (e.g., Minimal Typographic, High-Density Modular Bento, Warm Editorial) and compare visual hierarchy rather than picking the first cliché layout.',
+      '2. Anchor every layout decision in user flow: clear primary action, calm breathing room, and zero ornamental clutter.',
+      '',
+      '## 2. Enforce DESIGN.md & Visual Restraint',
+      '- Lock palette, font pairings, border widths, and radius directly to the project `DESIGN.md` tokens.',
+      '- Ensure card density stays readable: align badges, keep action bars single-line (`whitespace-nowrap`), and separate metadata from primary CTAs.',
+      '',
+      '## 3. Screenshot & Viewport Self-Audit',
+      '- Verify desktop (`1440px`), tablet (`768px`), and mobile (`375px`) viewports before declaring done.',
+      '- Inspect contrast, clipping, popovers near viewport edges, and both Light + Dark mode surfaces.',
+    ].join('\n'),
+  },
+  {
+    id: 'ai-chat-interface',
+    name: 'ai-chat-interface',
+    category: 'Accessibility & UX',
+    summary:
+      'MIT conversational UI patterns: streaming states, tool-call cards, reasoning blocks, and auto-growing prompt inputs.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['ai-chat', 'prompt-kit', 'streaming', 'reasoning', 'ux'],
+    skillMd: [
+      '---',
+      'name: ai-chat-interface',
+      'description: Build resilient, legible AI chat & agent interfaces featuring streaming response feedback, collapsible reasoning blocks, tool-call status cards, and auto-growing prompt composers (prompt-kit / kokonutui MIT patterns).',
+      '---',
+      '',
+      '# AI Chat & Agent Interface Patterns',
+      '',
+      '## 1. Auto-Growing Prompt Composer',
+      '1. Start at 1–2 rows, auto-grow smoothly up to `~160px`, and submit on `Enter` (`Shift+Enter` for newline).',
+      '2. Show crisp model/attachment chips and toggle the Send arrow directly into an accessible **Stop** button (`aria-label="Stop generating"`) while streaming.',
+      '',
+      '## 2. Streaming, Reasoning & Tool-Call Clarity',
+      '- Render assistant responses incrementally with subtle cursor/pulse feedback and zero layout shift.',
+      '- Wrap internal chain-of-thought or multi-step tool calls inside collapsible `<details>` or accordion surfaces so the main answer stays calm and scannable.',
+      '- Include one-click **Copy Message** and **Regenerate** controls plus clear error/retry banners if generation fails.',
+    ].join('\n'),
+  },
+  {
+    id: 'shadcn-cli-v4-oklch',
+    name: 'shadcn-cli-v4-oklch',
+    category: 'Tailwind & CSS',
+    summary:
+      '2026 shadcn/ui CLI v4 registry workflows, OKLCH @theme inline tokens, Base UI/Radix hygiene, and lint checks.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['shadcn', 'cli-v4', 'oklch', 'tailwind-v4', 'radix', 'base-ui'],
+    skillMd: [
+      '---',
+      'name: shadcn-cli-v4-oklch',
+      'description: Author and install 2026 shadcn/ui CLI v4 components and static /r/*.json registry items using perceptual OKLCH @theme inline tokens, Base UI / Radix accessibility primitives, and registry lint verification.',
+      '---',
+      '',
+      '# shadcn CLI v4 & OKLCH Registry Skill',
+      '',
+      '## 1. Perceptual OKLCH & Tailwind v4 Tokens',
+      '1. Declare semantic surface, foreground, muted, primary, and border tokens using `oklch(...)` inside `:root` / `.dark` and expose them via Tailwind v4 `@theme inline`.',
+      '2. Keep component surfaces strictly token-driven (`bg-background`, `text-foreground`, `border-border`) so themes swap cleanly via CLI.',
+      '',
+      '## 2. Static Registry & Primitive Discipline',
+      '- Serve valid JSON manifests matching `https://ui.shadcn.com/schema/registry-item.json` (`registry:ui` or `registry:style`) with accurate `dependencies` arrays.',
+      '- Preserve keyboard navigation, focus-visible rings, and ARIA attributes when using Radix UI or Base UI primitives.',
+      '- Run project build and `shadcn-ui/lint` / schema checks after updating registry outputs.',
     ].join('\n'),
   },
 ];

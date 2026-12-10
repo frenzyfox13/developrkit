@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-spotify-dark",
+  "type": "registry:style",
+  "title": "Spotify Dark Theme",
+  "description": "Media (dark mode) — Iconic #121212 media canvas driven by #1DB954 emerald CTAs and bold sans.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "12px"
+    },
+    "dark": {
+      "background": "#121212",
+      "card": "#1E1E1E",
+      "foreground": "#FFFFFF",
+      "muted-foreground": "#B3B3B3",
+      "primary": "#1DB954",
+      "accent": "#1ED760",
+      "border": "#2A2A2A",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-spotify-dark.css",
+      "type": "registry:style",
+      "content": "/* Spotify Dark (Media · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #121212;\n  --color-surface: #1E1E1E;\n  --color-text: #FFFFFF;\n  --color-muted: #B3B3B3;\n  --color-primary: #1DB954;\n  --color-accent: #1ED760;\n  --color-border: #2A2A2A;\n  --font-heading: 'Outfit', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 12px;\n}\n.dark {\n  --color-bg: #121212;\n  --color-surface: #1E1E1E;\n  --color-text: #FFFFFF;\n  --color-muted: #B3B3B3;\n  --color-primary: #1DB954;\n  --color-accent: #1ED760;\n  --color-border: #2A2A2A;\n}\n/* Tailwind CSS v4 @theme — Spotify Dark */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #121212;\n  --color-surface: #1E1E1E;\n  --color-text: #FFFFFF;\n  --color-muted: #B3B3B3;\n  --color-primary: #1DB954;\n  --color-accent: #1ED760;\n  --color-border: #2A2A2A;\n  --font-heading: \"Outfit\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

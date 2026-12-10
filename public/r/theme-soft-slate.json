@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-soft-slate",
+  "type": "registry:style",
+  "title": "Soft Slate Theme",
+  "description": "SaaS (light mode) — Cool daylight slate surfaces with trustworthy cobalt accents.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'Fira Code', monospace",
+      "radius-base": "10px"
+    },
+    "light": {
+      "background": "#F8FAFC",
+      "card": "#FFFFFF",
+      "foreground": "#0F172A",
+      "muted-foreground": "#64748B",
+      "primary": "#2563EB",
+      "accent": "#06B6D4",
+      "border": "#CBD5E1",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-soft-slate.css",
+      "type": "registry:style",
+      "content": "/* Soft Slate (SaaS · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F8FAFC;\n  --color-surface: #FFFFFF;\n  --color-text: #0F172A;\n  --color-muted: #64748B;\n  --color-primary: #2563EB;\n  --color-accent: #06B6D4;\n  --color-border: #CBD5E1;\n  --font-heading: 'Manrope', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'Fira Code', monospace;\n  --radius-base: 10px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Soft Slate */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F8FAFC;\n  --color-surface: #FFFFFF;\n  --color-text: #0F172A;\n  --color-muted: #64748B;\n  --color-primary: #2563EB;\n  --color-accent: #06B6D4;\n  --color-border: #CBD5E1;\n  --font-heading: \"Manrope\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"Fira Code\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

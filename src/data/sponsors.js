@@ -35,8 +35,7 @@ export const SPONSOR_SLOTS = [
     name: 'EveryToolHub',
     tagline: 'All-in-one free online tools for everyday workflows',
     shortCode: 'ET',
-    logoUrl:
-      'https://www.google.com/s2/favicons?domain=everytoolhub.netlify.app&sz=64',
+    logoUrl: '/everytoolhub.svg',
     accentBg: '#4F46E5',
     url: 'https://everytoolhub.netlify.app',
   },
@@ -73,8 +72,7 @@ export const IN_GRID_SPONSOR = {
   description: 'All-in-one free browser tools for everyday & dev workflows.',
   tag: 'Featured Partner',
   shortCode: 'ET',
-  logoUrl:
-    'https://www.google.com/s2/favicons?domain=everytoolhub.netlify.app&sz=64',
+  logoUrl: '/everytoolhub.svg',
   accentBg: '#4F46E5',
   url: 'https://everytoolhub.netlify.app',
 };

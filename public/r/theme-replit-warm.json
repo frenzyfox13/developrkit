@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-replit-warm",
+  "type": "registry:style",
+  "title": "Replit Warm Theme",
+  "description": "AI (light mode) — Warm cream workspace canvas energized by bold Replit orange bento tiles.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'IBM Plex Mono', monospace",
+      "radius-base": "12px"
+    },
+    "light": {
+      "background": "#FCFAF6",
+      "card": "#FFFFFF",
+      "foreground": "#1C2333",
+      "muted-foreground": "#5F6777",
+      "primary": "#F26207",
+      "accent": "#0079F2",
+      "border": "#E6E1D6",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-replit-warm.css",
+      "type": "registry:style",
+      "content": "/* Replit Warm (AI · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FCFAF6;\n  --color-surface: #FFFFFF;\n  --color-text: #1C2333;\n  --color-muted: #5F6777;\n  --color-primary: #F26207;\n  --color-accent: #0079F2;\n  --color-border: #E6E1D6;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'IBM Plex Mono', monospace;\n  --radius-base: 12px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Replit Warm */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FCFAF6;\n  --color-surface: #FFFFFF;\n  --color-text: #1C2333;\n  --color-muted: #5F6777;\n  --color-primary: #F26207;\n  --color-accent: #0079F2;\n  --color-border: #E6E1D6;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"IBM Plex Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

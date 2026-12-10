@@ -24,7 +24,10 @@ import {
   Bot,
   Share2,
   Terminal,
+  Cpu,
 } from 'lucide-react';
+
+const REGISTRY_ORIGIN = 'https://developrkit.netlify.app/r';
 
 const BOOTSTRAP_SKILL_DIRS = [
   '.cursor/skills',
@@ -244,9 +247,26 @@ function buildCombinedSkillMd(kit) {
   return lines.join('\n').trim() + '\n';
 }
 
+function buildChainedShadcnCommand(kit) {
+  const urls = [];
+  if (kit.theme?.slug) {
+    urls.push(`${REGISTRY_ORIGIN}/theme-${kit.theme.slug}.json`);
+  }
+  const labItems = Array.isArray(kit.labComponents) ? kit.labComponents : [];
+  labItems.forEach((item) => {
+    urls.push(`${REGISTRY_ORIGIN}/${item.id}.json`);
+  });
+
+  if (urls.length === 0) {
+    return `npx shadcn@latest add ${REGISTRY_ORIGIN}/index.json`;
+  }
+  return `npx shadcn@latest add ${urls.join(' ')}`;
+}
+
 function buildAiKitPrompt(kit) {
   const { theme, palette, font, icons } = kit;
   const skills = Array.isArray(kit.skills) ? kit.skills : [];
+  const labItems = Array.isArray(kit.labComponents) ? kit.labComponents : [];
   const headingFont = font?.heading || theme?.fonts?.heading || 'Inter';
   const bodyFont = font?.body || theme?.fonts?.body || 'Inter';
   const fontsUrl = getGoogleFontsImportUrl(
@@ -257,9 +277,20 @@ function buildAiKitPrompt(kit) {
   );
 
   const lines = [
-    'Build and style this web interface using my DeveloprKit Starter Kit:',
+    'Build and style this web interface using my DeveloprKit Master Starter Kit:',
     '',
   ];
+
+  const registryUrls = [];
+  if (theme?.slug) registryUrls.push(`${REGISTRY_ORIGIN}/theme-${theme.slug}.json`);
+  labItems.forEach((item) => registryUrls.push(`${REGISTRY_ORIGIN}/${item.id}.json`));
+
+  if (registryUrls.length > 0) {
+    lines.push('## Installable shadcn Registry URLs & Command');
+    lines.push(`Run: \`npx shadcn@latest add ${registryUrls.join(' ')}\``);
+    registryUrls.forEach((url) => lines.push(`- ${url}`));
+    lines.push('');
+  }
 
   if (theme) {
     lines.push(
@@ -281,13 +312,18 @@ function buildAiKitPrompt(kit) {
       `- Pinned Icons: ${icons.map((i) => `${i.prefix}:${i.name}`).join(', ')}`
     );
   }
+  if (labItems.length > 0) {
+    lines.push(
+      `- Pinned Lab Components: ${labItems.map((l) => `${l.name} (${REGISTRY_ORIGIN}/${l.id}.json)`).join(', ')}`
+    );
+  }
   if (theme?.rules?.length) {
     lines.push('- Theme Rules:');
     theme.rules.forEach((r) => lines.push(`  * ${r}`));
   }
   if (skills.length > 0) {
     lines.push('');
-    lines.push('## Applied AI Skill Rules');
+    lines.push('## Applied SKILL.md Rules');
     skills.forEach((skill) => {
       lines.push('');
       lines.push(`### ${skill.name}`);
@@ -342,6 +378,7 @@ export default function StarterKitDrawer({
   onRemoveFont,
   onRemoveIcon,
   onRemoveSkill,
+  onRemoveLab,
   onClearKit,
   onGetShareUrl,
   onNavigateTab,
@@ -378,6 +415,14 @@ export default function StarterKitDrawer({
   const pinnedSkills = Array.isArray(starterKit.skills)
     ? starterKit.skills
     : [];
+  const pinnedLab = Array.isArray(starterKit.labComponents)
+    ? starterKit.labComponents
+    : [];
+  const chainedShadcnCmd = useMemo(
+    () => buildChainedShadcnCommand(starterKit),
+    [starterKit]
+  );
+  const hasRegistrySelection = Boolean(starterKit.theme?.slug) || pinnedLab.length > 0;
   const terminalBootstrapCmd = useMemo(
     () =>
       buildTerminalBootstrapper({
@@ -407,7 +452,8 @@ export default function StarterKitDrawer({
     (starterKit.palette ? 1 : 0) +
     (starterKit.font ? 1 : 0) +
     starterKit.icons.length +
-    pinnedSkills.length;
+    pinnedSkills.length +
+    pinnedLab.length;
 
   const copyText = async (text, toastText, flashKey) => {
     try {
@@ -742,11 +788,94 @@ export default function StarterKitDrawer({
               </button>
             )}
           </div>
+          {/* 6. Pinned Lab Components Slot */}
+          <div className="rounded-xl border border-zinc-200 bg-zinc-50/60 p-3.5 dark:border-zinc-800 dark:bg-zinc-900/30">
+            <div className="flex items-center justify-between gap-2">
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-zinc-500 dark:text-zinc-400">
+                <Cpu className="h-3 w-3" />
+                <span>Pinned Lab Components ({pinnedLab.length})</span>
+              </span>
+            </div>
+
+            {pinnedLab.length > 0 ? (
+              <div className="mt-2.5 space-y-2">
+                {pinnedLab.map((item) => (
+                  <div
+                    key={item.id}
+                    className="flex items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-white px-2.5 py-2 dark:border-zinc-800 dark:bg-zinc-950"
+                  >
+                    <div className="min-w-0">
+                      <div className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                        {item.name}
+                      </div>
+                      <div className="truncate text-[10px] text-zinc-500 dark:text-zinc-400">
+                        {item.category} &middot; /r/{item.id}.json
+                      </div>
+                    </div>
+
+                    {onRemoveLab && (
+                      <button
+                        type="button"
+                        onClick={() => onRemoveLab(item)}
+                        className="shrink-0 rounded p-0.5 text-zinc-400 hover:bg-zinc-100 hover:text-zinc-900 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+                        aria-label={`Remove ${item.name}`}
+                      >
+                        <X className="h-3.5 w-3.5" />
+                      </button>
+                    )}
+                  </div>
+                ))}
+              </div>
+            ) : (
+              <button
+                type="button"
+                onClick={() => jumpTo('lab')}
+                className="mt-2 flex w-full items-center justify-between rounded-lg border border-dashed border-zinc-300 bg-white px-3 py-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-400 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-600 dark:hover:text-zinc-100"
+              >
+                <span>Pin WebGL/UI components from Lab</span>
+                <ArrowRight className="h-3.5 w-3.5" />
+              </button>
+            )}
+          </div>
         </div>
 
-        {/* Export Footer: Share Link, Terminal Bootstrapper, DESIGN.md, tokens.css & Prompt */}
+        {/* Export Footer: Chained shadcn CLI, Share Link, Terminal Bootstrapper, DESIGN.md, tokens.css & Master Prompt */}
         <div className="max-h-[48vh] space-y-2 overflow-y-auto border-t border-zinc-200 bg-zinc-50/80 p-3.5 sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/40">
-          {/* Row 0: Shareable ?kit= URL + Terminal Target Pills */}
+          {/* Row 0a: Chained shadcn CLI Installer (Theme + Lab Components) */}
+          <div className="space-y-1.5 rounded-lg border border-zinc-200 bg-white p-2 dark:border-zinc-800 dark:bg-zinc-950">
+            <div className="flex items-center justify-between gap-2">
+              <span className="text-[10px] font-medium text-zinc-500 dark:text-zinc-400">
+                {hasRegistrySelection
+                  ? 'Chained shadcn CLI (Theme + Lab):'
+                  : 'Registry CLI (Index):'}
+              </span>
+            </div>
+            <div className="flex items-center gap-1.5 rounded bg-zinc-950 px-2.5 py-1.5 text-zinc-100">
+              <code className="flex-1 overflow-x-auto whitespace-nowrap font-mono text-[10px]">
+                {chainedShadcnCmd}
+              </code>
+              <button
+                type="button"
+                onClick={() =>
+                  copyText(
+                    chainedShadcnCmd,
+                    'Copied chained shadcn CLI install command!',
+                    'kit-chained-cli'
+                  )
+                }
+                className="inline-flex h-6 shrink-0 items-center gap-1 whitespace-nowrap rounded border border-zinc-800 bg-zinc-900 px-2 text-[10px] font-medium text-zinc-200 hover:bg-zinc-800"
+              >
+                {copiedKey === 'kit-chained-cli' ? (
+                  <Check className="h-3 w-3 shrink-0 text-emerald-400" />
+                ) : (
+                  <Copy className="h-3 w-3 shrink-0" />
+                )}
+                <span>{copiedKey === 'kit-chained-cli' ? 'Copied' : 'Copy CLI'}</span>
+              </button>
+            </div>
+          </div>
+
+          {/* Row 0b: Shareable ?kit= URL + Terminal Target Pills */}
           {onGetShareUrl && (
             <button
               type="button"
@@ -933,13 +1062,13 @@ export default function StarterKitDrawer({
             </div>
           )}
 
-          {/* Row 3: Copy AI Build Prompt */}
+          {/* Row 3: Copy Master AI Build Prompt */}
           <button
             type="button"
             onClick={() =>
               copyText(
                 combinedAiPrompt,
-                'Copied combined AI Build Prompt to clipboard.',
+                'Copied Master AI Prompt with registry URLs & SKILL.md rules.',
                 'kit-prompt'
               )
             }
@@ -952,8 +1081,8 @@ export default function StarterKitDrawer({
             )}
             <span>
               {copiedKey === 'kit-prompt'
-                ? 'Copied AI Build Prompt!'
-                : 'Copy AI Build Prompt'}
+                ? 'Copied Master AI Prompt!'
+                : 'Copy Master AI Prompt'}
             </span>
           </button>
         </div>

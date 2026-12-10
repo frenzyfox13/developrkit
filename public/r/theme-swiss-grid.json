@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-swiss-grid",
+  "type": "registry:style",
+  "title": "Swiss Grid Theme",
+  "description": "Studio (light mode) — Strict 0px geometric typography driven by Vermilion red focal blocks.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'DM Sans', sans-serif",
+      "font-mono": "'Space Mono', monospace",
+      "radius-base": "0px"
+    },
+    "light": {
+      "background": "#F7F7F5",
+      "card": "#FFFFFF",
+      "foreground": "#111111",
+      "muted-foreground": "#555555",
+      "primary": "#E63946",
+      "accent": "#111111",
+      "border": "#D4D4D0",
+      "radius": "0px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-swiss-grid.css",
+      "type": "registry:style",
+      "content": "/* Swiss Grid (Studio · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F7F7F5;\n  --color-surface: #FFFFFF;\n  --color-text: #111111;\n  --color-muted: #555555;\n  --color-primary: #E63946;\n  --color-accent: #111111;\n  --color-border: #D4D4D0;\n  --font-heading: 'Space Grotesk', sans-serif;\n  --font-body: 'DM Sans', sans-serif;\n  --font-mono: 'Space Mono', monospace;\n  --radius-base: 0px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Swiss Grid */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F7F7F5;\n  --color-surface: #FFFFFF;\n  --color-text: #111111;\n  --color-muted: #555555;\n  --color-primary: #E63946;\n  --color-accent: #111111;\n  --color-border: #D4D4D0;\n  --font-heading: \"Space Grotesk\", sans-serif;\n  --font-body: \"DM Sans\", sans-serif;\n  --font-mono: \"Space Mono\", monospace;\n  --radius-base: 0px;\n}\n"
+    }
+  ]
+}

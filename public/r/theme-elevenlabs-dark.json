@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-elevenlabs-dark",
+  "type": "registry:style",
+  "title": "ElevenLabs Dark Theme",
+  "description": "AI (dark mode) — Cinematic midnight black canvas with crisp white type and electric indigo focus.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "12px"
+    },
+    "dark": {
+      "background": "#0B0B0F",
+      "card": "#14141B",
+      "foreground": "#FAFAFA",
+      "muted-foreground": "#A1A1AA",
+      "primary": "#FFFFFF",
+      "accent": "#6366F1",
+      "border": "#23232E",
+      "radius": "12px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-elevenlabs-dark.css",
+      "type": "registry:style",
+      "content": "/* ElevenLabs Dark (AI · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #0B0B0F;\n  --color-surface: #14141B;\n  --color-text: #FAFAFA;\n  --color-muted: #A1A1AA;\n  --color-primary: #FFFFFF;\n  --color-accent: #6366F1;\n  --color-border: #23232E;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 12px;\n}\n.dark {\n  --color-bg: #0B0B0F;\n  --color-surface: #14141B;\n  --color-text: #FAFAFA;\n  --color-muted: #A1A1AA;\n  --color-primary: #FFFFFF;\n  --color-accent: #6366F1;\n  --color-border: #23232E;\n}\n/* Tailwind CSS v4 @theme — ElevenLabs Dark */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #0B0B0F;\n  --color-surface: #14141B;\n  --color-text: #FAFAFA;\n  --color-muted: #A1A1AA;\n  --color-primary: #FFFFFF;\n  --color-accent: #6366F1;\n  --color-border: #23232E;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 12px;\n}\n"
+    }
+  ]
+}

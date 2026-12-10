@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-nuxt-emerald",
+  "type": "registry:style",
+  "title": "Nuxt Emerald Theme",
+  "description": "Developer (dark mode) — Deep #020420 midnight navy canvas illuminated by #00DC82 green glow.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "10px"
+    },
+    "dark": {
+      "background": "#020420",
+      "card": "#0B102E",
+      "foreground": "#F8FAFC",
+      "muted-foreground": "#94A3B8",
+      "primary": "#00DC82",
+      "accent": "#38BDF8",
+      "border": "#1E293B",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-nuxt-emerald.css",
+      "type": "registry:style",
+      "content": "/* Nuxt Emerald (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #020420;\n  --color-surface: #0B102E;\n  --color-text: #F8FAFC;\n  --color-muted: #94A3B8;\n  --color-primary: #00DC82;\n  --color-accent: #38BDF8;\n  --color-border: #1E293B;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 10px;\n}\n.dark {\n  --color-bg: #020420;\n  --color-surface: #0B102E;\n  --color-text: #F8FAFC;\n  --color-muted: #94A3B8;\n  --color-primary: #00DC82;\n  --color-accent: #38BDF8;\n  --color-border: #1E293B;\n}\n/* Tailwind CSS v4 @theme — Nuxt Emerald */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #020420;\n  --color-surface: #0B102E;\n  --color-text: #F8FAFC;\n  --color-muted: #94A3B8;\n  --color-primary: #00DC82;\n  --color-accent: #38BDF8;\n  --color-border: #1E293B;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

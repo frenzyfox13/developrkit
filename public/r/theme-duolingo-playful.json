@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-duolingo-playful",
+  "type": "registry:style",
+  "title": "Duolingo Playful Theme",
+  "description": "Media (light mode) — Cheerful white canvas, #58CC02 lime energy, and tactile 3D bottom-border buttons.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Plus Jakarta Sans', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "14px"
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "card": "#F7F7F7",
+      "foreground": "#3C3C3C",
+      "muted-foreground": "#777777",
+      "primary": "#58CC02",
+      "accent": "#1CB0F6",
+      "border": "#E5E5E5",
+      "radius": "14px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-duolingo-playful.css",
+      "type": "registry:style",
+      "content": "/* Duolingo Playful (Media · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFFFFF;\n  --color-surface: #F7F7F7;\n  --color-text: #3C3C3C;\n  --color-muted: #777777;\n  --color-primary: #58CC02;\n  --color-accent: #1CB0F6;\n  --color-border: #E5E5E5;\n  --font-heading: 'Outfit', sans-serif;\n  --font-body: 'Plus Jakarta Sans', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 14px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Duolingo Playful */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFFFFF;\n  --color-surface: #F7F7F7;\n  --color-text: #3C3C3C;\n  --color-muted: #777777;\n  --color-primary: #58CC02;\n  --color-accent: #1CB0F6;\n  --color-border: #E5E5E5;\n  --font-heading: \"Outfit\", sans-serif;\n  --font-body: \"Plus Jakarta Sans\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 14px;\n}\n"
+    }
+  ]
+}

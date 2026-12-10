@@ -1,6 +1,6 @@
 // ============================================================================
 // Curated Design & AI UI Directory Dataset — DeveloprKit (Chunk 7)
-// Contains 35 hand-picked design, UI component, icon, font, inspiration,
+// Contains 37 hand-picked design, UI component, icon, font, inspiration,
 // and AI/MCP-ready resource sites grouped into 4 categories.
 // Add new sites to DIRECTORY_SITES or categories to DIRECTORY_CATEGORIES below.
 // ============================================================================
@@ -158,7 +158,7 @@ export const DIRECTORY_SITES = [
   },
 
   // --------------------------------------------------------------------------
-  // Category 2: Icons, Fonts & Logos (8)
+  // Category 2: Icons, Fonts & Logos (10)
   // --------------------------------------------------------------------------
   {
     id: 'everyicon',
@@ -239,6 +239,26 @@ export const DIRECTORY_SITES = [
     pricing: 'Free',
     aiReady: false,
     tags: ['design-systems', 'reference', 'patterns', 'components'],
+  },
+  {
+    id: 'thiings',
+    name: 'Thiings',
+    url: 'https://thiings.co',
+    category: 'Icons, Fonts & Logos',
+    description: '13,000+ tactile isometric 3D icons — free for personal use, paid license for commercial.',
+    pricing: 'Freemium',
+    aiReady: false,
+    tags: ['3d', 'icons', 'isometric', 'clay', 'objects'],
+  },
+  {
+    id: '3dicons',
+    name: '3dicons',
+    url: 'https://3dicons.co',
+    category: 'Icons, Fonts & Logos',
+    description: '1,400+ open-source CC0 3D icon renders in clay, gradient, and color styles.',
+    pricing: 'Free',
+    aiReady: false,
+    tags: ['3d', 'icons', 'cc0', 'clay', 'commercial-free'],
   },
 
   // --------------------------------------------------------------------------

@@ -3,7 +3,7 @@
 > 100% browser-local, zero-login MIT UI & Design Resource Hub for builders and AI coding agents.
 > Repository: https://github.com/frenzyfox13/developrkit
 
-DeveloprKit brings together ready-made color palettes, live Google Font pairings, multi-pack SVG icons, SVGL brand logos, copy-paste Tailwind v3 UI blocks, 18 complete `DESIGN.md` & `SKILL.md` starter design systems, an automated multi-site design radar, and a 35-site curated design directory.
+DeveloprKit brings together ready-made color palettes, live Google Font pairings, multi-pack SVG icons, MIT illustrations (unDraw Full Scenes, Fluent 3D), copy-paste Tailwind v3 UI blocks, 30 complete `DESIGN.md` & `SKILL.md` starter design systems across 7 industries, installable shadcn-compatible WebGL/3D Lab components, an automated multi-site design radar, and a 35-site curated design directory.
 
 ---
 
@@ -12,13 +12,14 @@ DeveloprKit brings together ready-made color palettes, live Google Font pairings
 Jump directly to any gallery using query parameters:
 - `?tab=palettes` — Color Palettes (`1,012` palettes)
 - `?tab=fonts` — Font Pairings (`16` curated + live Google Fonts shuffler)
-- `?tab=icons` — SVG Icons & Brand Logos (`6` Iconify packs + SVGL)
-- `?tab=blocks` — Tailwind UI Blocks (`18` copy-paste HTML blocks)
-- `?tab=themes` — Full Themes (`18` starter design systems)
+- `?tab=icons` — SVG Icons & Illustrations (`6` Iconify packs + `unDraw`, `Soft 3D`, `Clay 3D`, `3D Fluent`)
+- `?tab=blocks` — Tailwind UI Blocks (`50` high-craft blocks, buttons, loaders, cards, navbars, AI chats & forms)
+- `?tab=themes` — Full Themes (`30` starter design systems across `AI`, `Developer`, `SaaS`, `Fintech`, `Commerce`, `Media`, `Studio`)
 - `?tab=radar` — Live Design Radar (`12`-hour automated feed)
-- `?tab=directory` — Curated Directory (`35` design & AI/MCP sites)
-- `?tab=skills` — AI Skills (`10` ready-to-use `SKILL.md` packs + 5 skill hubs)
-- `?tab=tools` — Tools Studio (`9` browser-local color, SVG & dev utilities)
+- `?tab=directory` — Curated Directory (`37` design & AI/MCP sites)
+- `?tab=skills` — AI Skills (`13` ready-to-use `SKILL.md` packs + `11` MIT skill hubs)
+- `?tab=tools` — Tools Studio (`11` browser-local color, 16 CSS patterns, SVG, OG/Favicon, Mock Data & SVG Avatars, dev utilities)
+- `?tab=lab` — Interactive Lab (`14` zero-dependency React + WebGL/3D & Device Frame components with live controls & shadcn CLI)
 
 ---
 
@@ -32,21 +33,28 @@ Jump directly to any gallery using query parameters:
 - 16 hand-picked heading + body pairings across `SaaS`, `Editorial`, `Minimal`, `Bold`, and `Mono` vibes.
 - Dynamic Google Fonts loading, custom live Preview Text testing, and 12-pair shuffler from `hasinhayder/google-fonts`.
 
-### 3. SVG Icons & Brand Logos (`?tab=icons`)
+### 3. SVG Icons & Illustrations (`?tab=icons`)
 - **6 On-Demand Iconify Packs:** `lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`.
 - **EveryIcon-Style Controls:** Instant Click Mode (`Inspect | SVG | JSX`), Grid Density (`S | M | L`), Color Swatches + custom hex picker, `16px–64px` slider, and `localStorage` Favorites (`developrkit_fav_icons`).
-- **SVGL Brand Logos:** Live integration with `https://api.svgl.app` for brand & tech SVG copy/download.
+- **Illustrations Mode (4 MIT Packs):**
+  - `unDraw Full Scenes` (`balazser/undraw-svg-collection` with live `--primary-svg-color` brand picker + SVG/JSX/download)
+  - `Soft 3D (1,000)` (`@iconify-json/withicons-soft3d` multicolor 3D SVGs via jsDelivr)
+  - `Clay 3D (1,000)` (`@iconify-json/withicons-clay` tactile clay SVGs via jsDelivr)
+  - `3D Fluent Objects` (`microsoft/fluentui-emoji` 3D PNGs via jsDelivr)
 
 ### 4. Tailwind UI Blocks (`?tab=blocks`)
-- 18 responsive Tailwind CSS v3 HTML blocks across `Hero & CTA`, `Cards & Bento`, `Navigation`, `Micro-UI`, `Footers`, and `CTA & Pricing`.
-- Per-card `Preview / Code` toggle, `Copy HTML`, and `Copy AI Prompt`.
+- 50 high-craft Tailwind CSS v3 & Pure CSS blocks across `Buttons` (with 4 variants), `Loaders`, `Cards`, `Navbars`, `AI Chats`, `Sign-in`, `Testimonials`, `Heroes`, `Footers`, and `CTA & Pricing`.
+- Dotted Light/Dark preview canvas, live variant switcher pills, `Expand` inspect modal, `Copy HTML`, and `Copy AI Prompt`.
 
-### 5. Full Themes — `DESIGN.md` & `SKILL.md` (`?tab=themes`)
-18 complete starter design systems with `colors`, `fonts`, `radius`, `:root` CSS Vars, `DESIGN.md`, and Agent `SKILL.md`:
-- **SaaS & Tech:** `Linear Dark`, `Vercel Monochrome`, `Stripe Crisp`, `Supabase Emerald`, `Raycast Midnight`
-- **AI & Productivity:** `Warm Paper`, `Notion Minimal`, `Bento SaaS`, `Soft Slate`
-- **Editorial & Luxury:** `Editorial Serif`, `Swiss Grid`, `Obsidian Gold`, `Nordic Frost`
-- **Indie & Bold:** `Neo-Brutalist`, `Retro Terminal`, `Cyber Neon`, `Pastel Candy`, `Earthy Solarpunk`
+### 5. Full Themes — Themes 2.0: `DESIGN.md` & `SKILL.md` (`?tab=themes` — 30 Systems)
+30 complete starter design systems filterable by industry (`AI`, `Developer`, `SaaS`, `Fintech`, `Commerce`, `Media`, `Studio`) and `Light / Dark` mode, each with `colors`, `fonts`, `radius`, `:root` CSS Vars, Tailwind v4 `@theme`, AI prompt, `DESIGN.md`, and Agent `SKILL.md`:
+- **AI:** `Warm Paper`, `Bento SaaS`, `ElevenLabs Dark`, `Replit Warm`
+- **Developer:** `Vercel Monochrome`, `Supabase Emerald`, `Raycast Midnight`, `Retro Terminal`, `Cursor IDE`, `Resend Dark`, `Mintlify Docs`, `Nuxt Emerald`
+- **SaaS:** `Linear Dark`, `Notion Minimal`, `Soft Slate`, `Clerk Auth`
+- **Fintech:** `Stripe Crisp`, `Mercury Fintech`
+- **Commerce:** `Neo-Brutalist`, `Pastel Candy`, `Airbnb Warm`
+- **Media:** `Editorial Serif`, `Cyber Neon`, `Spotify Dark`, `Duolingo Playful`
+- **Studio:** `Swiss Grid`, `Obsidian Gold`, `Nordic Frost`, `Earthy Solarpunk`, `Teenage Engineering`
 
 ### 6. Live Design Radar (`?tab=radar`)
 - Automated 12-hour Python stdlib aggregator (`scripts/sync_feeds.py`) writing `/live-feed.json`.
@@ -58,31 +66,65 @@ Jump directly to any gallery using query parameters:
 - **UI Flows & Inspiration:** `Mobbin` (https://mobbin.com), `Refero` (https://refero.design), `60fps` (https://60fps.design), `Footer Design` (https://footer.design), `CTA Gallery` (https://cta.gallery), `Inspora` (https://www.inspora.design), `Devault` (https://devault.design, AI/MCP), `Stringers` (https://stringers.io, AI/MCP)
 - **Kits, Moodboards & Tools:** `DesignBookmark` (https://designbookmark.com/m), `Memorables` (https://memorabl.es, AI/MCP), `Dject Studio` (https://djectstudio.com), `Untitled UI` (https://www.untitledui.com), `ShotReel` (https://shotreel.app)
 
-### 8. AI Skills — Ready-Made `SKILL.md` Library (`?tab=skills` — 10 Skills + 5 Hubs)
+### 8. AI Skills — Ready-Made `SKILL.md` Library (`?tab=skills` — 13 Skills + 11 Hubs)
 Copy-paste portable `SKILL.md` rulebooks compatible with Cursor, Claude Code, Antigravity, and Codex:
-- **UI & Aesthetics:** `anti-slop-frontend`, `bento-saas-layout`, `landing-page-conversion`
-- **Tailwind & CSS:** `tailwind-composition`, `dark-mode-tokens`, `design-system-enforcer`
-- **Accessibility & UX:** `accessible-forms-ux`, `responsive-mobile-audit`
+- **UI & Aesthetics:** `anti-slop-frontend`, `bento-saas-layout`, `landing-page-conversion`, `oil-ui-design-review`
+- **Tailwind & CSS:** `tailwind-composition`, `dark-mode-tokens`, `design-system-enforcer`, `shadcn-cli-v4-oklch`
+- **Accessibility & UX:** `accessible-forms-ux`, `responsive-mobile-audit`, `ai-chat-interface`
 - **Motion & Polish:** `micro-interaction-polish`, `svg-icon-consistency`
-- **External Skill Directories:** `Anthropic Frontend Design Skill` (https://github.com/anthropics/skills/blob/main/skills/frontend-design/SKILL.md), `MengTo Web & Tailwind Skills` (https://github.com/mengto/skills), `UI/UX Pro Max Design System Skill` (https://github.com/nextlevelbuilder/ui-ux-pro-max-skill), `VoltAgent Awesome Agent Skills` (https://github.com/VoltAgent/awesome-agent-skills), `The Agent Skills Directory` (https://www.skills.sh)
+- **External Skill Directories & MIT Hubs:** `Anthropic Frontend Design Skill`, `MengTo Web & Tailwind Skills`, `UI/UX Pro Max`, `VoltAgent`, `skills.sh`, `oil-oil/oil-ui`, `ibelick/motion-primitives`, `ibelick/prompt-kit`, `magicuidesign/magicui`, `megh-bari/pattern-craft`, `ui.shadcn.com/docs/directory`
 
-### 9. Interactive Color, SVG & Dev Tools Studio (`?tab=tools`)
-- **Color & SVG:** `Tailwind 50–950 Shade Generator`, `WCAG 2.1 Contrast Checker`, `Mesh Gradient & Pattern Studio`, `SVG Wave & Section Divider Generator`
+### 9. Interactive Color, CSS Patterns, Mock Avatars & Dev Tools Studio (`?tab=tools`)
+- **Color, Patterns & Mock Studio:** `Tailwind 50–950 Shade Generator`, `WCAG 2.1 Contrast Checker`, `Mesh Gradient & 16 CSS Pattern Craft Presets`, `SVG Wave & Section Divider Generator`, `OG Image (1200×630) & Instant Favicon Maker`, `SVG Avatar Pack & SaaS Mock Data (JSON/TS)`
 - **Frontend & Dev Utilities:** `CSS clamp() Fluid Calculator`, `Cubic-Bezier Easing Studio`, `JSON Formatter & JSON -> TypeScript`, `Regex Tester`, `JWT Decoder`
+
+### 10. Interactive Lab — React + WebGL / 3D & Device Frames (`?tab=lab` — 14 Components)
+Zero-dependency React JSX components with a `21st.dev` + `skinsui.dev` playground, Preview/Code toggle, Installation/Usage/Props docs, and tuned JSX copy:
+- **3D & Sphere:** `ClosingTiles` (3D turning sphere mosaic + WebGL shader CTA button)
+- **WebGL Shader:** `WebGLAurora` (fluid GLSL aurora curtains), `WebGLShaderOrb` (glowing Fresnel plasma orb)
+- **Interactive:** `SpotlightTiltCard` (3D perspective tilt + glare), `MagneticDock` (macOS dock), `BorderBeamCard` (rotating border beam), `BentoGrid` (3-column bento layout), `SlidingPillTabs` (spring sliding pill tabs), `StepperWizard` (multi-step wizard), `NumberTicker` (animated counter), `AiPromptInput` (auto-growing AI composer)
+- **Mockup Frames:** `BrowserFrame` (macOS/Arc browser wrapper), `TerminalFrame` (CLI shell + copy button), `PhoneFrame` (iPhone Dynamic Island bezel)
+
+---
+
+## Installable Registry & Full AI Bundle (`/llms-full.txt`, `/r/registry.json`, `/r/<id>.json`)
+
+Every Interactive Lab component (`registry:ui`) and all 30 Full Themes (`registry:style`) ship as zero-login static shadcn-compatible JSON items (`https://ui.shadcn.com/schema/registry-item.json`). Install directly with `npx shadcn@latest add <url>` (or chain multiple URLs from the Starter Kit Drawer):
+
+- **Full 1-Fetch AI Context (`llms-full.txt`):** `https://developrkit.netlify.app/llms-full.txt`
+- **Official shadcn Registry Manifest (`registry.json`):** `https://developrkit.netlify.app/r/registry.json`
+- **Registry Catalog Index (All 44 Items):** `https://developrkit.netlify.app/r/index.json`
+- **Lab UI Components & Device Frames (14):**
+  - `https://developrkit.netlify.app/r/closing-tiles.json`
+  - `https://developrkit.netlify.app/r/webgl-aurora.json`
+  - `https://developrkit.netlify.app/r/webgl-shader-orb.json`
+  - `https://developrkit.netlify.app/r/spotlight-tilt-card.json`
+  - `https://developrkit.netlify.app/r/magnetic-dock.json`
+  - `https://developrkit.netlify.app/r/border-beam-card.json`
+  - `https://developrkit.netlify.app/r/bento-grid.json`
+  - `https://developrkit.netlify.app/r/sliding-pill-tabs.json`
+  - `https://developrkit.netlify.app/r/stepper-wizard.json`
+  - `https://developrkit.netlify.app/r/number-ticker.json`
+  - `https://developrkit.netlify.app/r/ai-prompt-input.json`
+  - `https://developrkit.netlify.app/r/browser-frame.json`
+  - `https://developrkit.netlify.app/r/terminal-frame.json`
+  - `https://developrkit.netlify.app/r/phone-frame.json`
+- **Full Theme Styles (30):** `https://developrkit.netlify.app/r/theme-<slug>.json` (e.g. `theme-linear-dark.json`, `theme-elevenlabs-dark.json`, `theme-cursor-ide.json`, `theme-mercury-fintech.json`, `theme-nuxt-emerald.json`)
 
 ---
 
 ## Direct JSON & CDN Endpoints
 
 - **Live Design Radar JSON:** `/live-feed.json`
+- **Static shadcn Registry Index:** `/r/index.json`
 - **Color Palettes (MIT):** `https://cdn.jsdelivr.net/npm/nice-color-palettes@4.0.0/1000.json`
 - **Google Fonts Index (MIT):**
   - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/serif/fonts.json`
   - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/sans-serif/fonts.json`
   - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/display/fonts.json`
   - `https://cdn.jsdelivr.net/gh/hasinhayder/google-fonts@latest/categories/monospace/fonts.json`
-- **Iconify Icon Packs (Open Source):** `https://cdn.jsdelivr.net/npm/@iconify-json/<prefix>/icons.json` (`lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`)
-- **SVGL Brand Logos API:** `https://api.svgl.app`
+- **Iconify & Soft 3D / Clay 3D Packs (MIT/Open Source):** `https://cdn.jsdelivr.net/npm/@iconify-json/<prefix>/icons.json` (`lucide`, `tabler`, `ph`, `solar`, `heroicons`, `pixelarticons`, `withicons-soft3d`, `withicons-clay`)
+- **MIT Illustrations CDNs:** `https://data.jsdelivr.com/v1/package/gh/balazser/undraw-svg-collection@main`, `https://data.jsdelivr.com/v1/package/gh/microsoft/fluentui-emoji@main`
 
 ---
 
@@ -91,7 +133,7 @@ Copy-paste portable `SKILL.md` rulebooks compatible with Cursor, Claude Code, An
 ```text
 Use the design tokens, typography rules, and UI patterns from DeveloprKit (/llms.txt)
 to style this web app:
-1. Pick one of the 18 starter themes (e.g., Linear Dark, Warm Paper, or Stripe Crisp) from ?tab=themes and copy its CSS variables, DESIGN.md, or SKILL.md rules.
+1. Pick one of the 30 starter themes (e.g., Linear Dark, ElevenLabs Dark, Cursor IDE, or Mercury Fintech) from ?tab=themes and copy its CSS variables, Tailwind v4 @theme, DESIGN.md, or SKILL.md rules.
 2. Pair heading and body Google Fonts from ?tab=fonts with -0.02em heading tracking.
 3. Build sections using subtle 1px borders, WCAG AA+ contrast, and Light/Dark mode support.
 ```

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-airbnb-warm",
+  "type": "registry:style",
+  "title": "Airbnb Warm Theme",
+  "description": "Commerce (light mode) — Friendly #FFFFFF marketplace canvas with #FF385C coral and soft 16px cards.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'DM Sans', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "16px"
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "card": "#F7F7F7",
+      "foreground": "#222222",
+      "muted-foreground": "#717171",
+      "primary": "#FF385C",
+      "accent": "#E00B41",
+      "border": "#DDDDDD",
+      "radius": "16px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-airbnb-warm.css",
+      "type": "registry:style",
+      "content": "/* Airbnb Warm (Commerce · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFFFFF;\n  --color-surface: #F7F7F7;\n  --color-text: #222222;\n  --color-muted: #717171;\n  --color-primary: #FF385C;\n  --color-accent: #E00B41;\n  --color-border: #DDDDDD;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'DM Sans', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 16px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Airbnb Warm */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFFFFF;\n  --color-surface: #F7F7F7;\n  --color-text: #222222;\n  --color-muted: #717171;\n  --color-primary: #FF385C;\n  --color-accent: #E00B41;\n  --color-border: #DDDDDD;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"DM Sans\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 16px;\n}\n"
+    }
+  ]
+}

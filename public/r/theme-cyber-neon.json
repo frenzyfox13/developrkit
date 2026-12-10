@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-cyber-neon",
+  "type": "registry:style",
+  "title": "Cyber Neon Theme",
+  "description": "Media (dark mode) — Midnight synthwave canvas electrified by cyan and neon magenta.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'Fira Code', monospace",
+      "radius-base": "8px"
+    },
+    "dark": {
+      "background": "#070614",
+      "card": "#110E26",
+      "foreground": "#F0F9FF",
+      "muted-foreground": "#94A3B8",
+      "primary": "#00F5D4",
+      "accent": "#F72585",
+      "border": "#2E2656",
+      "radius": "8px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-cyber-neon.css",
+      "type": "registry:style",
+      "content": "/* Cyber Neon (Media · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #070614;\n  --color-surface: #110E26;\n  --color-text: #F0F9FF;\n  --color-muted: #94A3B8;\n  --color-primary: #00F5D4;\n  --color-accent: #F72585;\n  --color-border: #2E2656;\n  --font-heading: 'Sora', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'Fira Code', monospace;\n  --radius-base: 8px;\n}\n.dark {\n  --color-bg: #070614;\n  --color-surface: #110E26;\n  --color-text: #F0F9FF;\n  --color-muted: #94A3B8;\n  --color-primary: #00F5D4;\n  --color-accent: #F72585;\n  --color-border: #2E2656;\n}\n/* Tailwind CSS v4 @theme — Cyber Neon */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #070614;\n  --color-surface: #110E26;\n  --color-text: #F0F9FF;\n  --color-muted: #94A3B8;\n  --color-primary: #00F5D4;\n  --color-accent: #F72585;\n  --color-border: #2E2656;\n  --font-heading: \"Sora\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"Fira Code\", monospace;\n  --radius-base: 8px;\n}\n"
+    }
+  ]
+}

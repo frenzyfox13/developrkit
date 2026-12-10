@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-bento-saas",
+  "type": "registry:style",
+  "title": "Bento SaaS Theme",
+  "description": "AI (light mode) — Modular rounded tile system built for clean AI dashboards and grids.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Plus Jakarta Sans', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "16px"
+    },
+    "light": {
+      "background": "#F4F5F7",
+      "card": "#FFFFFF",
+      "foreground": "#111827",
+      "muted-foreground": "#6B7280",
+      "primary": "#4F46E5",
+      "accent": "#0EA5E9",
+      "border": "#E5E7EB",
+      "radius": "16px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-bento-saas.css",
+      "type": "registry:style",
+      "content": "/* Bento SaaS (AI · light mode) — DeveloprKit */\n:root {\n  --color-bg: #F4F5F7;\n  --color-surface: #FFFFFF;\n  --color-text: #111827;\n  --color-muted: #6B7280;\n  --color-primary: #4F46E5;\n  --color-accent: #0EA5E9;\n  --color-border: #E5E7EB;\n  --font-heading: 'Outfit', sans-serif;\n  --font-body: 'Plus Jakarta Sans', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 16px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Bento SaaS */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #F4F5F7;\n  --color-surface: #FFFFFF;\n  --color-text: #111827;\n  --color-muted: #6B7280;\n  --color-primary: #4F46E5;\n  --color-accent: #0EA5E9;\n  --color-border: #E5E7EB;\n  --font-heading: \"Outfit\", sans-serif;\n  --font-body: \"Plus Jakarta Sans\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 16px;\n}\n"
+    }
+  ]
+}

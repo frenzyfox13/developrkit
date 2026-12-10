@@ -21,6 +21,7 @@ import {
   Wrench,
   Bot,
   Coffee,
+  Cpu,
 } from 'lucide-react';
 import { SUPPORT_LINKS } from '../data/sponsors.js';
 
@@ -39,6 +40,7 @@ export default function Navbar({
   onOpenDirectory,
   onOpenSkills,
   onOpenTools,
+  onOpenLab,
   onOpenAiDocs,
   onOpenStarterKit,
   onResetHome,
@@ -146,12 +148,28 @@ export default function Navbar({
             Add or reorder utility buttons here.
            ------------------------------------------------------------------ */}
         <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
+          {/* Quick Jump to Interactive 3D & WebGL Lab */}
+          {onOpenLab && (
+            <button
+              type="button"
+              onClick={onOpenLab}
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex ${
+                activeTab === 'lab'
+                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
+                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
+              }`}
+            >
+              <Cpu className="h-3.5 w-3.5 shrink-0" />
+              <span>Lab</span>
+            </button>
+          )}
+
           {/* Quick Jump to Color & Theme Tools */}
           {onOpenTools && (
             <button
               type="button"
               onClick={onOpenTools}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors lg:inline-flex xl:px-3 ${
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors lg:inline-flex ${
                 activeTab === 'tools'
                   ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
@@ -167,7 +185,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenSkills}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex xl:px-3 ${
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex ${
                 activeTab === 'skills'
                   ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
@@ -183,7 +201,7 @@ export default function Navbar({
             <button
               type="button"
               onClick={onOpenDirectory}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors md:inline-flex xl:px-3 ${
+              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors md:inline-flex ${
                 activeTab === 'directory'
                   ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                   : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
@@ -249,7 +267,7 @@ export default function Navbar({
             title="Support DeveloprKit on Buy Me a Coffee"
           >
             <Coffee className="h-3.5 w-3.5 shrink-0 text-amber-600 dark:text-amber-400" />
-            <span>Support</span>
+            <span className="hidden 2xl:inline">Support</span>
           </a>
 
           {/* GitHub Star Link (with live sessionStorage-cached stargazers_count) */}

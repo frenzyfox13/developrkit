@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-retro-terminal",
+  "type": "registry:style",
+  "title": "Retro Terminal Theme",
+  "description": "Developer (dark mode) — CRT phosphor-green monospace craft built for hackers and CLI tools.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'JetBrains Mono', monospace",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "2px"
+    },
+    "dark": {
+      "background": "#050A06",
+      "card": "#0B140D",
+      "foreground": "#4ADE80",
+      "muted-foreground": "#22C55E",
+      "primary": "#22C55E",
+      "accent": "#86EFAC",
+      "border": "#14532D",
+      "radius": "2px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-retro-terminal.css",
+      "type": "registry:style",
+      "content": "/* Retro Terminal (Developer · dark mode) — DeveloprKit */\n:root {\n  --color-bg: #050A06;\n  --color-surface: #0B140D;\n  --color-text: #4ADE80;\n  --color-muted: #22C55E;\n  --color-primary: #22C55E;\n  --color-accent: #86EFAC;\n  --color-border: #14532D;\n  --font-heading: 'JetBrains Mono', monospace;\n  --font-body: 'JetBrains Mono', monospace;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 2px;\n}\n.dark {\n  --color-bg: #050A06;\n  --color-surface: #0B140D;\n  --color-text: #4ADE80;\n  --color-muted: #22C55E;\n  --color-primary: #22C55E;\n  --color-accent: #86EFAC;\n  --color-border: #14532D;\n}\n/* Tailwind CSS v4 @theme — Retro Terminal */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #050A06;\n  --color-surface: #0B140D;\n  --color-text: #4ADE80;\n  --color-muted: #22C55E;\n  --color-primary: #22C55E;\n  --color-accent: #86EFAC;\n  --color-border: #14532D;\n  --font-heading: \"JetBrains Mono\", monospace;\n  --font-body: \"JetBrains Mono\", monospace;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 2px;\n}\n"
+    }
+  ]
+}

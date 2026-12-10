@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-pastel-candy",
+  "type": "registry:style",
+  "title": "Pastel Candy Theme",
+  "description": "Commerce (light mode) — Playful soft-lilac and coral SaaS palette with friendly rounded corners.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Plus Jakarta Sans', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "16px"
+    },
+    "light": {
+      "background": "#FFF7FA",
+      "card": "#FFFFFF",
+      "foreground": "#2B193D",
+      "muted-foreground": "#6E5A82",
+      "primary": "#EC4899",
+      "accent": "#8B5CF6",
+      "border": "#F3D5E5",
+      "radius": "16px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-pastel-candy.css",
+      "type": "registry:style",
+      "content": "/* Pastel Candy (Commerce · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFF7FA;\n  --color-surface: #FFFFFF;\n  --color-text: #2B193D;\n  --color-muted: #6E5A82;\n  --color-primary: #EC4899;\n  --color-accent: #8B5CF6;\n  --color-border: #F3D5E5;\n  --font-heading: 'Bricolage Grotesque', sans-serif;\n  --font-body: 'Plus Jakarta Sans', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 16px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Pastel Candy */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFF7FA;\n  --color-surface: #FFFFFF;\n  --color-text: #2B193D;\n  --color-muted: #6E5A82;\n  --color-primary: #EC4899;\n  --color-accent: #8B5CF6;\n  --color-border: #F3D5E5;\n  --font-heading: \"Bricolage Grotesque\", sans-serif;\n  --font-body: \"Plus Jakarta Sans\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 16px;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-mintlify-docs",
+  "type": "registry:style",
+  "title": "Mintlify Docs Theme",
+  "description": "Developer (light mode) — Reading-optimized white documentation canvas paired with #0D9373 mint clarity.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "10px"
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "card": "#F8FAF9",
+      "foreground": "#0F172A",
+      "muted-foreground": "#475569",
+      "primary": "#0D9373",
+      "accent": "#16A34A",
+      "border": "#E2E8F0",
+      "radius": "10px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-mintlify-docs.css",
+      "type": "registry:style",
+      "content": "/* Mintlify Docs (Developer · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFFFFF;\n  --color-surface: #F8FAF9;\n  --color-text: #0F172A;\n  --color-muted: #475569;\n  --color-primary: #0D9373;\n  --color-accent: #16A34A;\n  --color-border: #E2E8F0;\n  --font-heading: 'Inter', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 10px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Mintlify Docs */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFFFFF;\n  --color-surface: #F8FAF9;\n  --color-text: #0F172A;\n  --color-muted: #475569;\n  --color-primary: #0D9373;\n  --color-accent: #16A34A;\n  --color-border: #E2E8F0;\n  --font-heading: \"Inter\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 10px;\n}\n"
+    }
+  ]
+}

@@ -1,0 +1,32 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "theme-clerk-auth",
+  "type": "registry:style",
+  "title": "Clerk Auth Theme",
+  "description": "SaaS (light mode) — Crisp white authentication cards with signature #6C47FF violet focus.",
+  "dependencies": [],
+  "cssVars": {
+    "theme": {
+      "font-sans": "'Inter', sans-serif",
+      "font-mono": "'JetBrains Mono', monospace",
+      "radius-base": "8px"
+    },
+    "light": {
+      "background": "#FFFFFF",
+      "card": "#FAFAFC",
+      "foreground": "#131316",
+      "muted-foreground": "#5E5F6E",
+      "primary": "#6C47FF",
+      "accent": "#8B5CF6",
+      "border": "#E4E4E9",
+      "radius": "8px"
+    }
+  },
+  "files": [
+    {
+      "path": "styles/theme-clerk-auth.css",
+      "type": "registry:style",
+      "content": "/* Clerk Auth (SaaS · light mode) — DeveloprKit */\n:root {\n  --color-bg: #FFFFFF;\n  --color-surface: #FAFAFC;\n  --color-text: #131316;\n  --color-muted: #5E5F6E;\n  --color-primary: #6C47FF;\n  --color-accent: #8B5CF6;\n  --color-border: #E4E4E9;\n  --font-heading: 'Plus Jakarta Sans', sans-serif;\n  --font-body: 'Inter', sans-serif;\n  --font-mono: 'JetBrains Mono', monospace;\n  --radius-base: 8px;\n}\n/* Light-first palette — pair with dark variant tokens if needed */\n/* Tailwind CSS v4 @theme — Clerk Auth */\n@import \"tailwindcss\";\n\n@theme {\n  --color-bg: #FFFFFF;\n  --color-surface: #FAFAFC;\n  --color-text: #131316;\n  --color-muted: #5E5F6E;\n  --color-primary: #6C47FF;\n  --color-accent: #8B5CF6;\n  --color-border: #E4E4E9;\n  --font-heading: \"Plus Jakarta Sans\", sans-serif;\n  --font-body: \"Inter\", sans-serif;\n  --font-mono: \"JetBrains Mono\", monospace;\n  --radius-base: 8px;\n}\n"
+    }
+  ]
+}

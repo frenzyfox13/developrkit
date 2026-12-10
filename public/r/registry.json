@@ -1,0 +1,599 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "developrkit",
+  "homepage": "https://developrkit.netlify.app",
+  "items": [
+    {
+      "name": "closing-tiles",
+      "type": "registry:ui",
+      "title": "ClosingTiles",
+      "description": "Interactive 3D rotating sphere of mosaic tiles with pointer drag/hover boost and a real WebGL shader CTA button.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/closing-tiles.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "webgl-aurora",
+      "type": "registry:ui",
+      "title": "WebGLAurora",
+      "description": "Hardware-accelerated GLSL FBM fragment shader rendering fluid atmospheric aurora ribbons with offscreen pause.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/webgl-aurora.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "webgl-shader-orb",
+      "type": "registry:ui",
+      "title": "WebGLShaderOrb",
+      "description": "Glowing 3D Fresnel plasma sphere built in raw WebGL GLSL with adjustable chromatic dispersion and rim bloom.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/webgl-shader-orb.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "spotlight-tilt-card",
+      "type": "registry:ui",
+      "title": "SpotlightTiltCard",
+      "description": "Mouse-tracking 3D perspective tilt surface paired with a smooth radial cursor glare layer and crisp border craft.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/spotlight-tilt-card.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "magnetic-dock",
+      "type": "registry:ui",
+      "title": "MagneticDock",
+      "description": "macOS-style magnification dock using smooth cosine distance falloff, hover tooltips, and Lucide icons.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/magnetic-dock.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "border-beam-card",
+      "type": "registry:ui",
+      "title": "BorderBeamCard",
+      "description": "Animated rotating conic gradient border-beam card powered by pure CSS keyframes and mask layering.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/border-beam-card.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "bento-grid",
+      "type": "registry:ui",
+      "title": "BentoGrid",
+      "description": "Responsive 3-column feature bento grid with subtle hover lift, Lucide icon badges, and configurable spans.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/bento-grid.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "sliding-pill-tabs",
+      "type": "registry:ui",
+      "title": "SlidingPillTabs",
+      "description": "Accessible tablist with spring CSS sliding active-pill indicator and ArrowLeft / ArrowRight keyboard navigation.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/sliding-pill-tabs.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "stepper-wizard",
+      "type": "registry:ui",
+      "title": "StepperWizard",
+      "description": "Multi-step onboarding/checkout wizard with clickable step circles, progress track, error & complete states.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/stepper-wizard.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "number-ticker",
+      "type": "registry:ui",
+      "title": "NumberTicker",
+      "description": "Intersection-observed animated number counter with cubic-out easing, prefix/suffix, decimals & Replay button.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/number-ticker.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-prompt-input",
+      "type": "registry:ui",
+      "title": "AiPromptInput",
+      "description": "Modern AI chat composer with auto-growing textarea, model switcher chips, file chip, and Send/Stop toggle.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/ai-prompt-input.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "browser-frame",
+      "type": "registry:ui",
+      "title": "BrowserFrame",
+      "description": "Clean macOS/Arc-style browser window wrapper with HTTPS lock pill, traffic lights, and Light/Dark chrome.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/browser-frame.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "terminal-frame",
+      "type": "registry:ui",
+      "title": "TerminalFrame",
+      "description": "Developer CLI terminal frame with window controls, 1-click Copy button, prompt accent, and command output.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/terminal-frame.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "phone-frame",
+      "type": "registry:ui",
+      "title": "PhoneFrame",
+      "description": "Responsive iPhone device bezel with Dynamic Island, status bar indicators, and customizable screen slot.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/phone-frame.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "theme-linear-dark",
+      "type": "registry:style",
+      "title": "Linear Dark Theme",
+      "description": "SaaS (dark mode) — Obsidian zinc surfaces, hair-thin borders, and electric indigo focus.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-linear-dark.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-vercel-monochrome",
+      "type": "registry:style",
+      "title": "Vercel Monochrome Theme",
+      "description": "Developer (light mode) — Stark black-and-white Swiss precision with razor-sharp contrast.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-vercel-monochrome.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-stripe-crisp",
+      "type": "registry:style",
+      "title": "Stripe Crisp Theme",
+      "description": "Fintech (light mode) — Confident navy slate typography paired with iconic blurple depth.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-stripe-crisp.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-supabase-emerald",
+      "type": "registry:style",
+      "title": "Supabase Emerald Theme",
+      "description": "Developer (dark mode) — Developer-first dark charcoal paired with signature emerald green.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-supabase-emerald.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-raycast-midnight",
+      "type": "registry:style",
+      "title": "Raycast Midnight Theme",
+      "description": "Developer (dark mode) — Deep graphite command-palette surfaces energized by coral red accents.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-raycast-midnight.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-warm-paper",
+      "type": "registry:style",
+      "title": "Warm Paper Theme",
+      "description": "AI (light mode) — Claude-style warm parchment canvas with calm terracotta clarity.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-warm-paper.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-notion-minimal",
+      "type": "registry:style",
+      "title": "Notion Minimal Theme",
+      "description": "SaaS (light mode) — Friendly off-white workspace paper with relaxed human readability.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-notion-minimal.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-bento-saas",
+      "type": "registry:style",
+      "title": "Bento SaaS Theme",
+      "description": "AI (light mode) — Modular rounded tile system built for clean AI dashboards and grids.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-bento-saas.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-soft-slate",
+      "type": "registry:style",
+      "title": "Soft Slate Theme",
+      "description": "SaaS (light mode) — Cool daylight slate surfaces with trustworthy cobalt accents.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-soft-slate.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-editorial-serif",
+      "type": "registry:style",
+      "title": "Editorial Serif Theme",
+      "description": "Media (light mode) — Magazine-grade storytelling pairing classic serif headlines with terracotta.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-editorial-serif.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-swiss-grid",
+      "type": "registry:style",
+      "title": "Swiss Grid Theme",
+      "description": "Studio (light mode) — Strict 0px geometric typography driven by Vermilion red focal blocks.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-swiss-grid.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-obsidian-gold",
+      "type": "registry:style",
+      "title": "Obsidian Gold Theme",
+      "description": "Studio (dark mode) — Velvet obsidian dark canvas illuminated by champagne gold typography.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-obsidian-gold.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-nordic-frost",
+      "type": "registry:style",
+      "title": "Nordic Frost Theme",
+      "description": "Studio (light mode) — Serene Scandinavian mist palette with fjord teal accents and calm poise.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-nordic-frost.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-neo-brutalist",
+      "type": "registry:style",
+      "title": "Neo-Brutalist Theme",
+      "description": "Commerce (light mode) — High-energy creator aesthetic with thick black strokes and hard shadows.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-neo-brutalist.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-retro-terminal",
+      "type": "registry:style",
+      "title": "Retro Terminal Theme",
+      "description": "Developer (dark mode) — CRT phosphor-green monospace craft built for hackers and CLI tools.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-retro-terminal.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-cyber-neon",
+      "type": "registry:style",
+      "title": "Cyber Neon Theme",
+      "description": "Media (dark mode) — Midnight synthwave canvas electrified by cyan and neon magenta.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-cyber-neon.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-pastel-candy",
+      "type": "registry:style",
+      "title": "Pastel Candy Theme",
+      "description": "Commerce (light mode) — Playful soft-lilac and coral SaaS palette with friendly rounded corners.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-pastel-candy.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-earthy-solarpunk",
+      "type": "registry:style",
+      "title": "Earthy Solarpunk Theme",
+      "description": "Studio (light mode) — Organic moss, warm cream, and sunlit ochre built for sustainable tools.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-earthy-solarpunk.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-elevenlabs-dark",
+      "type": "registry:style",
+      "title": "ElevenLabs Dark Theme",
+      "description": "AI (dark mode) — Cinematic midnight black canvas with crisp white type and electric indigo focus.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-elevenlabs-dark.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-cursor-ide",
+      "type": "registry:style",
+      "title": "Cursor IDE Theme",
+      "description": "Developer (dark mode) — Deep charcoal editor surfaces, hairline dividers, and monospace telemetry labels.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-cursor-ide.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-resend-dark",
+      "type": "registry:style",
+      "title": "Resend Dark Theme",
+      "description": "Developer (dark mode) — Pure OLED black canvas with subtle emerald delivery glow and mono clarity.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-resend-dark.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-replit-warm",
+      "type": "registry:style",
+      "title": "Replit Warm Theme",
+      "description": "AI (light mode) — Warm cream workspace canvas energized by bold Replit orange bento tiles.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-replit-warm.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-mercury-fintech",
+      "type": "registry:style",
+      "title": "Mercury Fintech Theme",
+      "description": "Fintech (light mode) — Calm #F8F9FB surface, poised slate navy ink, and crisp indigo control accents.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-mercury-fintech.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-clerk-auth",
+      "type": "registry:style",
+      "title": "Clerk Auth Theme",
+      "description": "SaaS (light mode) — Crisp white authentication cards with signature #6C47FF violet focus.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-clerk-auth.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-spotify-dark",
+      "type": "registry:style",
+      "title": "Spotify Dark Theme",
+      "description": "Media (dark mode) — Iconic #121212 media canvas driven by #1DB954 emerald CTAs and bold sans.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-spotify-dark.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-airbnb-warm",
+      "type": "registry:style",
+      "title": "Airbnb Warm Theme",
+      "description": "Commerce (light mode) — Friendly #FFFFFF marketplace canvas with #FF385C coral and soft 16px cards.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-airbnb-warm.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-duolingo-playful",
+      "type": "registry:style",
+      "title": "Duolingo Playful Theme",
+      "description": "Media (light mode) — Cheerful white canvas, #58CC02 lime energy, and tactile 3D bottom-border buttons.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-duolingo-playful.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-teenage-engineering",
+      "type": "registry:style",
+      "title": "Teenage Engineering Theme",
+      "description": "Studio (light mode) — Industrial #EDEDEB hardware aluminum, #FF4D00 safety orange, and technical mono.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-teenage-engineering.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-mintlify-docs",
+      "type": "registry:style",
+      "title": "Mintlify Docs Theme",
+      "description": "Developer (light mode) — Reading-optimized white documentation canvas paired with #0D9373 mint clarity.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-mintlify-docs.css",
+          "type": "registry:style"
+        }
+      ]
+    },
+    {
+      "name": "theme-nuxt-emerald",
+      "type": "registry:style",
+      "title": "Nuxt Emerald Theme",
+      "description": "Developer (dark mode) — Deep #020420 midnight navy canvas illuminated by #00DC82 green glow.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "styles/theme-nuxt-emerald.css",
+          "type": "registry:style"
+        }
+      ]
+    }
+  ]
+}
