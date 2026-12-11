@@ -1,0 +1,54 @@
+name: Add Curated from X Post
+description: Fast mobile form to add a curated X post directly to DeveloprKit
+title: "[Curated X] "
+labels: ["curated-x"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Paste any great X post below from your phone. Only repository owner `@frenzyfox13` submissions auto-commit to `src/data/curatedX.json`.
+  - type: input
+    id: post_title
+    attributes:
+      label: Post Title
+      description: Short, clear description of what the post showcases
+      placeholder: e.g. Smooth Spring Tab Indicator in Tailwind
+    validations:
+      required: true
+  - type: input
+    id: x_post_url
+    attributes:
+      label: X Post URL
+      description: Full https://x.com/.../status/... link
+      placeholder: https://x.com/mujebolnedo/status/...
+    validations:
+      required: true
+  - type: input
+    id: creator_handle
+    attributes:
+      label: Creator X Handle (Optional)
+      description: Leave blank to auto-detect from the X Post URL (defaults to mujebolnedo)
+      placeholder: mujebolnedo
+    validations:
+      required: false
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Web & App
+        - Animation
+        - 3D
+        - SVG
+      default: 0
+    validations:
+      required: true
+  - type: input
+    id: tags
+    attributes:
+      label: Tags (Optional)
+      description: Comma-separated tags (up to 4)
+      placeholder: ui, tailwind, motion
+    validations:
+      required: false
+

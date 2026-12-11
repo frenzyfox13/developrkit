@@ -1,0 +1,17 @@
+[
+  {
+    "slug": "starter-ui-bundle",
+    "title": "DeveloprKit Starter UI & DESIGN.md Drop",
+    "description": "Unlock our curated 30-theme DESIGN.md & Tailwind v3 starter gallery in one quick X post verification.",
+    "expectedPostIdOrUrl": "",
+    "targetUrl": "/?tab=themes"
+  },
+  {
+    "slug": "webgl-lab-pack",
+    "title": "WebGL Shaders & Interactive Lab Pack",
+    "description": "Direct access to zero-dependency React + GLSL shader primitives and device mockup frames ready for npx shadcn@latest add.",
+    "expectedPostIdOrUrl": "20261211001",
+    "targetUrl": "/?tab=lab"
+  }
+]
+

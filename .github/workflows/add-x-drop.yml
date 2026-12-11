@@ -1,0 +1,122 @@
+# ============================================================================
+# GitHub Action: Auto-Add Clean /drop/<slug> Entry from Mobile Issue
+# Security: Runs ONLY when repository owner (@frenzyfox13) opens an issue
+# with the `x-drop` label via `.github/ISSUE_TEMPLATE/add-x-drop.yml`.
+# Prepends or updates the drop inside src/data/xDrops.json and closes the issue.
+# ============================================================================
+
+name: Add Clean X Drop
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add-x-drop:
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'x-drop') || startsWith(github.event.issue.title, '[X Drop]')) &&
+      github.event.issue.user.login == 'frenzyfox13'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Parse drop form and update src/data/xDrops.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+        run: |
+          python - << 'PYEOF'
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          body = os.environ.get('ISSUE_BODY', '')
+          sections = {}
+          current_key = None
+          buffer = []
+
+          for line in body.splitlines():
+              match = re.match(r'^###\s+(.+?)\s*$', line)
+              if match:
+                  if current_key is not None:
+                      sections[current_key] = '\n'.join(buffer).strip()
+                  current_key = match.group(1)
+                  buffer = []
+              elif current_key is not None:
+                  buffer.append(line)
+
+          if current_key is not None:
+              sections[current_key] = '\n'.join(buffer).strip()
+
+          def clean_val(val):
+              text = (val or '').strip()
+              if text == '_No response_':
+                  return ''
+              return text
+
+          raw_slug = clean_val(sections.get('Short URL Slug'))
+          title = clean_val(sections.get('Drop Title'))
+          target_url = clean_val(sections.get('Secret Resource Link'))
+          description = clean_val(sections.get('Short Note (Optional)'))
+          expected_post = clean_val(sections.get('Exact Post ID (Optional)'))
+
+          slug = re.sub(r'[^a-z0-9]+', '-', raw_slug.lower()).strip('-')
+          if not slug or not title or not target_url:
+              raise SystemExit('Missing required Short URL Slug, Drop Title, or Secret Resource Link.')
+
+          if not (
+              re.match(r'^https?://', target_url, re.IGNORECASE)
+              or (target_url.startswith('/') and not target_url.startswith('//'))
+          ):
+              raise SystemExit('Secret Resource Link must start with https://, http://, or /.')
+
+          json_path = Path('src/data/xDrops.json')
+          drops = json.loads(json_path.read_text(encoding='utf-8'))
+
+          new_drop = {
+              'slug': slug,
+              'title': title,
+              'description': description or 'Paste the X post link to unlock this resource right away.',
+              'expectedPostIdOrUrl': expected_post,
+              'targetUrl': target_url,
+          }
+
+          drops = [item for item in drops if item.get('slug') != slug]
+          drops.insert(0, new_drop)
+          json_path.write_text(json.dumps(drops, indent=2) + '\n', encoding='utf-8')
+
+          with open(os.environ['GITHUB_OUTPUT'], 'a', encoding='utf-8') as out:
+              out.write(f'slug={slug}\n')
+          print(f'Saved clean drop /drop/{slug} to src/data/xDrops.json.')
+          PYEOF
+        id: parse_drop
+
+      - name: Commit and push updated xDrops.json
+        run: |
+          if [ -n "$(git status --porcelain src/data/xDrops.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/xDrops.json
+            git commit -m "chore(drops): add /drop/${{ steps.parse_drop.outputs.slug }} from mobile issue"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Comment live clean link and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --comment "Published clean Drop URL: https://developrkit.netlify.app/drop/${{ steps.parse_drop.outputs.slug }} (live in ~30 seconds once Netlify finishes deploying)."
+

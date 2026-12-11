@@ -1,0 +1,50 @@
+name: Add Clean X Drop
+description: Publish a short /drop/<slug> link to DeveloprKit from your phone
+title: "[X Drop] "
+labels: ["x-drop"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Create a clean `/drop/<slug>` link on DeveloprKit. Only repository owner `@frenzyfox13` submissions auto-commit to `src/data/xDrops.json`.
+  - type: input
+    id: slug
+    attributes:
+      label: Short URL Slug
+      description: Lowercase letters, numbers, and hyphens only (creates /drop/<slug>)
+      placeholder: e.g. glass-ui-alarm
+    validations:
+      required: true
+  - type: input
+    id: drop_title
+    attributes:
+      label: Drop Title
+      description: Headline shown on the unlock card
+      placeholder: e.g. Glass UI Alarm Component
+    validations:
+      required: true
+  - type: input
+    id: target_url
+    attributes:
+      label: Secret Resource Link
+      description: Destination shown after unlocking (https://... or /?tab=...)
+      placeholder: https://drive.google.com/... or https://github.com/...
+    validations:
+      required: true
+  - type: input
+    id: description
+    attributes:
+      label: Short Note (Optional)
+      description: Optional 1-line note shown below the title
+      placeholder: Paste the X post link to unlock this pack right away.
+    validations:
+      required: false
+  - type: input
+    id: expected_post
+    attributes:
+      label: Exact Post ID (Optional)
+      description: Leave blank to accept any valid X post link
+      placeholder: Leave blank or paste status ID (e.g. 2131266813975736754)
+    validations:
+      required: false
+

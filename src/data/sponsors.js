@@ -14,8 +14,8 @@ export const SUPPORT_LINKS = {
 };
 
 export const SPONSOR_CONTACT = {
-  xHandle: 'frenzyfox13',
-  xUrl: 'https://x.com/frenzyfox13',
+  xHandle: 'mujebolnedo',
+  xUrl: 'https://x.com/mujebolnedo',
   email: 'hello@developrkit.dev',
   startingPrice: '$29/mo',
 };

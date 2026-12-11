@@ -1,0 +1,137 @@
+# ============================================================================
+# GitHub Action: Auto-Add Curated from X Entry from Mobile Issue
+# Security: Runs ONLY when the repository owner (@frenzyfox13) opens an issue
+# with the `curated-x` label via `.github/ISSUE_TEMPLATE/add-curated-x.yml`.
+# Prepends the new entry cleanly to src/data/curatedX.json and closes the issue.
+# ============================================================================
+
+name: Add Curated from X Post
+
+on:
+  issues:
+    types: [opened]
+
+permissions:
+  contents: write
+  issues: write
+
+jobs:
+  add-curated-x:
+    if: >-
+      (contains(github.event.issue.labels.*.name, 'curated-x') || startsWith(github.event.issue.title, '[Curated X]')) &&
+      github.event.issue.user.login == 'frenzyfox13'
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.11
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+
+      - name: Parse issue form and prepend entry to src/data/curatedX.json
+        env:
+          ISSUE_BODY: ${{ github.event.issue.body }}
+          ISSUE_NUMBER: ${{ github.event.issue.number }}
+        run: |
+          python - << 'PYEOF'
+          import datetime
+          import json
+          import os
+          import re
+          from pathlib import Path
+
+          body = os.environ.get('ISSUE_BODY', '')
+          sections = {}
+          current_key = None
+          buffer = []
+
+          for line in body.splitlines():
+              match = re.match(r'^###\s+(.+?)\s*$', line)
+              if match:
+                  if current_key is not None:
+                      sections[current_key] = '\n'.join(buffer).strip()
+                  current_key = match.group(1)
+                  buffer = []
+              elif current_key is not None:
+                  buffer.append(line)
+
+          if current_key is not None:
+              sections[current_key] = '\n'.join(buffer).strip()
+
+          def clean_val(val):
+              text = (val or '').strip()
+              if text == '_No response_':
+                  return ''
+              return text
+
+          title = clean_val(sections.get('Post Title'))
+          x_url = clean_val(sections.get('X Post URL'))
+          handle = clean_val(sections.get('Creator X Handle (Optional)')).lstrip('@')
+          category = clean_val(sections.get('Category')) or 'Web & App'
+          raw_tags = clean_val(sections.get('Tags (Optional)'))
+
+          if not title or not x_url:
+              raise SystemExit('Missing required Post Title or X Post URL.')
+
+          if not re.match(r'^https?://(x\.com|twitter\.com)/', x_url, re.IGNORECASE):
+              raise SystemExit('X Post URL must start with https://x.com/ or https://twitter.com/.')
+
+          if not handle:
+              url_handle_match = re.match(r'^https?://(?:x\.com|twitter\.com)/([^/?#]+)', x_url, re.IGNORECASE)
+              handle = url_handle_match.group(1) if url_handle_match else 'mujebolnedo'
+
+          if category not in ('Web & App', 'Animation', '3D', 'SVG'):
+              category = 'Web & App'
+
+          tags = [
+              re.sub(r'[^a-z0-9-]', '', t.strip().lower().lstrip('#'))
+              for t in raw_tags.split(',')
+              if t.strip()
+          ][:4]
+
+          slug_part = re.sub(r'[^a-z0-9]+', '-', title.lower()).strip('-')[:36] or 'post'
+          entry_id = f"x-{slug_part}-{os.environ.get('ISSUE_NUMBER', 'new')}"
+
+          json_path = Path('src/data/curatedX.json')
+          items = json.loads(json_path.read_text(encoding='utf-8'))
+
+          if any(item.get('xPostUrl') == x_url for item in items):
+              print('URL already exists in src/data/curatedX.json; skipping duplicate.')
+              raise SystemExit(0)
+
+          new_entry = {
+              'id': entry_id,
+              'title': title,
+              'creatorHandle': handle,
+              'xPostUrl': x_url,
+              'category': category,
+              'tags': tags,
+              'addedDate': datetime.datetime.utcnow().strftime('%Y-%m-%d'),
+          }
+
+          items.insert(0, new_entry)
+          json_path.write_text(json.dumps(items, indent=2) + '\n', encoding='utf-8')
+          print(f'Prepended {entry_id} (@{handle}) to src/data/curatedX.json.')
+          PYEOF
+
+      - name: Commit and push updated curatedX.json
+        run: |
+          if [ -n "$(git status --porcelain src/data/curatedX.json)" ]; then
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add src/data/curatedX.json
+            git commit -m "chore(curated-x): add post from mobile issue #${{ github.event.issue.number }}"
+            git push
+          else
+            echo "No changes to commit."
+          fi
+
+      - name: Comment and close issue
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh issue close "${{ github.event.issue.number }}" --comment "Added to DeveloprKit **Curated from X** (`src/data/curatedX.json`)! Your live site will update in ~30 seconds."
+

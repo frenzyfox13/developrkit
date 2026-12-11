@@ -21,6 +21,7 @@ import {
   Bot,
   Eye,
   Cpu,
+  AtSign,
 } from 'lucide-react';
 
 import Navbar from './components/Navbar.jsx';
@@ -52,6 +53,9 @@ const ToolsGallery = lazy(() => import('./galleries/ToolsGallery.jsx'));
 const InteractiveLabGallery = lazy(() =>
   import('./galleries/InteractiveLabGallery.jsx')
 );
+const CuratedXGallery = lazy(() => import('./galleries/CuratedXGallery.jsx'));
+const DropGatePage = lazy(() => import('./components/DropGatePage.jsx'));
+const MakeDropPage = lazy(() => import('./components/MakeDropPage.jsx'));
 
 const THEME_STORAGE_KEY = 'developrkit-theme';
 const STARTER_KIT_STORAGE_KEY = 'developrkit_starter_kit';
@@ -92,6 +96,40 @@ function decodeKitBase64Url(encoded) {
   return JSON.parse(new TextDecoder().decode(bytes));
 }
 
+// Resolve standalone /make-drop, /drop/:slug, or /drop?d=... routes cleanly
+function resolveDropRouteFromLocation() {
+  try {
+    const pathname = window.location.pathname || '/';
+    const params = new URLSearchParams(window.location.search);
+
+    if (/^\/make-drop\/?$/i.test(pathname) || params.has('make-drop')) {
+      return { mode: 'make', slug: '', encodedDrop: '' };
+    }
+
+    const encodedDrop = (params.get('d') || '').trim();
+    const pathMatch = pathname.match(/^\/drop\/([^/]+)\/?$/i);
+    if (pathMatch && pathMatch[1]) {
+      return {
+        mode: 'gate',
+        slug: decodeURIComponent(pathMatch[1]),
+        encodedDrop,
+      };
+    }
+
+    const queryDrop = (params.get('drop') || '').trim();
+    if (/^\/drop\/?$/i.test(pathname) || queryDrop || encodedDrop) {
+      return {
+        mode: 'gate',
+        slug: queryDrop,
+        encodedDrop,
+      };
+    }
+  } catch {
+    // Ignore malformed URL values
+  }
+  return { mode: 'gallery', slug: '', encodedDrop: '' };
+}
+
 // Map each tab ID to a crisp Lucide icon for the horizontal tab bar
 const TAB_ICONS = {
   palettes: Palette,
@@ -104,6 +142,7 @@ const TAB_ICONS = {
   skills: Bot,
   tools: Wrench,
   lab: Cpu,
+  'curated-x': AtSign,
 };
 
 export default function App() {
@@ -128,8 +167,20 @@ export default function App() {
   }, []);
 
   // --------------------------------------------------------------------------
-  // Navigation (?tab= Deep-Linking), Search Modal & Sponsor Modal State
+  // Standalone /make-drop, /drop/:slug & Navigation (?tab= Deep-Linking) State
   // --------------------------------------------------------------------------
+  const [dropRoute, setDropRoute] = useState(() =>
+    resolveDropRouteFromLocation()
+  );
+
+  useEffect(() => {
+    const handlePopState = () => {
+      setDropRoute(resolveDropRouteFromLocation());
+    };
+    window.addEventListener('popstate', handlePopState);
+    return () => window.removeEventListener('popstate', handlePopState);
+  }, []);
+
   const [activeTab, setActiveTab] = useState(() => {
     try {
       const param = new URLSearchParams(window.location.search).get('tab');
@@ -240,6 +291,7 @@ export default function App() {
   );
 
   useEffect(() => {
+    if (dropRoute.mode !== 'gallery') return;
     try {
       const url = new URL(window.location.href);
       if (url.searchParams.get('tab') !== activeTab) {
@@ -249,7 +301,7 @@ export default function App() {
     } catch {
       // Ignore history API restrictions
     }
-  }, [activeTab]);
+  }, [activeTab, dropRoute.mode]);
 
   // Global Ctrl+K / ⌘K listener to toggle CommandSearch anywhere in the app
   useEffect(() => {
@@ -672,6 +724,73 @@ export default function App() {
   const currentTab =
     DIRECTORY_TABS.find((tab) => tab.id === activeTab) ?? DIRECTORY_TABS[0];
 
+  const handleNavigateHomeFromDrop = useCallback(() => {
+    setDropRoute({ mode: 'gallery', slug: '', encodedDrop: '' });
+    try {
+      window.history.pushState(null, '', `/?tab=${activeTab}`);
+    } catch {
+      window.location.href = '/';
+    }
+  }, [activeTab]);
+
+  const handleOpenDropPreview = useCallback((encoded) => {
+    if (!encoded) return;
+    setDropRoute({ mode: 'gate', slug: '', encodedDrop: encoded });
+    try {
+      window.history.pushState(null, '', `/drop?d=${encoded}`);
+    } catch {
+      window.location.href = `/drop?d=${encoded}`;
+    }
+  }, []);
+
+  // Render phone-friendly /make-drop link generator or /drop gate when matched
+  if (dropRoute.mode === 'make') {
+    return (
+      <>
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center bg-white text-xs text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
+              Loading Drop Maker...
+            </div>
+          }
+        >
+          <MakeDropPage
+            isDark={isDark}
+            onToggleTheme={toggleTheme}
+            onNavigateHome={handleNavigateHomeFromDrop}
+            onOpenDropPreview={handleOpenDropPreview}
+            showToast={showToast}
+          />
+        </Suspense>
+        <Toast message={toastMessage} onDismiss={() => setToastMessage('')} />
+      </>
+    );
+  }
+
+  if (dropRoute.mode === 'gate') {
+    return (
+      <>
+        <Suspense
+          fallback={
+            <div className="flex min-h-screen items-center justify-center bg-white text-xs text-zinc-500 dark:bg-zinc-950 dark:text-zinc-400">
+              Loading drop gate...
+            </div>
+          }
+        >
+          <DropGatePage
+            slug={dropRoute.slug}
+            encodedDrop={dropRoute.encodedDrop}
+            isDark={isDark}
+            onToggleTheme={toggleTheme}
+            onNavigateHome={handleNavigateHomeFromDrop}
+            showToast={showToast}
+          />
+        </Suspense>
+        <Toast message={toastMessage} onDismiss={() => setToastMessage('')} />
+      </>
+    );
+  }
+
   return (
     <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Sticky Top Navbar */}
@@ -882,6 +1001,18 @@ export default function App() {
                     }
                   />
                 </div>
+              ) : activeTab === 'curated-x' ? (
+                <div role="tabpanel">
+                  <CuratedXGallery
+                    searchQuery={searchQuery}
+                    onSearchChange={setSearchQuery}
+                    initialSearchSeed={
+                      tabSearchSeed.tab === 'curated-x' ? tabSearchSeed : null
+                    }
+                    onOpenSponsor={() => setIsSponsorOpen(true)}
+                    showToast={showToast}
+                  />
+                </div>
               ) : (
                 <div role="tabpanel">
                   <InteractiveLabGallery
@@ -925,7 +1056,11 @@ export default function App() {
             }}
             onSelectResource={(tabId, itemQuery) => {
               setActiveTab(tabId);
-              if (tabId === 'directory' || tabId === 'skills') {
+              if (
+                tabId === 'directory' ||
+                tabId === 'skills' ||
+                tabId === 'curated-x'
+              ) {
                 setSearchQuery(itemQuery);
               } else {
                 setTabSearchSeed((prev) => ({

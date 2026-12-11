@@ -1,0 +1,27 @@
+# DeveloprKit — Crawler & AI Agent Indexing Rules
+# AI Knowledge Index: https://developrkit.netlify.app/llms.txt
+# Full AI Bundle: https://developrkit.netlify.app/llms-full.txt
+
+User-agent: *
+Allow: /
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://developrkit.netlify.app/sitemap.xml
+

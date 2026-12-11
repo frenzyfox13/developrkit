@@ -26,6 +26,7 @@ import {
   Wrench,
   Bot,
   Cpu,
+  AtSign,
   X,
 } from 'lucide-react';
 import { DIRECTORY_TABS } from '../data/tabs.js';
@@ -34,6 +35,7 @@ import { UI_BLOCKS } from '../data/uiBlocks.js';
 import { DIRECTORY_SITES } from '../data/directorySites.js';
 import { AGENT_SKILLS } from '../data/agentSkills.js';
 import { LAB_COMPONENTS } from '../data/labComponents.js';
+import curatedXEntries from '../data/curatedX.json';
 import { STARTER_PAIRINGS } from '../galleries/FontPairingsGallery.jsx';
 import { CURATED_PALETTES } from '../galleries/ColorPalettesGallery.jsx';
 
@@ -52,6 +54,8 @@ const RESOURCE_BADGE_STYLES = {
     'border-cyan-200 bg-cyan-50 text-cyan-700 dark:border-cyan-900/60 dark:bg-cyan-950/40 dark:text-cyan-300',
   Tool: 'border-indigo-200 bg-indigo-50 text-indigo-700 dark:border-indigo-900/60 dark:bg-indigo-950/40 dark:text-indigo-300',
   Lab: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-900/60 dark:bg-fuchsia-950/40 dark:text-fuchsia-300',
+  'Curated X':
+    'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-300',
   Illustration:
     'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/40 dark:text-orange-300',
 };
@@ -65,6 +69,7 @@ const RESOURCE_ICONS = {
   'AI Skill': Bot,
   Tool: Wrench,
   Lab: Cpu,
+  'Curated X': AtSign,
   Illustration: Sparkles,
 };
 
@@ -301,7 +306,24 @@ export default function CommandSearch({
       }
     });
 
-    // 9. Illustrations & 3D Assets inside SVG Icons tab
+    // 9. Curated from X (Creator Feed)
+    curatedXEntries.forEach((entry) => {
+      const hay =
+        `${entry.title} @${entry.creatorHandle} ${entry.category} ${(entry.tags || []).join(' ')}`.toLowerCase();
+      if (hay.includes(clean)) {
+        results.push({
+          id: `curated-x-${entry.id}`,
+          kind: 'Curated X',
+          tabId: 'curated-x',
+          searchValue: entry.creatorHandle,
+          title: entry.title,
+          subtitle: `@${entry.creatorHandle} · ${entry.category}`,
+          url: entry.xPostUrl,
+        });
+      }
+    });
+
+    // 10. Illustrations & 3D Assets inside SVG Icons tab
     [
       {
         id: 'illus-undraw',

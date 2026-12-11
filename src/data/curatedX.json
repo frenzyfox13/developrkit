@@ -1,0 +1,93 @@
+[
+  {
+    "id": "x-sonner-spring-stack",
+    "title": "Stacked Spring Toast Notifications with Swipe Dismiss",
+    "creatorHandle": "emilkowalski_",
+    "xPostUrl": "https://x.com/search?q=from%3Aemilkowalski_%20sonner%20toast",
+    "category": "Web & App",
+    "tags": ["toast", "micro-ui", "spring"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-command-k-craft",
+    "title": "Minimalist Cmd+K Palette Keyboard Navigation & Focus Rhythm",
+    "creatorHandle": "pacocoursey",
+    "xPostUrl": "https://x.com/search?q=from%3Apacocoursey%20cmdk",
+    "category": "Web & App",
+    "tags": ["cmdk", "keyboard", "minimal"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-css-scroll-timeline",
+    "title": "Pure CSS Scroll-Driven Reveal Cards Without JS Observers",
+    "creatorHandle": "jh3yy",
+    "xPostUrl": "https://x.com/search?q=from%3Ajh3yy%20scroll-driven%20animation",
+    "category": "Animation",
+    "tags": ["css", "scroll-timeline", "keyframes"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-gooey-morph-drawer",
+    "title": "Physics-Based Morphing Navigation Pill & Drawer Transitions",
+    "creatorHandle": "rauno",
+    "xPostUrl": "https://x.com/search?q=from%3Arauno%20craft%20animation",
+    "category": "Animation",
+    "tags": ["motion", "drawer", "morph"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-cobe-webgl-globe",
+    "title": "Lightweight 5KB Interactive WebGL Canvas Globe Setup",
+    "creatorHandle": "shuding_",
+    "xPostUrl": "https://x.com/search?q=from%3Ashuding_%20webgl%20cobe",
+    "category": "3D",
+    "tags": ["webgl", "globe", "canvas"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-mesh-gradient-shader",
+    "title": "Zero-Dependency GLSL Aurora & Spatial Shader Experiments",
+    "creatorHandle": "mujebolnedo",
+    "xPostUrl": "https://x.com/mujebolnedo",
+    "category": "3D",
+    "tags": ["glsl", "shader", "aurora"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-icon-stroke-harmony",
+    "title": "Optical Alignment & Consistent Stroke Weights in UI Icons",
+    "creatorHandle": "steveschoger",
+    "xPostUrl": "https://x.com/search?q=from%3Asteveschoger%20svg%20icons",
+    "category": "SVG",
+    "tags": ["svg", "icons", "stroke"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-inline-svg-patterns",
+    "title": "Crisp Hairline Grid & Radial Mask SVG Backgrounds in Tailwind",
+    "creatorHandle": "adamwathan",
+    "xPostUrl": "https://x.com/search?q=from%3Aadamwathan%20svg%20tailwind",
+    "category": "SVG",
+    "tags": ["svg", "tailwind", "patterns"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-xdrop-share-gate",
+    "title": "Creator Drop Gate Pattern for Open UI Resource Releases",
+    "creatorHandle": "mujebolnedo",
+    "xPostUrl": "https://x.com/mujebolnedo",
+    "category": "Web & App",
+    "tags": ["drop", "community", "workflow"],
+    "addedDate": "2026-12-11"
+  },
+  {
+    "id": "x-fluid-spring-tabs",
+    "title": "Accessible Roving Tabindex & Sliding Indicator Primitives",
+    "creatorHandle": "diegohaz",
+    "xPostUrl": "https://x.com/search?q=from%3Adiegohaz%20tabs%20accessible",
+    "category": "Animation",
+    "tags": ["tabs", "a11y", "aria"],
+    "addedDate": "2026-12-11"
+  }
+]
+

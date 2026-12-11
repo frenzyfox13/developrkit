@@ -86,5 +86,13 @@ export const DIRECTORY_TABS = [
     sourceLabel: 'src/galleries/InteractiveLabGallery.jsx',
     keywords: ['lab', 'webgl', '3d', 'shader', 'aurora', 'orb', 'sphere', 'closingtiles', 'tilt', 'spotlight', 'dock', 'magnetic', 'playground', 'border beam', 'bento', 'tabs', 'stepper', 'ticker', 'prompt', 'browser', 'terminal', 'phone', 'mockup', 'frame'],
   },
+  {
+    id: 'curated-x',
+    label: 'Curated from X',
+    chunk: 'Curated X',
+    description: '10 curated Web & App, Animation, 3D & SVG inspirations from X with direct @creator attribution.',
+    sourceLabel: 'src/data/curatedX.json',
+    keywords: ['x', 'twitter', 'curated', 'creators', 'animation', '3d', 'svg', 'web', 'inspiration', 'feed'],
+  },
 ];
 

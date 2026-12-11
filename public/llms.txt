@@ -20,6 +20,7 @@ Jump directly to any gallery using query parameters:
 - `?tab=skills` — AI Skills (`13` ready-to-use `SKILL.md` packs + `11` MIT skill hubs)
 - `?tab=tools` — Tools Studio (`11` browser-local color, 16 CSS patterns, SVG, OG/Favicon, Mock Data & SVG Avatars, dev utilities)
 - `?tab=lab` — Interactive Lab (`14` zero-dependency React + WebGL/3D & Device Frame components with live controls & shadcn CLI)
+- `?tab=curated-x` — Curated from X (`10` Web & App, Animation, 3D & SVG inspirations linked directly to `@creators`)
 
 ---
 
@@ -84,6 +85,10 @@ Zero-dependency React JSX components with a `21st.dev` + `skinsui.dev` playgroun
 - **WebGL Shader:** `WebGLAurora` (fluid GLSL aurora curtains), `WebGLShaderOrb` (glowing Fresnel plasma orb)
 - **Interactive:** `SpotlightTiltCard` (3D perspective tilt + glare), `MagneticDock` (macOS dock), `BorderBeamCard` (rotating border beam), `BentoGrid` (3-column bento layout), `SlidingPillTabs` (spring sliding pill tabs), `StepperWizard` (multi-step wizard), `NumberTicker` (animated counter), `AiPromptInput` (auto-growing AI composer)
 - **Mockup Frames:** `BrowserFrame` (macOS/Arc browser wrapper), `TerminalFrame` (CLI shell + copy button), `PhoneFrame` (iPhone Dynamic Island bezel)
+
+### 11. Curated from X (`?tab=curated-x` — 10 Entries)
+- Community-curated `Web & App`, `Animation`, `3D`, and `SVG` inspirations linked directly to original X posts with `@creatorHandle` attribution and zero re-hosted media.
+- Also includes standalone browser-local X-Link Drop Gate routes at `/drop/<slug>` (e.g. `/drop/starter-ui-bundle`).
 
 ---
 
