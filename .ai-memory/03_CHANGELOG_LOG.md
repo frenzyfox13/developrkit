@@ -4,6 +4,13 @@ Record every completed change here in reverse chronological order (newest entrie
 
 ---
 
+## [2026-12-11]
+### Checkpoint — Full Project Baseline Backup
+- Verified `main...origin/main` clean at commit `054333b` and recorded today's verified date (`2026-12-11`).
+- Created full repository archive `.ai-memory/backups/developrkit-full-2026-12-11.zip` and pushed Git safety checkpoint tag `backup-2026-12-11` ahead of today's new feature work.
+
+---
+
 ## [2026-12-10]
 ### Added — Soft 3D & Clay 3D Icons, Device Mockup Frames, Mock & Avatars Studio, `/llms-full.txt` & `/r/registry.json`
 - Upgraded [src/components/icons/IllustrationsPanel.jsx](file:///d:/projects/developrkit/src/components/icons/IllustrationsPanel.jsx) and [src/galleries/SvgIconsGallery.jsx](file:///d:/projects/developrkit/src/galleries/SvgIconsGallery.jsx) with **Soft 3D (`1,000` MIT)** and **Clay 3D (`1,000` MIT)** icon tabs loaded from verified jsDelivr Iconify endpoints (`@iconify-json/withicons-soft3d/icons.json` and `@iconify-json/withicons-clay/icons.json`) using isolated `data:image/svg+xml` previews (`Copy SVG`, `Copy JSX`, `.svg` download) plus attribution links to `3dicons.co` (CC0) and `thiings.co`.
