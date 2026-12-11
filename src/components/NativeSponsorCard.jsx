@@ -130,7 +130,60 @@ export default function NativeSponsorCard({
   }
 
   // --------------------------------------------------------------------------
-  // Variant B: Full Card (DirectoryGallery)
+  // Variant B: Compact List Row (Directory & Curated from X List Modes)
+  // --------------------------------------------------------------------------
+  if (variant === 'row') {
+    const rowContent = (
+      <>
+        <div className="flex min-w-0 flex-1 items-center gap-2.5">
+          <BrandAvatar sizeClass="h-6 w-6" roundedClass="rounded-md" />
+          <span className="inline-flex h-4 shrink-0 items-center whitespace-nowrap rounded border border-amber-300 bg-amber-100 px-1 font-mono text-[9px] font-semibold uppercase tracking-wide text-amber-800 dark:border-amber-700/70 dark:bg-amber-950/80 dark:text-amber-300">
+            {IN_GRID_SPONSOR.badge}
+          </span>
+          <span className="shrink-0 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+            {IN_GRID_SPONSOR.title}
+          </span>
+          <span className="hidden truncate text-xs text-zinc-500 sm:inline dark:text-zinc-400">
+            {IN_GRID_SPONSOR.description}
+          </span>
+        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1 whitespace-nowrap rounded-md border border-amber-300 bg-white px-2.5 py-1 text-[11px] font-medium text-amber-900 dark:border-amber-700/70 dark:bg-zinc-950 dark:text-amber-200">
+          <span>{isAvailable ? 'Reserve' : 'Visit'}</span>
+          <ArrowUpRight className="h-3 w-3 shrink-0" />
+        </span>
+      </>
+    );
+
+    const rowClasses =
+      'flex items-center justify-between gap-3 bg-amber-50/45 px-4 py-3 text-left transition-colors hover:bg-amber-50/80 dark:bg-amber-950/20 dark:hover:bg-amber-950/35';
+
+    if (isAvailable) {
+      return (
+        <button
+          type="button"
+          onClick={() => onOpenSponsor && onOpenSponsor()}
+          className={`w-full ${rowClasses}`}
+        >
+          {rowContent}
+        </button>
+      );
+    }
+
+    return (
+      <a
+        href={IN_GRID_SPONSOR.url}
+        target="_blank"
+        rel="noopener noreferrer"
+        className={rowClasses}
+      >
+        {rowContent}
+      </a>
+    );
+  }
+
+  // --------------------------------------------------------------------------
+  // Variant C: Full Card (DirectoryGallery & CuratedXGallery Grid Modes)
   // --------------------------------------------------------------------------
   return (
     <article

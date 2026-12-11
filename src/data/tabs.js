@@ -1,18 +1,18 @@
 // ============================================================================
 // Navigation Tabs Registry — DeveloprKit
-// Single source of truth for the 6 main resource tabs and Ctrl+K search items.
+// Single source of truth for the 10 main resource tabs and Ctrl+K search items.
 // Add, rename, or reorder gallery tabs here and both App.jsx and
 // CommandSearch.jsx will automatically stay in sync.
 // ============================================================================
 
 export const DIRECTORY_TABS = [
   {
-    id: 'palettes',
-    label: 'Color Palettes',
-    chunk: 'Chunk 2',
-    description: '1,000 MIT color palettes previewed live on mini UI cards with CSS & AI prompt copy.',
-    sourceLabel: 'nice-color-palettes (MIT)',
-    keywords: ['color', 'palette', 'swatch', 'theme', 'hex', 'css'],
+    id: 'skills',
+    label: 'AI Skills',
+    chunk: 'Skills',
+    description: '19 open-source SKILL.md rules across Design, Frontend, Motion, Automation & Research + zero-auth /api/mcp.',
+    sourceLabel: 'src/data/agentSkills.js',
+    keywords: ['ai', 'skills', 'skill.md', 'mcp', 'cursor', 'claude', 'antigravity', 'codex', 'anti-slop', 'tailwind', 'bento', 'react', 'taste', 'remotion', 'agent-browser', 'api', 'oil-ui', 'prompt-kit', 'shadcn', 'oklch'],
   },
   {
     id: 'fonts',
@@ -47,14 +47,6 @@ export const DIRECTORY_TABS = [
     keywords: ['theme', 'design.md', 'skill.md', 'system', 'tokens', 'dark', 'light', 'industry', 'ai', 'developer', 'fintech', 'tailwind'],
   },
   {
-    id: 'radar',
-    label: 'Live Radar',
-    chunk: 'Chunk 6',
-    description: 'Fresh design & frontend releases aggregated every 12h from 7 trusted web feeds.',
-    sourceLabel: 'public/live-feed.json',
-    keywords: ['radar', 'news', 'feed', 'codrops', 'css-tricks', 'github', 'trending'],
-  },
-  {
     id: 'directory',
     label: 'Directory',
     chunk: 'Chunk 7',
@@ -63,12 +55,12 @@ export const DIRECTORY_TABS = [
     keywords: ['directory', 'sites', 'components', 'mcp', 'ai', 'inspiration', 'mobbin', '21st', 'thiings', '3dicons'],
   },
   {
-    id: 'skills',
-    label: 'AI Skills',
-    chunk: 'Skills',
-    description: '13 ready-made SKILL.md rules for Cursor, Claude Code, Antigravity & Codex + 11 skill hubs.',
-    sourceLabel: 'src/data/agentSkills.js',
-    keywords: ['ai', 'skills', 'skill.md', 'cursor', 'claude', 'antigravity', 'codex', 'anti-slop', 'tailwind', 'bento', 'a11y', 'oil-ui', 'prompt-kit', 'shadcn', 'oklch'],
+    id: 'palettes',
+    label: 'Color Palettes',
+    chunk: 'Chunk 2',
+    description: '1,000 MIT color palettes previewed live on mini UI cards with CSS & AI prompt copy.',
+    sourceLabel: 'nice-color-palettes (MIT)',
+    keywords: ['color', 'palette', 'swatch', 'theme', 'hex', 'css'],
   },
   {
     id: 'tools',

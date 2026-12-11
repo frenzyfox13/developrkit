@@ -1,0 +1,25 @@
+# ============================================================================
+# Netlify Build, Functions & Routing Configuration — DeveloprKit
+#   - /api/mcp routes cleanly to the zero-auth read-only MCP function
+#   - /* falls back to /index.html (200) so /drop/:slug & /make-drop work live
+# ============================================================================
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
+  included_files = ["public/r/index.json"]
+
+[[redirects]]
+  from = "/api/mcp"
+  to = "/.netlify/functions/mcp"
+  status = 200
+
+[[redirects]]
+  from = "/*"
+  to = "/index.html"
+  status = 200
+

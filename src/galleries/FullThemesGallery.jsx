@@ -29,6 +29,7 @@ import {
   Layers,
   Terminal,
 } from 'lucide-react';
+import ViewModeToggle from '../components/ViewModeToggle.jsx';
 import {
   THEME_INDUSTRIES,
   STARTER_THEMES,
@@ -99,6 +100,7 @@ export default function FullThemesGallery({
   const [searchQuery, setSearchQuery] = useState('');
   const [activeIndustry, setActiveIndustry] = useState('All');
   const [activeMode, setActiveMode] = useState('all'); // 'all' | 'light' | 'dark'
+  const [viewMode, setViewMode] = useState('grid');
 
   useEffect(() => {
     if (initialSearchSeed?.query) {
@@ -298,6 +300,12 @@ export default function FullThemesGallery({
                 </button>
               ))}
             </div>
+
+            <ViewModeToggle
+              viewMode={viewMode}
+              onChange={setViewMode}
+              label="Full Themes layout view"
+            />
           </div>
         </div>
 
@@ -337,6 +345,104 @@ export default function FullThemesGallery({
       {filteredThemes.length === 0 ? (
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/50 p-10 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900/30 dark:text-zinc-400">
           No themes match your current filters. Try clearing the search or choosing All.
+        </div>
+      ) : viewMode === 'list' ? (
+        <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-900 dark:border-zinc-800 dark:bg-zinc-950">
+          {filteredThemes.map((theme) => {
+            const isDesignCopied = copiedId === `${theme.id}-md`;
+            const isPinned = starterKit?.theme?.id === theme.id;
+            const { colors, fonts } = theme;
+            const swatches = [
+              colors.bg,
+              colors.surface,
+              colors.primary,
+              colors.accent,
+            ];
+
+            return (
+              <div
+                key={theme.id}
+                onClick={() => openInspectModal(theme, 'overview')}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    openInspectModal(theme, 'overview');
+                  }
+                }}
+                role="button"
+                tabIndex={0}
+                className="flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-zinc-50/80 focus:outline-none focus:bg-zinc-50 dark:hover:bg-zinc-900/40 dark:focus:bg-zinc-900/40"
+              >
+                <div className="flex min-w-0 flex-1 items-center gap-3">
+                  {/* Tiny Color Dots */}
+                  <div className="flex shrink-0 items-center gap-1" aria-hidden="true">
+                    {swatches.map((hex, i) => (
+                      <span
+                        key={`${theme.id}-dot-${i}`}
+                        className="h-3 w-3 rounded-full border border-black/15 dark:border-white/15"
+                        style={{ backgroundColor: hex }}
+                      />
+                    ))}
+                  </div>
+
+                  <span className="shrink-0 text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    {theme.name}
+                  </span>
+
+                  <span className="hidden truncate font-mono text-[11px] text-zinc-500 md:inline dark:text-zinc-400">
+                    {fonts.heading} + {fonts.body}
+                  </span>
+
+                  <span className="hidden rounded border border-zinc-200 bg-zinc-50 px-1.5 py-0.5 text-[10px] font-medium text-zinc-600 lg:inline-block dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+                    {theme.industry} · {theme.mode}
+                  </span>
+                </div>
+
+                <div
+                  className="flex shrink-0 items-center gap-1.5"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  {onPinTheme && (
+                    <button
+                      type="button"
+                      onClick={() => onPinTheme(theme)}
+                      className={`inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border px-2 text-[11px] font-medium transition-colors ${
+                        isPinned
+                          ? 'border-emerald-300 bg-emerald-50 text-emerald-700 dark:border-emerald-800 dark:bg-emerald-950/50 dark:text-emerald-300'
+                          : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100'
+                      }`}
+                    >
+                      {isPinned ? (
+                        <Check className="h-3 w-3 shrink-0" />
+                      ) : (
+                        <Plus className="h-3 w-3 shrink-0" />
+                      )}
+                      <span>{isPinned ? 'In Kit' : 'Kit'}</span>
+                    </button>
+                  )}
+
+                  <button
+                    type="button"
+                    onClick={() =>
+                      copyText(
+                        theme.designMd,
+                        `Copied DESIGN.md for ${theme.name}.`,
+                        `${theme.id}-md`
+                      )
+                    }
+                    className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                  >
+                    {isDesignCopied ? (
+                      <Check className="h-3 w-3 shrink-0 text-emerald-500" />
+                    ) : (
+                      <Copy className="h-3 w-3 shrink-0" />
+                    )}
+                    <span>{isDesignCopied ? 'Copied' : 'DESIGN.md'}</span>
+                  </button>
+                </div>
+              </div>
+            );
+          })}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">

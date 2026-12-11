@@ -2,8 +2,8 @@
 // Curated Agent Skills & External Skill Directories — DeveloprKit
 // Exports:
 //   - EXTERNAL_SKILL_DIRS: Verified open-source SKILL.md hubs & MIT directories
-//   - SKILL_CATEGORIES: Category tabs for filtering
-//   - AGENT_SKILLS: 13 ready-to-use SKILL.md rules for AI coding assistants
+//   - SKILL_DOMAINS: Clean domain tabs for calm filtering
+//   - AGENT_SKILLS: 19 ready-to-use SKILL.md rules for AI coding assistants
 // Customize or append new SKILL.md blueprints to AGENT_SKILLS below.
 // ============================================================================
 
@@ -76,6 +76,14 @@ export const EXTERNAL_SKILL_DIRS = [
   },
 ];
 
+export const SKILL_DOMAINS = [
+  'Design',
+  'Frontend',
+  'Motion',
+  'Automation',
+  'Research',
+];
+
 export const SKILL_CATEGORIES = [
   'UI & Aesthetics',
   'Tailwind & CSS',
@@ -89,6 +97,8 @@ export const AGENT_SKILLS = [
   {
     id: 'anti-slop-frontend',
     name: 'anti-slop-frontend',
+    domain: 'Design',
+    trending: true,
     category: 'UI & Aesthetics',
     summary:
       'Eliminates generic AI purple-gradient templates; enforces intentional typography, hierarchy, and restraint.',
@@ -120,6 +130,7 @@ export const AGENT_SKILLS = [
   {
     id: 'tailwind-composition',
     name: 'tailwind-composition',
+    domain: 'Frontend',
     category: 'Tailwind & CSS',
     summary:
       'Clean utility composition, responsive breakpoints, darkMode class patterns, and zero arbitrary-value bloat.',
@@ -147,6 +158,8 @@ export const AGENT_SKILLS = [
   {
     id: 'bento-saas-layout',
     name: 'bento-saas-layout',
+    domain: 'Design',
+    trending: true,
     category: 'UI & Aesthetics',
     summary:
       'Asymmetric bento grids, clear visual rhythm, and crisp card borders & spacing scales for SaaS dashboards.',
@@ -173,6 +186,7 @@ export const AGENT_SKILLS = [
   {
     id: 'dark-mode-tokens',
     name: 'dark-mode-tokens',
+    domain: 'Frontend',
     category: 'Tailwind & CSS',
     summary:
       'Layered surface elevation (#09090b -> #18181b), hairline borders, and readable muted text contrast.',
@@ -200,6 +214,7 @@ export const AGENT_SKILLS = [
   {
     id: 'accessible-forms-ux',
     name: 'accessible-forms-ux',
+    domain: 'Research',
     category: 'Accessibility & UX',
     summary:
       'Semantic labels, keyboard focus rings, inline validation states, and clear disabled/loading feedback.',
@@ -226,6 +241,7 @@ export const AGENT_SKILLS = [
   {
     id: 'micro-interaction-polish',
     name: 'micro-interaction-polish',
+    domain: 'Motion',
     category: 'Motion & Polish',
     summary:
       '150–250ms cubic-bezier transitions, reduced-motion respect, and tactile hover/active states.',
@@ -252,6 +268,7 @@ export const AGENT_SKILLS = [
   {
     id: 'landing-page-conversion',
     name: 'landing-page-conversion',
+    domain: 'Design',
     category: 'UI & Aesthetics',
     summary:
       'Above-the-fold clarity, social proof placement, pricing hierarchy, and crisp high-contrast CTAs.',
@@ -278,6 +295,7 @@ export const AGENT_SKILLS = [
   {
     id: 'responsive-mobile-audit',
     name: 'responsive-mobile-audit',
+    domain: 'Research',
     category: 'Accessibility & UX',
     summary:
       'Overflow prevention, 44px touch targets, fluid clamp() typography, and clean mobile navigation patterns.',
@@ -304,6 +322,7 @@ export const AGENT_SKILLS = [
   {
     id: 'svg-icon-consistency',
     name: 'svg-icon-consistency',
+    domain: 'Motion',
     category: 'Motion & Polish',
     summary:
       'Unified stroke widths, currentColor inheritance, and accessible aria-hidden vs aria-label SVG rules.',
@@ -330,6 +349,7 @@ export const AGENT_SKILLS = [
   {
     id: 'design-system-enforcer',
     name: 'design-system-enforcer',
+    domain: 'Design',
     category: 'Tailwind & CSS',
     summary:
       'Strict DESIGN.md / tokens.css adherence so AI coding tools never invent random hex codes or mismatched radii.',
@@ -356,6 +376,8 @@ export const AGENT_SKILLS = [
   {
     id: 'oil-ui-design-review',
     name: 'oil-ui-design-review',
+    domain: 'Research',
+    trending: true,
     category: 'UI & Aesthetics',
     summary:
       'MIT design-review workflow: 3-direction visual exploration, DESIGN.md enforcement, and screenshot self-audit.',
@@ -385,6 +407,8 @@ export const AGENT_SKILLS = [
   {
     id: 'ai-chat-interface',
     name: 'ai-chat-interface',
+    domain: 'Frontend',
+    trending: true,
     category: 'Accessibility & UX',
     summary:
       'MIT conversational UI patterns: streaming states, tool-call cards, reasoning blocks, and auto-growing prompt inputs.',
@@ -411,6 +435,8 @@ export const AGENT_SKILLS = [
   {
     id: 'shadcn-cli-v4-oklch',
     name: 'shadcn-cli-v4-oklch',
+    domain: 'Automation',
+    trending: true,
     category: 'Tailwind & CSS',
     summary:
       '2026 shadcn/ui CLI v4 registry workflows, OKLCH @theme inline tokens, Base UI/Radix hygiene, and lint checks.',
@@ -432,6 +458,178 @@ export const AGENT_SKILLS = [
       '- Serve valid JSON manifests matching `https://ui.shadcn.com/schema/registry-item.json` (`registry:ui` or `registry:style`) with accurate `dependencies` arrays.',
       '- Preserve keyboard navigation, focus-visible rings, and ARIA attributes when using Radix UI or Base UI primitives.',
       '- Run project build and `shadcn-ui/lint` / schema checks after updating registry outputs.',
+    ].join('\n'),
+  },
+  {
+    id: 'react-best-practices',
+    name: 'react-best-practices',
+    domain: 'Frontend',
+    trending: true,
+    category: 'Tailwind & CSS',
+    source: 'Vercel Engineering Guidelines',
+    summary:
+      'Impact-ranked React and Next.js performance rules covering waterfalls, bundle splitting, memoization, and re-renders.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['react', 'performance', 'bundle', 'waterfalls', 'vite'],
+    skillMd: [
+      '---',
+      'name: react-best-practices',
+      'description: Apply impact-ranked React performance rules to eliminate request waterfalls, minimize bundle weight, and prevent unnecessary component re-renders.',
+      '---',
+      '',
+      '# React Performance Best Practices',
+      '',
+      '## 1. Eliminate Waterfalls & Heavy Initial Bundles',
+      '1. Start independent async fetches in parallel (`Promise.all`) instead of awaiting sequentially inside effects or loaders.',
+      '2. Lazy-load large galleries, modals, charts, and syntax/WebGL tools with `React.lazy` + `<Suspense>` so initial paint stays instant.',
+      '3. Import only specific icons or helpers instead of barrel-importing heavy modules.',
+      '',
+      '## 2. Clean Rendering & State Discipline',
+      '- Derive values during render rather than storing redundant derived state synchronized via `useEffect`.',
+      '- Keep state localized to the smallest owner component; debounce expensive filters cleanly when lists exceed several hundred items.',
+      '- Clean up timers, event listeners, `AbortController`, and `requestAnimationFrame` loops inside `useEffect` return hooks.',
+    ].join('\n'),
+  },
+  {
+    id: 'web-design-guidelines',
+    name: 'web-design-guidelines',
+    domain: 'Research',
+    trending: true,
+    category: 'Accessibility & UX',
+    source: 'Vercel Labs UI Audit Checklist',
+    summary:
+      'Comprehensive UI/UX, typography, keyboard navigation, and accessibility audit checklist for reviewing shipped interfaces.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['audit', 'ux', 'accessibility', 'typography', 'wcag'],
+    skillMd: [
+      '---',
+      'name: web-design-guidelines',
+      'description: Audit interfaces against 100+ practical UI, typography, contrast, keyboard focus, and empty-state craft guidelines before release.',
+      '---',
+      '',
+      '# Web Design & Interface Audit Guidelines',
+      '',
+      '## 1. Navigation, Semantics & Focus',
+      '1. Use semantic `<button>` for actions and `<a href>` for navigation—never attach `onClick` to a plain `<div>` without keyboard semantics.',
+      '2. Every modal and drawer must trap or return focus cleanly, close on `Escape`, and expose `aria-modal="true"`.',
+      '3. Sync shareable filter/tab state to URL parameters cleanly when deep-linking helps the user.',
+      '',
+      '## 2. Visual Polish & Edge Cases',
+      '- Support smooth `tabular-nums` alignment on counts, prices, and timestamps.',
+      '- Provide calm empty states with a single clear reset/retry action when filters return zero matches.',
+      '- Verify zero horizontal overflow and crisp AA+ text contrast in both Light and Dark themes.',
+    ].join('\n'),
+  },
+  {
+    id: 'taste-skill',
+    name: 'taste-skill',
+    domain: 'Design',
+    trending: true,
+    category: 'UI & Aesthetics',
+    source: 'design-taste-frontend',
+    summary:
+      'Calibrates visual restraint, calm surface rhythm, intentional whitespace, and authentic frontend taste for AI tools.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['taste', 'design-taste-frontend', 'whitespace', 'craft'],
+    skillMd: [
+      '---',
+      'name: taste-skill',
+      'description: Guide AI coding tools toward restrained, calm, high-craft frontend taste (design-taste-frontend principles) with zero dashboard noise.',
+      '---',
+      '',
+      '# Frontend Design Taste Skill',
+      '',
+      '## 1. Remove Noise Before Adding Ornament',
+      '1. Cut decorative pill overload: avoid stacking three status chips, metric counters, and competing action buttons inside one small card.',
+      '2. Let typography, quiet spacing, and `1px` hairline borders carry structure naturally without noisy gradients.',
+      '3. Keep primary screens calm—move secondary links, hubs, and verbose configuration behind clean popovers or inspect modals.',
+      '',
+      '## 2. Tactile, Human Interactions',
+      '- Give interactive cards and pill filters gentle color/border shifts rather than jarring scale jumps.',
+      '- Keep labels plain, honest, and concise so builders scan the interface effortlessly.',
+    ].join('\n'),
+  },
+  {
+    id: 'agent-browser',
+    name: 'agent-browser',
+    domain: 'Automation',
+    trending: true,
+    category: 'Accessibility & UX',
+    source: 'Browser Automation Workflow',
+    summary:
+      'Reliable browser automation & Playwright verification rules for coding agents checking DOM state, console logs, and layout.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['playwright', 'browser', 'automation', 'qa', 'verification'],
+    skillMd: [
+      '---',
+      'name: agent-browser',
+      'description: Verify live web apps and UI changes deterministically using accessibility snapshots, scoped DOM clicks, and zero-console-error assertions.',
+      '---',
+      '',
+      '# Agent Browser Verification Rules',
+      '',
+      '## 1. Snapshot-First Inspection',
+      '1. Navigate to the target URL, wait for lazy-loaded panels to settle, and inspect semantic accessibility roles/names rather than fragile deep CSS selectors.',
+      '2. Exercise real interactive states—tabs, category pills, search filters, modal opens, and `Escape` dismissal—not just initial page load.',
+      '',
+      '## 2. Console, Network & Cleanup Hygiene',
+      '- Check console messages at `error` and `warning` levels after every user flow; eliminate broken 404 favicons or unhandled rejections before shipping.',
+      '- Test both desktop and narrow mobile viewports so popovers, drawers, and action bars never clip offscreen.',
+    ].join('\n'),
+  },
+  {
+    id: 'remotion-best-practices',
+    name: 'remotion-best-practices',
+    domain: 'Motion',
+    trending: true,
+    category: 'Motion & Polish',
+    source: 'Remotion Programmatic Video & Motion',
+    summary:
+      'Frame-accurate React & CSS motion choreography patterns: deterministic springs, scene pacing, and smooth timing curves.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['remotion', 'motion', 'springs', 'choreography', 'animation'],
+    skillMd: [
+      '---',
+      'name: remotion-best-practices',
+      'description: Build deterministic, smooth programmatic motion and spring animations in React components using frame-safe timing and crisp easing curves.',
+      '---',
+      '',
+      '# Programmatic Video & Motion Best Practices',
+      '',
+      '## 1. Deterministic Timing & Physics',
+      '1. Drive motion sequences from predictable progress curves (`interpolate` / `spring` / clamped CSS `cubic-bezier`) rather than ad-hoc nested timeouts.',
+      '2. Sequence entrances with tight stagger (`40ms–80ms`) and short settle durations (`180ms–320ms`) so interfaces feel crisp, never sluggish.',
+      '',
+      '## 2. Clean Layer Composition',
+      '- Animate GPU-composited `transform` and `opacity` cleanly; avoid expensive box-shadow or filter repaints on moving elements.',
+      '- Always provide crisp static framing and honor `prefers-reduced-motion` when rendering continuous ambient motion.',
+    ].join('\n'),
+  },
+  {
+    id: 'api-design-principles',
+    name: 'api-design-principles',
+    domain: 'Frontend',
+    category: 'Tailwind & CSS',
+    source: 'Open API Specs · REST & GraphQL',
+    summary:
+      'Predictable REST, GraphQL & JSON-RPC endpoint conventions, clean error envelopes, CORS headers, and browser-safe client typing.',
+    compatibleWith: COMPATIBILITY,
+    tags: ['api', 'rest', 'graphql', 'json-rpc', 'mcp', 'cors'],
+    skillMd: [
+      '---',
+      'name: api-design-principles',
+      'description: Design clean, predictable REST, GraphQL, and JSON-RPC 2.0 API endpoints with strict validation, structured errors, and seamless client consumption.',
+      '---',
+      '',
+      '# API & Endpoint Design Principles',
+      '',
+      '## 1. Predictable Request & Response Shapes',
+      '1. Keep payloads minimal, typed, and self-describing; validate incoming method names and parameters before execution.',
+      '2. Return consistent HTTP status codes and clean JSON error objects (`{ code, message }`) without leaking stack traces.',
+      '',
+      '## 2. Edge, CORS & Zero-Auth Hygiene',
+      '- Configure explicit `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `OPTIONS` preflight handling on public read-only endpoints.',
+      '- Keep read-only catalogs idempotent, cache-friendly, and free of stateful mutations.',
     ].join('\n'),
   },
 ];

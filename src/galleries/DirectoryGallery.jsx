@@ -13,6 +13,7 @@
 
 import { Fragment, useEffect, useMemo, useState } from 'react';
 import NativeSponsorCard from '../components/NativeSponsorCard.jsx';
+import ViewModeToggle from '../components/ViewModeToggle.jsx';
 import {
   Search,
   ExternalLink,
@@ -54,6 +55,7 @@ export default function DirectoryGallery({
   const [activeCategory, setActiveCategory] = useState('All');
   const [activePricing, setActivePricing] = useState('All');
   const [aiReadyOnly, setAiReadyOnly] = useState(false);
+  const [viewMode, setViewMode] = useState('grid');
   const [copiedId, setCopiedId] = useState('');
 
   useEffect(() => {
@@ -181,6 +183,12 @@ export default function DirectoryGallery({
               <span>Submit Resource</span>
               <ExternalLink className="h-3 w-3 shrink-0" />
             </a>
+
+            <ViewModeToggle
+              viewMode={viewMode}
+              onChange={setViewMode}
+              label="Directory layout view"
+            />
           </div>
         </div>
 
@@ -258,6 +266,80 @@ export default function DirectoryGallery({
           >
             Show all 35 sites
           </button>
+        </div>
+      ) : viewMode === 'list' ? (
+        <div className="divide-y divide-zinc-100 overflow-hidden rounded-2xl border border-zinc-200 bg-white dark:divide-zinc-900 dark:border-zinc-800 dark:bg-zinc-950">
+          {filteredSites.map((site, idx) => {
+            const isCopied = copiedId === site.id;
+            const pricingStyle =
+              PRICING_BADGE_STYLES[site.pricing] || PRICING_BADGE_STYLES.Free;
+
+            return (
+              <Fragment key={site.id}>
+                {filteredSites.length >= 6 && idx === 5 && (
+                  <NativeSponsorCard
+                    variant="row"
+                    onOpenSponsor={onOpenSponsor}
+                  />
+                )}
+
+                <div className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40">
+                  <div className="flex min-w-0 flex-1 items-center gap-2.5">
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="shrink-0 text-xs font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
+                    >
+                      {site.name}
+                    </a>
+                    <span className="hidden truncate text-xs text-zinc-500 md:inline dark:text-zinc-400">
+                      {site.description}
+                    </span>
+                  </div>
+
+                  <div className="flex shrink-0 items-center gap-1.5">
+                    {site.aiReady && (
+                      <span className="hidden items-center gap-1 whitespace-nowrap rounded border border-violet-200 bg-violet-50 px-1.5 py-0.5 font-mono text-[10px] font-medium text-violet-700 sm:inline-flex dark:border-violet-900/60 dark:bg-violet-950/40 dark:text-violet-300">
+                        AI/MCP
+                      </span>
+                    )}
+                    <span
+                      className={`hidden whitespace-nowrap rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium sm:inline-block ${pricingStyle}`}
+                    >
+                      {site.pricing}
+                    </span>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopyUrl(site)}
+                      className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2 text-[11px] font-medium text-zinc-600 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:text-zinc-100"
+                      title={`Copy URL for ${site.name}`}
+                    >
+                      {isCopied ? (
+                        <Check className="h-3 w-3 shrink-0 text-emerald-500" />
+                      ) : (
+                        <Copy className="h-3 w-3 shrink-0" />
+                      )}
+                      <span className="hidden sm:inline">
+                        {isCopied ? 'Copied' : 'Copy'}
+                      </span>
+                    </button>
+
+                    <a
+                      href={site.url}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-900 bg-zinc-900 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                    >
+                      <span>Open</span>
+                      <ExternalLink className="h-3 w-3 shrink-0" />
+                    </a>
+                  </div>
+                </div>
+              </Fragment>
+            );
+          })}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">

@@ -47,17 +47,19 @@ All core datasets are loaded from open-source CDNs or refreshed automatically in
 
 ## 4. Hosting & Repository
 - **Repository:** Public MIT GitHub repository (`frenzyfox13/developrkit` — https://github.com/frenzyfox13/developrkit)
-- **Hosting:** Cloudflare Pages (\$0 tier with unlimited bandwidth)
+- **Hosting & Serverless MCP:** Netlify (`https://developrkit.netlify.app`, free tier) with `netlify.toml` SPA/MCP redirects (`public/_redirects`) and zero-auth Streamable HTTP MCP server (`netlify/functions/mcp.mjs` mounted at `/api/mcp`)
 
 ---
 
-## 5. Planned Folder Structure
-You can add new components, galleries, data files, or scripts into these homes as each chunk is built:
-- `src/components/` — Shared UI pieces (Navbar, Search modal, Sponsor strip, IllustrationsPanel, Lab primitives, Studio sub-tools, Theme toggle, Copy buttons)
-- `src/galleries/` — Feature galleries (Color Palettes, Font Pairings, SVG Icons, UI Blocks, Full Themes, Live Radar, Directory, AI Skills, Tools, Interactive Lab)
-- `src/data/` — Curated local datasets (font pairings, UI block presets, `DESIGN.md` themes, Lab primitives, AI skills, Directory sites, Sponsors)
+## 5. Folder Structure
+You can add new components, galleries, data files, or scripts into these homes as each milestone grows:
+- `src/components/` — Shared UI pieces (`Navbar`, `LiveRadarTicker`, `LiveRadarDrawer`, `SponsorStrip`, `SponsorPill`, `NativeSponsorCard`, `ViewModeToggle`, `CommandSearch`, `StarterKitDrawer`, `SupportToast`, `DropGatePage`, `MakeDropPage`, `IllustrationsPanel`, Lab primitives, Studio sub-tools)
+- `src/galleries/` — Feature tabs (`AgentSkillsGallery`, `FontPairingsGallery`, `SvgIconsGallery`, `UiBlocksGallery`, `FullThemesGallery`, `DirectoryGallery`, `ColorPalettesGallery`, `ToolsGallery`, `InteractiveLabGallery`, `CuratedXGallery`)
+- `src/data/` — Curated local datasets (`tabs.js`, `agentSkills.js`, `themes.js`, `uiBlocks*.js`, `labComponents.js`, `directorySites.js`, `curatedX.json`, `xDrops.json`, `sponsors.js`)
+- `src/utils/` — Shared client helpers (`liveFeed.js` for cached `/live-feed.json` ticker/drawer state, `dropPayload.js` for `/drop/:slug` routes)
+- `netlify/functions/` — Read-only `/api/mcp` JSON-RPC 2.0 endpoint (`mcp.mjs`)
 - `scripts/` — Automation & registry scripts (`sync_feeds.py`, `build_registry.mjs`)
-- `public/r/` — Generated shadcn-compatible JSON manifests (`registry.json`, `index.json`, Lab UI & Theme items) plus `public/llms.txt` & `public/llms-full.txt`
-- `.github/workflows/` — Scheduled GitHub Actions workflows (12-hour live feed refresh)
-- `.ai-memory/backups/` — Safety backups of working UI files before major edits
+- `public/r/` — Generated shadcn-compatible JSON manifests (`registry.json`, `index.json`, Lab UI & Theme items) plus `public/llms.txt`, `public/llms-full.txt`, `public/robots.txt` & `public/sitemap.xml`
+- `.github/workflows/` — Scheduled 12-hour live feed refresh + phone-friendly Issue-to-JSON workflows
+- `.ai-memory/backups/` — Safety backups of working UI files before major edits (keep 2–3 max)
 

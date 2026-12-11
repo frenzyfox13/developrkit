@@ -15,7 +15,7 @@ import {
   Shapes,
   LayoutGrid,
   Sparkles,
-  Radio,
+  ChevronRight,
   Compass,
   Wrench,
   Bot,
@@ -26,11 +26,13 @@ import {
 
 import Navbar from './components/Navbar.jsx';
 import SponsorStrip from './components/SponsorStrip.jsx';
+import LiveRadarTicker from './components/LiveRadarTicker.jsx';
 import AiDocsModal from './components/AiDocsModal.jsx';
 import StarterKitDrawer from './components/StarterKitDrawer.jsx';
+import SponsorPill from './components/SponsorPill.jsx';
 import SupportToast from './components/SupportToast.jsx';
 import Toast from './components/Toast.jsx';
-import ColorPalettesGallery from './galleries/ColorPalettesGallery.jsx';
+import AgentSkillsGallery from './galleries/AgentSkillsGallery.jsx';
 import { DIRECTORY_TABS } from './data/tabs.js';
 
 const CommandSearch = lazy(() => import('./components/CommandSearch.jsx'));
@@ -42,12 +44,10 @@ const UiBlocksGallery = lazy(() => import('./galleries/UiBlocksGallery.jsx'));
 const FullThemesGallery = lazy(() =>
   import('./galleries/FullThemesGallery.jsx')
 );
-const LiveRadarGallery = lazy(() =>
-  import('./galleries/LiveRadarGallery.jsx')
-);
+const LiveRadarDrawer = lazy(() => import('./components/LiveRadarDrawer.jsx'));
 const DirectoryGallery = lazy(() => import('./galleries/DirectoryGallery.jsx'));
-const AgentSkillsGallery = lazy(() =>
-  import('./galleries/AgentSkillsGallery.jsx')
+const ColorPalettesGallery = lazy(() =>
+  import('./galleries/ColorPalettesGallery.jsx')
 );
 const ToolsGallery = lazy(() => import('./galleries/ToolsGallery.jsx'));
 const InteractiveLabGallery = lazy(() =>
@@ -137,7 +137,6 @@ const TAB_ICONS = {
   icons: Shapes,
   blocks: LayoutGrid,
   themes: Sparkles,
-  radar: Radio,
   directory: Compass,
   skills: Bot,
   tools: Wrench,
@@ -202,6 +201,13 @@ export default function App() {
   const [isSponsorOpen, setIsSponsorOpen] = useState(false);
   const [isAiDocsOpen, setIsAiDocsOpen] = useState(false);
   const [isStarterKitOpen, setIsStarterKitOpen] = useState(false);
+  const [isRadarOpen, setIsRadarOpen] = useState(() => {
+    try {
+      return new URLSearchParams(window.location.search).get('tab') === 'radar';
+    } catch {
+      return false;
+    }
+  });
   const [visitCount, setVisitCount] = useState(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(VISIT_SESSION_KEY) || 'null');
@@ -827,7 +833,7 @@ export default function App() {
         <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6 sm:pt-10">
           <div className="max-w-3xl">
             <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex items-center gap-2 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              <div className="inline-flex h-7 items-center gap-2 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
                 <span>100% browser-only</span>
                 <span className="text-zinc-300 dark:text-zinc-700">/</span>
                 <span>Zero login</span>
@@ -837,7 +843,7 @@ export default function App() {
 
               {visitCount !== null && (
                 <div
-                  className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 py-1 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                  className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
                   title="Total sessions recorded across DeveloprKit"
                 >
                   <Eye className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
@@ -845,6 +851,17 @@ export default function App() {
                   <span className="font-sans">views</span>
                 </div>
               )}
+
+              <button
+                type="button"
+                onClick={() => setIsRadarOpen(true)}
+                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/75 px-2.5 text-[11px] font-medium text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100/80 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/70"
+                title="Open WorldMonitor-style Live Design Radar Newsroom"
+              >
+                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+                <span>Live Radar</span>
+                <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
+              </button>
             </div>
 
             <h1 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100">
@@ -852,6 +869,9 @@ export default function App() {
             </h1>
           </div>
         </section>
+
+        {/* Slim Auto-Scrolling Live Design Radar Bar (opens full WorldMonitor board) */}
+        <LiveRadarTicker onOpenRadar={() => setIsRadarOpen(true)} />
 
         {/* Horizontal JellyKit-Style Sponsor Strip */}
         <SponsorStrip
@@ -872,7 +892,7 @@ export default function App() {
           <div
             role="tablist"
             aria-label="Resource categories"
-            className="flex items-center gap-1.5 overflow-x-auto border-b border-zinc-200 pb-3 dark:border-zinc-800"
+            className="dk-no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-zinc-200 pb-3 dark:border-zinc-800"
           >
             {DIRECTORY_TABS.map((tab) => {
               const Icon = TAB_ICONS[tab.id];
@@ -890,13 +910,13 @@ export default function App() {
                     }
                     setActiveTab(tab.id);
                   }}
-                  className={`inline-flex shrink-0 items-center gap-2 rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors ${
                     isSelected
                       ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                       : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
                   }`}
                 >
-                  {Icon && <Icon className="h-3.5 w-3.5" />}
+                  {Icon && <Icon className="h-3.5 w-3.5 shrink-0" />}
                   <span>{tab.label}</span>
                 </button>
               );
@@ -904,18 +924,16 @@ export default function App() {
           </div>
 
           {/* ----------------------------------------------------------------
-              Active Tab Panel — All 7 Galleries Live
+              Active Tab Panel — Eager Landing Tab (AI Skills) + Lazy Galleries
              ---------------------------------------------------------------- */}
-          {activeTab === 'palettes' ? (
+          {activeTab === 'skills' ? (
             <div role="tabpanel">
-              <ColorPalettesGallery
-                onShowToast={showToast}
+              <AgentSkillsGallery
+                searchQuery={searchQuery}
+                onSearchChange={setSearchQuery}
                 starterKit={starterKit}
-                onPinPalette={pinPalette}
-                onOpenSponsor={() => setIsSponsorOpen(true)}
-                initialSearchSeed={
-                  tabSearchSeed.tab === 'palettes' ? tabSearchSeed : null
-                }
+                onToggleKitSkill={toggleKitSkill}
+                showToast={showToast}
               />
             </div>
           ) : (
@@ -969,10 +987,6 @@ export default function App() {
                     }
                   />
                 </div>
-              ) : activeTab === 'radar' ? (
-                <div role="tabpanel">
-                  <LiveRadarGallery />
-                </div>
               ) : activeTab === 'directory' ? (
                 <div role="tabpanel">
                   <DirectoryGallery
@@ -982,14 +996,16 @@ export default function App() {
                     showToast={showToast}
                   />
                 </div>
-              ) : activeTab === 'skills' ? (
+              ) : activeTab === 'palettes' ? (
                 <div role="tabpanel">
-                  <AgentSkillsGallery
-                    searchQuery={searchQuery}
-                    onSearchChange={setSearchQuery}
+                  <ColorPalettesGallery
+                    onShowToast={showToast}
                     starterKit={starterKit}
-                    onToggleKitSkill={toggleKitSkill}
-                    showToast={showToast}
+                    onPinPalette={pinPalette}
+                    onOpenSponsor={() => setIsSponsorOpen(true)}
+                    initialSearchSeed={
+                      tabSearchSeed.tab === 'palettes' ? tabSearchSeed : null
+                    }
                   />
                 </div>
               ) : activeTab === 'tools' ? (
@@ -1050,6 +1066,7 @@ export default function App() {
             isOpen={isSearchOpen}
             activeTab={activeTab}
             onClose={() => setIsSearchOpen(false)}
+            onOpenRadar={() => setIsRadarOpen(true)}
             onSelectTab={(tabId) => {
               setSearchQuery('');
               setActiveTab(tabId);
@@ -1070,6 +1087,16 @@ export default function App() {
                 }));
               }
             }}
+          />
+        </Suspense>
+      )}
+
+      {/* WorldMonitor-Style Live Radar Newsroom Drawer */}
+      {isRadarOpen && (
+        <Suspense fallback={null}>
+          <LiveRadarDrawer
+            isOpen={isRadarOpen}
+            onClose={() => setIsRadarOpen(false)}
           />
         </Suspense>
       )}
@@ -1103,6 +1130,9 @@ export default function App() {
         onNavigateTab={(tabId) => setActiveTab(tabId)}
         showToast={showToast}
       />
+
+      {/* Dismissible Bottom-Left Sponsor Pill */}
+      <SponsorPill />
 
       {/* Dismissible Support Card (45s delay) */}
       <SupportToast />

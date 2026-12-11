@@ -77,6 +77,7 @@ export default function CommandSearch({
   isOpen,
   activeTab,
   onClose,
+  onOpenRadar,
   onSelectTab,
   onSelectResource,
 }) {
@@ -84,12 +85,34 @@ export default function CommandSearch({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef(null);
 
-  // Filter sections by label, description, or keywords
+  // Filter sections by label, description, or keywords (including Live Radar drawer)
   const filteredTabs = useMemo(() => {
     const clean = query.trim().toLowerCase();
-    if (!clean) return DIRECTORY_TABS;
+    const allSections = [
+      ...DIRECTORY_TABS,
+      {
+        id: 'radar-drawer',
+        label: 'Live Design Radar (Newsroom Drawer)',
+        description:
+          'WorldMonitor-style multi-stream news feed across GitHub UI, Show HN, Product Hunt, Codrops, CSS-Tricks & DEV.to.',
+        keywords: [
+          'radar',
+          'news',
+          'newsroom',
+          'feed',
+          'worldmonitor',
+          'codrops',
+          'css-tricks',
+          'smashing',
+          'product hunt',
+          'show hn',
+        ],
+      },
+    ];
 
-    return DIRECTORY_TABS.filter(
+    if (!clean) return allSections;
+
+    return allSections.filter(
       (tab) =>
         tab.label.toLowerCase().includes(clean) ||
         tab.description.toLowerCase().includes(clean) ||
@@ -187,10 +210,10 @@ export default function CommandSearch({
       }
     });
 
-    // 6. All 10 AI Agent Skills (SKILL.md packs)
+    // 6. All 19 AI Agent Skills (SKILL.md packs)
     AGENT_SKILLS.forEach((skill) => {
       const hay =
-        `${skill.name} ${skill.category} ${skill.summary} ${skill.tags.join(' ')} ${skill.compatibleWith.join(' ')}`.toLowerCase();
+        `${skill.name} ${skill.domain || ''} ${skill.category} ${skill.source || ''} ${skill.summary} ${skill.tags.join(' ')} ${skill.compatibleWith.join(' ')}`.toLowerCase();
       if (hay.includes(clean)) {
         results.push({
           id: `skill-${skill.id}`,
@@ -198,7 +221,7 @@ export default function CommandSearch({
           tabId: 'skills',
           searchValue: skill.name,
           title: skill.name,
-          subtitle: `${skill.category} · ${skill.summary}`,
+          subtitle: `${skill.domain || skill.category} · ${skill.summary}`,
         });
       }
     });
@@ -402,7 +425,11 @@ export default function CommandSearch({
   const activateEntry = (entry) => {
     if (!entry) return;
     if (entry.type === 'tab') {
-      onSelectTab(entry.item.id);
+      if (entry.item.id === 'radar-drawer') {
+        if (onOpenRadar) onOpenRadar();
+      } else {
+        onSelectTab(entry.item.id);
+      }
     } else if (entry.type === 'resource') {
       if (onSelectResource) {
         onSelectResource(entry.item.tabId, entry.item.searchValue);

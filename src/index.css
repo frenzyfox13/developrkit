@@ -26,3 +26,39 @@
   }
 }
 
+/* Smooth infinite ticker glide for LiveRadarTicker (pauses on hover) */
+@keyframes dk-radar-marquee {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.dk-radar-track {
+  display: flex;
+  width: max-content;
+  animation: dk-radar-marquee 52s linear infinite;
+}
+
+.dk-radar-marquee:hover .dk-radar-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dk-radar-track {
+    animation: none;
+  }
+}
+
+/* Clean scrollbar-free horizontal strips when scrolling horizontally */
+.dk-no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.dk-no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+

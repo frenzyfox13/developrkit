@@ -15,9 +15,9 @@ Jump directly to any gallery using query parameters:
 - `?tab=icons` — SVG Icons & Illustrations (`6` Iconify packs + `unDraw`, `Soft 3D`, `Clay 3D`, `3D Fluent`)
 - `?tab=blocks` — Tailwind UI Blocks (`50` high-craft blocks, buttons, loaders, cards, navbars, AI chats & forms)
 - `?tab=themes` — Full Themes (`30` starter design systems across `AI`, `Developer`, `SaaS`, `Fintech`, `Commerce`, `Media`, `Studio`)
-- `?tab=radar` — Live Design Radar (`12`-hour automated feed)
+- `?tab=radar` — Live Design Radar Drawer (opens the WorldMonitor-style multi-stream newsroom across 7 feeds)
 - `?tab=directory` — Curated Directory (`37` design & AI/MCP sites)
-- `?tab=skills` — AI Skills (`13` ready-to-use `SKILL.md` packs + `11` MIT skill hubs)
+- `?tab=skills` — AI Skills (`19` ready-to-use `SKILL.md` packs across `Design`, `Frontend`, `Motion`, `Automation`, `Research` + `/api/mcp`)
 - `?tab=tools` — Tools Studio (`11` browser-local color, 16 CSS patterns, SVG, OG/Favicon, Mock Data & SVG Avatars, dev utilities)
 - `?tab=lab` — Interactive Lab (`14` zero-dependency React + WebGL/3D & Device Frame components with live controls & shadcn CLI)
 - `?tab=curated-x` — Curated from X (`10` Web & App, Animation, 3D & SVG inspirations linked directly to `@creators`)
@@ -57,7 +57,8 @@ Jump directly to any gallery using query parameters:
 - **Media:** `Editorial Serif`, `Cyber Neon`, `Spotify Dark`, `Duolingo Playful`
 - **Studio:** `Swiss Grid`, `Obsidian Gold`, `Nordic Frost`, `Earthy Solarpunk`, `Teenage Engineering`
 
-### 6. Live Design Radar (`?tab=radar`)
+### 6. Live Design Radar Newsroom Drawer (`?tab=radar` or Hero `● Live Radar` Pill)
+- Accessible from the Hero **`● Live Radar`** pill (opens a responsive WorldMonitor-style slide-over newsroom drawer without leaving your active asset gallery).
 - Automated 12-hour Python stdlib aggregator (`scripts/sync_feeds.py`) writing `/live-feed.json`.
 - Pulls Codrops, CSS-Tricks, Smashing Magazine, Product Hunt, DEV.to, Hacker News Show HN, and GitHub Tailwind UI repos.
 
@@ -67,12 +68,14 @@ Jump directly to any gallery using query parameters:
 - **UI Flows & Inspiration:** `Mobbin` (https://mobbin.com), `Refero` (https://refero.design), `60fps` (https://60fps.design), `Footer Design` (https://footer.design), `CTA Gallery` (https://cta.gallery), `Inspora` (https://www.inspora.design), `Devault` (https://devault.design, AI/MCP), `Stringers` (https://stringers.io, AI/MCP)
 - **Kits, Moodboards & Tools:** `DesignBookmark` (https://designbookmark.com/m), `Memorables` (https://memorabl.es, AI/MCP), `Dject Studio` (https://djectstudio.com), `Untitled UI` (https://www.untitledui.com), `ShotReel` (https://shotreel.app)
 
-### 8. AI Skills — Ready-Made `SKILL.md` Library (`?tab=skills` — 13 Skills + 11 Hubs)
+### 8. AI Skills — Ready-Made `SKILL.md` Library (`?tab=skills` — 19 Skills + `/api/mcp`)
 Copy-paste portable `SKILL.md` rulebooks compatible with Cursor, Claude Code, Antigravity, and Codex:
-- **UI & Aesthetics:** `anti-slop-frontend`, `bento-saas-layout`, `landing-page-conversion`, `oil-ui-design-review`
-- **Tailwind & CSS:** `tailwind-composition`, `dark-mode-tokens`, `design-system-enforcer`, `shadcn-cli-v4-oklch`
-- **Accessibility & UX:** `accessible-forms-ux`, `responsive-mobile-audit`, `ai-chat-interface`
-- **Motion & Polish:** `micro-interaction-polish`, `svg-icon-consistency`
+- **Design:** `anti-slop-frontend`, `taste-skill`, `bento-saas-layout`, `landing-page-conversion`, `design-system-enforcer`
+- **Frontend:** `react-best-practices`, `tailwind-composition`, `dark-mode-tokens`, `ai-chat-interface`, `api-design-principles`
+- **Motion:** `remotion-best-practices`, `micro-interaction-polish`, `svg-icon-consistency`
+- **Automation:** `agent-browser`, `shadcn-cli-v4-oklch`
+- **Research:** `web-design-guidelines`, `oil-ui-design-review`, `accessible-forms-ux`, `responsive-mobile-audit`
+- **Zero-Auth Read-Only MCP Endpoint:** `https://developrkit.netlify.app/api/mcp` (`search_developrkit`, `list_skills`, `get_install_command`)
 - **External Skill Directories & MIT Hubs:** `Anthropic Frontend Design Skill`, `MengTo Web & Tailwind Skills`, `UI/UX Pro Max`, `VoltAgent`, `skills.sh`, `oil-oil/oil-ui`, `ibelick/motion-primitives`, `ibelick/prompt-kit`, `magicuidesign/magicui`, `megh-bari/pattern-craft`, `ui.shadcn.com/docs/directory`
 
 ### 9. Interactive Color, CSS Patterns, Mock Avatars & Dev Tools Studio (`?tab=tools`)
