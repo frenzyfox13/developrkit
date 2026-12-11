@@ -1,5 +1,12 @@
 [
   {
+    "slug": "glass-ui-alarm",
+    "title": "Glass ui alarm",
+    "description": "Paste the X post link to unlock this resource right away.",
+    "expectedPostIdOrUrl": "",
+    "targetUrl": "https://x.com/mujebolnedo/status/2131266813975736754?a=5ihL2wxc-ZuH8T3LiX4&s=20"
+  },
+  {
     "slug": "starter-ui-bundle",
     "title": "DeveloprKit Starter UI & DESIGN.md Drop",
     "description": "Unlock our curated 30-theme DESIGN.md & Tailwind v3 starter gallery in one quick X post verification.",
@@ -14,4 +21,3 @@
     "targetUrl": "/?tab=lab"
   }
 ]
-
