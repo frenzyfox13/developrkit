@@ -21,6 +21,30 @@ export const EXTERNAL_SKILL_DIRS = [
     description: 'Design-first SwiftUI, Tailwind, and web interface agent skills.',
   },
   {
+    id: 'impeccable',
+    name: 'Impeccable (Paul Bakaus)',
+    url: 'https://github.com/pbakaus/impeccable',
+    description: 'Design vocabulary & 62-rule AI slop detector with critique/audit workflows.',
+  },
+  {
+    id: 'taste-skill',
+    name: 'Taste Skill',
+    url: 'https://github.com/Leonxlnx/taste-skill',
+    description: 'Art direction, layout restraint, and reference-led frontend skills.',
+  },
+  {
+    id: 'archify',
+    name: 'Archify Diagram Skill',
+    url: 'https://github.com/tt-a1i/archify',
+    description: 'Turns ideas, codebases, or PRs into interactive HTML architecture diagrams.',
+  },
+  {
+    id: 'open-design',
+    name: 'OpenDesign',
+    url: 'https://github.com/nexu-io/open-design',
+    description: 'Open-source AI design workspace with DESIGN.md and HTML deck skills.',
+  },
+  {
     id: 'ui-ux-pro-max',
     name: 'UI/UX Pro Max Design System Skill',
     url: 'https://github.com/nextlevelbuilder/ui-ux-pro-max-skill',
