@@ -1,24 +1,375 @@
 {
-  "updatedAt": "2026-12-21T02:54:20Z",
-  "count": 100,
+  "updatedAt": "2026-12-21T20:30:50Z",
+  "count": 85,
   "items": [
-    {
-      "id": "9b1c5b64aa0c",
-      "title": "magicuidesign/magicui",
-      "url": "https://github.com/magicuidesign/magicui",
-      "source": "GitHub UI",
-      "tag": "★ 24,370",
-      "date": "2026-12-21T02:51:18Z",
-      "summary": "UI Library for Design Engineers. Animated components and effects you can copy and paste into your apps. Free. Open Source."
-    },
     {
       "id": "5f850bcb52e1",
       "title": "nextlevelbuilder/ui-ux-pro-max-skill",
       "url": "https://github.com/nextlevelbuilder/ui-ux-pro-max-skill",
       "source": "GitHub UI",
-      "tag": "★ 166,099",
-      "date": "2026-12-21T02:48:28Z",
+      "tag": "★ 166,431",
+      "date": "2026-12-21T20:30:08Z",
       "summary": "An AI skill that provides design intelligence for building professional UI/UX across multiple platforms."
+    },
+    {
+      "id": "acd6fb9ae106",
+      "title": "huggingface/chat-ui",
+      "url": "https://github.com/huggingface/chat-ui",
+      "source": "GitHub UI",
+      "tag": "★ 11,081",
+      "date": "2026-12-21T20:25:49Z",
+      "summary": "The open source codebase powering HuggingChat"
+    },
+    {
+      "id": "03e9699fd9f8",
+      "title": "plausible/analytics",
+      "url": "https://github.com/plausible/analytics",
+      "source": "GitHub UI",
+      "tag": "★ 30,190",
+      "date": "2026-12-21T20:19:03Z",
+      "summary": "Open source, privacy-first web analytics. Lightweight, cookie-free Google Analytics alternative. Self-hosted or cloud."
+    },
+    {
+      "id": "ab5d287a6e85",
+      "title": "Lattice DRAM, where 70% of the price problem is scarcity rent [pdf]",
+      "url": "https://github.com/a-alexander-k/lattice-dram/blob/main/Lattice-DRAM-DDR6-Whitepaper.pdf",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T20:08:23Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "42f5047011cf",
+      "title": "C4illin/ConvertX",
+      "url": "https://github.com/C4illin/ConvertX",
+      "source": "GitHub UI",
+      "tag": "★ 19,907",
+      "date": "2026-12-21T20:07:51Z",
+      "summary": "💾 Self-hosted online file converter. Supports 1000+ formats ⚙️"
+    },
+    {
+      "id": "f1873b7c555c",
+      "title": "Redact secrets from logs and shell output before agents read them",
+      "url": "https://github.com/skyhook-io/redact",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T20:06:25Z",
+      "summary": "Show HN launch with 4 points on Hacker News."
+    },
+    {
+      "id": "89436fc50fa5",
+      "title": "Tiny-Grounder – Efficient cross-platform computer use for agents",
+      "url": "https://github.com/nhestrompia/tiny-grounder",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T20:01:33Z",
+      "summary": "I started building tiny-grounder to make any agent use Web, Mac or Windows app efficiently with a single tool. So far from the benchmarks..."
+    },
+    {
+      "id": "a3c4ce3df00d",
+      "title": "Bennettxai/FounderOS",
+      "url": "https://github.com/Bennettxai/FounderOS",
+      "source": "GitHub UI",
+      "tag": "★ 2,081",
+      "date": "2026-12-21T19:54:48Z",
+      "summary": "An open-source, single-operator business command center: run a one-person operated company as AI-assisted departments (comms, funnel, soc..."
+    },
+    {
+      "id": "8477aecc45e3",
+      "title": "Aloud Library, read out loud for deeper focus",
+      "url": "https://www.aloudlibrary.com",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:52:32Z",
+      "summary": "Show HN launch with 2 points on Hacker News."
+    },
+    {
+      "id": "d70be690a222",
+      "title": "Local Arc – Bringing Arc's Cmd+T and Spaces to Brave",
+      "url": "https://github.com/sidshekhar/local-arc",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:43:08Z",
+      "summary": "So Arc (browser) is shutting down tomorrow. I was a big fan and literally considered forking Chromium to build my own Arc replacement. Bu..."
+    },
+    {
+      "id": "dec87768f585",
+      "title": "Muki – self maintaining wiki memory for all your agents",
+      "url": "https://muki.superabundancelabs.com",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:40:42Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "40b3c6014364",
+      "title": "SwarmCNS – A Central Nervous System for Swarms of Agents",
+      "url": "https://github.com/swarmcns/swarmcns",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:39:35Z",
+      "summary": "Show HN launch with 2 points on Hacker News."
+    },
+    {
+      "id": "9222db07c0ee",
+      "title": "A tracker of what AI vendors change, with every source checked",
+      "url": "https://technic.dev/track/ai-vendor-risk/",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:35:47Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "3c2339d76a01",
+      "title": "Looprails",
+      "url": "https://looprails.io/",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:32:44Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "cc71ac025882",
+      "title": "NewsNest – A self-hosted alternative to Google News and Discover",
+      "url": "https://github.com/Lucifix/newsnest",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:30:53Z",
+      "summary": "Hi, I didn't like having to check several different websites every day for tech news, breaking news, etc. I was wasting quite a bit of ti..."
+    },
+    {
+      "id": "0e34edbbd4cd",
+      "title": "Agent View – see your homepage the way AI crawlers read it",
+      "url": "https://socialbrilliance.ai/agent-view",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:30:02Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "dcc8d15a61f9",
+      "title": "Panopticon, Live Cameras from the World",
+      "url": "https://panopticon-sand.vercel.app/",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:28:56Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "40d51e1431ac",
+      "title": "Splytters – Embedding-based adversarial train/test splits in Python",
+      "url": "https://splytters.com/",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:25:45Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "41a89d98fb22",
+      "title": "BreadPilot Update v0.6.1 – 3D electronics lab for Pico and Arduino Uno",
+      "url": "https://github.com/Prestical/BreadPilot",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:21:41Z",
+      "summary": "Show HN launch with 1 points on Hacker News."
+    },
+    {
+      "id": "f68f94f3e744",
+      "title": "Gladiator Bench, race two AI models on the same workflow test",
+      "url": "https://ledger.gladiatorbench.com/",
+      "source": "Show HN",
+      "tag": "Launch",
+      "date": "2026-12-21T19:17:59Z",
+      "summary": "Gladiator Bench is a head to head benchmark that races two models against the same task, with the same configs and instructions, and then..."
+    },
+    {
+      "id": "4582a1a85088",
+      "title": "Priyanshu-byte-coder/devtrack",
+      "url": "https://github.com/Priyanshu-byte-coder/devtrack",
+      "source": "GitHub UI",
+      "tag": "★ 445",
+      "date": "2026-12-21T18:02:32Z",
+      "summary": "Open-source developer productivity dashboard - GitHub stats, PR metrics, streaks & goals."
+    },
+    {
+      "id": "3f7c5cc31361",
+      "title": "Structuring AI Prompts for Clean Website Design with v0",
+      "url": "https://dev.to/promptedsite/structuring-ai-prompts-for-clean-website-design-with-v0-53j9",
+      "source": "DEV.to",
+      "tag": "#webdev",
+      "date": "2026-12-21T17:19:51Z",
+      "summary": "Generating clean, production-ready frontend code with generative tools requires a different approach..."
+    },
+    {
+      "id": "f0e38ce6835e",
+      "title": "Deleting 'unsafe-inline' on a Static Site: Build-Time CSP Hashes in Eleventy",
+      "url": "https://dev.to/canadareferralcodes/deleting-unsafe-inline-on-a-static-site-build-time-csp-hashes-in-eleventy-4f98",
+      "source": "DEV.to",
+      "tag": "#webdev",
+      "date": "2026-12-21T16:41:29Z",
+      "summary": "Most static sites ship a Content Security Policy with 'unsafe-inline' in it. I understand why. You..."
+    },
+    {
+      "id": "a239d3b527c7",
+      "title": "A free class timetable & free-trial page for pilates studios — one HTML file, no booking subscription",
+      "url": "https://dev.to/hanjangpage/a-free-class-timetable-free-trial-page-for-pilates-studios-one-html-file-no-booking-3lmp",
+      "source": "DEV.to",
+      "tag": "#showdev",
+      "date": "2026-12-21T16:17:36Z",
+      "summary": "After the café page and the nail studio page, the next request was from a pilates & strength..."
+    },
+    {
+      "id": "060502526562",
+      "title": "Colour Contrast on Price Badges: WCAG Numbers That Survive a Redesign",
+      "url": "https://dev.to/jadeitenotes/colour-contrast-on-price-badges-wcag-numbers-that-survive-a-redesign-30h1",
+      "source": "DEV.to",
+      "tag": "#webdev",
+      "date": "2026-12-21T16:08:39Z",
+      "summary": "A red \"SALE\" badge with white text looks sharp on the designer's monitor. In the audit it reads..."
+    },
+    {
+      "id": "f0c32c3e77c2",
+      "title": "Designing for Memory: 197 Historias Ilustradas, from Book to Web",
+      "url": "https://tympanus.net/codrops/2026/12/21/197-historias-ilustradas/",
+      "source": "Codrops",
+      "tag": "UI & Motion",
+      "date": "2026-12-21T15:49:08Z",
+      "summary": "Turning a book about the lives of Uruguay’s forcibly disappeared into a digital experience for new generations."
+    },
+    {
+      "id": "ec4a91d30563",
+      "title": "A free appointment-request page for nail & lash studios — one HTML file, no backend, no booking subscription",
+      "url": "https://dev.to/hanjangpage/a-free-appointment-request-page-for-nail-lash-studios-one-html-file-no-backend-no-booking-1kak",
+      "source": "DEV.to",
+      "tag": "#showdev",
+      "date": "2026-12-21T15:18:34Z",
+      "summary": "After I gave away a free one-page site for a café, the next message was from someone who does nails:..."
+    },
+    {
+      "id": "56e8c6b8eace",
+      "title": "Why 1fr Can Make a Grid Wider Than Its Container",
+      "url": "https://dev.to/htmlcoderunner/why-1fr-can-make-a-grid-wider-than-its-container-1a53",
+      "source": "DEV.to",
+      "tag": "#css",
+      "date": "2026-12-21T15:00:00Z",
+      "summary": "A two-column grid looks fine until a gets one long line. Then the sidebar moves off the..."
+    },
+    {
+      "id": "ff31334dd2e7",
+      "title": "Where does a robin stand on an h2? Measuring words instead of boxes",
+      "url": "https://dev.to/frantisek_gejdos_052e39f7/where-does-a-robin-stand-on-an-h2-measuring-words-instead-of-boxes-cnn",
+      "source": "DEV.to",
+      "tag": "#javascript",
+      "date": "2026-12-21T14:00:00Z",
+      "summary": "Ask the browser where an is and it gives you a rectangle. Ask where the words are and it..."
+    },
+    {
+      "id": "853d23bb02ae",
+      "title": "How to test the six new WCAG 2.2 A and AA rules by hand",
+      "url": "https://dev.to/webforaccess/how-to-test-the-six-new-wcag-22-a-and-aa-rules-by-hand-4k9i",
+      "source": "DEV.to",
+      "tag": "#a11y",
+      "date": "2026-12-21T13:43:34Z",
+      "summary": "WCAG 2.2 added nine success criteria. Six of them are Level A or AA, so those are the ones most teams..."
+    },
+    {
+      "id": "199f1aebb08e",
+      "title": "Where Did My Focus Go? A Practical Check for Visible Keyboard Focus",
+      "url": "https://dev.to/pulxon/where-did-my-focus-go-a-practical-check-for-visible-keyboard-focus-34p4",
+      "source": "DEV.to",
+      "tag": "#a11y",
+      "date": "2026-12-21T13:16:07Z",
+      "summary": "Put your mouse aside and press Tab on your own home page. On many sites the focus disappears after..."
+    },
+    {
+      "id": "0be2ba8aeb96",
+      "title": "Login Page with Background Image: Waterfall Forest",
+      "url": "https://dev.to/insidethediv/login-page-with-background-image-waterfall-forest-5gmi",
+      "source": "DEV.to",
+      "tag": "#javascript",
+      "date": "2026-12-21T13:00:00Z",
+      "summary": "This is a login page that feels like a quiet morning in a green forest. A photo of a waterfall fills..."
+    },
+    {
+      "id": "08571e185023",
+      "title": "gnacho/netpulse",
+      "url": "https://github.com/gnacho/netpulse",
+      "source": "GitHub UI",
+      "tag": "★ 512",
+      "date": "2026-12-21T12:10:36Z",
+      "summary": "PWA dashboard for monitoring OpenWrt/GL.iNet home networks: fleet status, per-router health, devices, WireGuard peers, AdGuard Home stats..."
+    },
+    {
+      "id": "45095586d751",
+      "title": "dir=\"rtl\" is not enough: five bugs in Arabic UIs",
+      "url": "https://dev.to/abdobostawe97/dirrtl-is-not-enough-five-bugs-in-arabic-uis-2oj",
+      "source": "DEV.to",
+      "tag": "#css",
+      "date": "2026-12-21T11:34:40Z",
+      "summary": "You add dir=\"rtl\" to . The layout flips: the sidebar moves to the right, the text reads..."
+    },
+    {
+      "id": "afe84636f6af",
+      "title": "Text Over Images: How to Check Contrast When There's No Single Background Color",
+      "url": "https://dev.to/pulxon/text-over-images-how-to-check-contrast-when-theres-no-single-background-color-a3",
+      "source": "DEV.to",
+      "tag": "#a11y",
+      "date": "2026-12-21T10:44:31Z",
+      "summary": "Hero banners, product cards with photos, text on gradients: they look great in a design file and..."
+    },
+    {
+      "id": "cbdcac1fe946",
+      "title": "Ribbed glass text with one SVG filter, no canvas",
+      "url": "https://dev.to/mohsin_khan/ribbed-glass-text-with-one-svg-filter-no-canvas-13gh",
+      "source": "DEV.to",
+      "tag": "#css",
+      "date": "2026-12-21T10:25:52Z",
+      "summary": "Ribbed glass, the kind you see on old office doors, squeezes whatever is behind it into repeating..."
+    },
+    {
+      "id": "4cdee3c00a50",
+      "title": "How I made 633 icons that animate on hover with plain CSS",
+      "url": "https://dev.to/suparva/how-i-made-633-icons-that-animate-on-hover-with-plain-css-434e",
+      "source": "DEV.to",
+      "tag": "#css",
+      "date": "2026-12-21T09:59:21Z",
+      "summary": "I kept wanting icons with a small, friendly motion on hover. A bell that rings when you point at..."
+    },
+    {
+      "id": "a636e3e42578",
+      "title": "Hugo theme Dooz: let the typography follow the words",
+      "url": "https://dev.to/hollson/hugo-theme-dooz-let-the-typography-follow-the-words-1mgp",
+      "source": "DEV.to",
+      "tag": "#hugo",
+      "date": "2026-12-21T08:09:51Z",
+      "summary": "A Hugo blog theme where typography switches per article and colour presets switch from the navbar."
+    },
+    {
+      "id": "55f76783ae14",
+      "title": "AyaanZaveri/navigator",
+      "url": "https://github.com/AyaanZaveri/navigator",
+      "source": "GitHub UI",
+      "tag": "★ 304",
+      "date": "2026-12-21T06:19:52Z",
+      "summary": "A fairly polished Jellyfin, Stremio and Nuvio client for web, desktop, iOS and Android, with an assistant built in."
+    },
+    {
+      "id": "46ed106924a9",
+      "title": "saasyland/saasyland.com",
+      "url": "https://github.com/saasyland/saasyland.com",
+      "source": "GitHub UI",
+      "tag": "★ 450",
+      "date": "2026-12-21T05:46:38Z",
+      "summary": "Open-source TanStack Start SaaS starter kit: Better Auth, Drizzle + Cloudflare D1, Polar billing and licences, Resend email, an admin con..."
+    },
+    {
+      "id": "e2d4f18236f5",
+      "title": "A1152 Mouse Performance",
+      "url": "https://www.producthunt.com/products/a1152-mouse-performance",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-21T04:19:55Z",
+      "summary": "Bring your 20-year-old wired Apple Mouse up to speed Discussion | Link"
     },
     {
       "id": "36fbccaaa975",
@@ -30,364 +381,76 @@
       "summary": "A web app to plan drawer layouts with Gridfinity, a modular storage system that you 3D print. Design bins, and export baseplates as STL,..."
     },
     {
-      "id": "3e419b890ddd",
-      "title": "Free browser-based tools that run locally (no uploads)",
-      "url": "https://free-online-tools.org/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T02:09:33Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "7c58bb27a836",
-      "title": "SillyBench, A benchmark that tests AI models as cricket tacticians",
-      "url": "https://sillybench.com/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T02:00:54Z",
-      "summary": "I built this benchmark for a sport called cricket. It's an AI vs human benchmark. I feel sports in general as a benchmark could help reve..."
-    },
-    {
-      "id": "a51b9733abf5",
-      "title": "Tree of Life, from Archaeon to Humanoids",
-      "url": "https://tree.learntosolveit.com/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T02:00:31Z",
-      "summary": "I made this app to appreciate the tree of life."
-    },
-    {
-      "id": "4424a4096b9e",
-      "title": "seeitfail – mutation testing where you choose what breaks",
-      "url": "https://github.com/Marshal-GG/seeitfail",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:58:21Z",
-      "summary": "Show HN launch with 2 points on Hacker News."
-    },
-    {
-      "id": "e6bb49006559",
-      "title": "ELFoscope – Zero-dependency C11 ELF64 inspector, security auditor",
-      "url": "https://github.com/DjibyDiop/ELFoscope",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:54:22Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "01b1de52be96",
-      "title": "The Daily Room",
-      "url": "https://thedailyroom.io/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:47:46Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "34718cc44895",
-      "title": "A Daily Bible Study Planner for the Faithful",
-      "url": "https://befaithfultoday.com/bible-study-planner",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:28:51Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "64e17b5adece",
-      "title": "liyupi/awesome-vibe-coding-websites",
-      "url": "https://github.com/liyupi/awesome-vibe-coding-websites",
-      "source": "GitHub UI",
-      "tag": "★ 547",
-      "date": "2026-12-21T01:07:51Z",
-      "summary": "Vibe coding website templates: 780+ original websites and 1690+ live demos built by 16 AI models (GPT, MiniMax, GLM, Gemini, Claude, Kimi..."
-    },
-    {
-      "id": "f1073910d3ca",
-      "title": "Type any word, see its share of Hacker News titles since 2012",
-      "url": "https://joaotome.com/data-stories/hacker-news-2026/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:05:42Z",
-      "summary": "Show HN launch with 2 points on Hacker News."
-    },
-    {
-      "id": "a92e55e998e9",
-      "title": "Garmin Wireless Music Sync (a.k.a. 'MinAmp)",
-      "url": "https://github.com/jdechko/gwms",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T01:03:00Z",
-      "summary": "Garmin Wireless Music Sync (aka ‘MinAmp) is something I created to address a gap in my computing setup. I’m an Apple Music subscriber, an..."
-    },
-    {
-      "id": "e7d87198a0e7",
-      "title": "Pqaudit – Zero-dependency post-quantum readiness auditor (code and TLS)",
-      "url": "https://github.com/techwithshadab/pqaudit",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:56:27Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "043f8478faec",
-      "title": "I built an HTML tool that decodes HN comment history",
-      "url": "https://abixb.github.io/hindsight/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:43:56Z",
-      "summary": "Hello HN, This place has been a blessing and a proving ground for my intellect (on most days) for the past ~9 years now, and I've been lu..."
-    },
-    {
-      "id": "1d3882163dc0",
-      "title": "A low-cost Frame.io replacement, pay-by-use (and the Future of SaaS)",
-      "url": "https://news.ycombinator.com/item?id=50983673",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:43:00Z",
-      "summary": "Hello Hacker News, I wanted to share my theory on the future of SaaS and share a project I've been working on for the last year. It is a..."
-    },
-    {
-      "id": "64adb2747c32",
-      "title": "ifer47/markeron",
-      "url": "https://github.com/ifer47/markeron",
-      "source": "GitHub UI",
-      "tag": "★ 1,288",
-      "date": "2026-12-21T00:42:40Z",
-      "summary": "Lightweight (~1.5 MB) open-source screen annotation with click-through mode and keyboard-first shortcuts. For demos, teaching, meetings &..."
-    },
-    {
-      "id": "55f76783ae14",
-      "title": "AyaanZaveri/navigator",
-      "url": "https://github.com/AyaanZaveri/navigator",
-      "source": "GitHub UI",
-      "tag": "★ 303",
-      "date": "2026-12-21T00:35:19Z",
-      "summary": "A fairly polished Jellyfin, Stremio and Nuvio client for web, desktop, iOS and Android, with an assistant built in."
-    },
-    {
-      "id": "93d62f2404a5",
-      "title": "Interactive Explainer for Metric Similarity Analysis",
-      "url": "https://arkaung.github.io/interactive-msa/",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:26:18Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "ec19a906fc4a",
-      "title": "Agent Skill for Brazil's Alphanumeric CNPJ",
-      "url": "https://github.com/smokeeaasd/cnpj-skill",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:26:06Z",
-      "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "08d3eeef0f1f",
-      "title": "Making OpenAI's Skydive Work on Linux",
-      "url": "https://github.com/nakasyou/skydive-niri-and-not-niri",
-      "source": "Show HN",
-      "tag": "Launch",
-      "date": "2026-12-21T00:25:44Z",
-      "summary": "Show HN launch with 3 points on Hacker News."
-    },
-    {
-      "id": "566aee2261fd",
-      "title": "baptisteArno/typebot.io",
-      "url": "https://github.com/baptisteArno/typebot.io",
-      "source": "GitHub UI",
-      "tag": "★ 10,772",
-      "date": "2026-12-21T00:14:43Z",
-      "summary": "💬 Typebot is a powerful chatbot builder that you can self-host."
-    },
-    {
-      "id": "2435637f80cd",
-      "title": "OWASP/Nest",
-      "url": "https://github.com/OWASP/Nest",
-      "source": "GitHub UI",
-      "tag": "★ 513",
-      "date": "2026-12-20T21:23:10Z",
-      "summary": "Your gateway to OWASP. Discover, engage, and help shape the future!"
-    },
-    {
-      "id": "b50407a5252f",
-      "title": "ideaplexa/voicetypr",
-      "url": "https://github.com/ideaplexa/voicetypr",
-      "source": "GitHub UI",
-      "tag": "★ 746",
-      "date": "2026-12-20T15:10:17Z",
-      "summary": "Voicetypr - AI powered offline voice to text dictation tool for busy founders, vibe coders, AI power users on macos, windows. Alternative..."
-    },
-    {
-      "id": "7010fba66103",
-      "title": "LibreChat-AI/docs",
-      "url": "https://github.com/LibreChat-AI/docs",
-      "source": "GitHub UI",
-      "tag": "★ 710",
-      "date": "2026-12-20T14:21:00Z",
-      "summary": "Official documentation, blog, and changelog for LibreChat. Built with Next.js and Fumadocs. Live at librechat.ai"
-    },
-    {
-      "id": "208c0834682b",
-      "title": "ariakit/ariakit",
-      "url": "https://github.com/ariakit/ariakit",
-      "source": "GitHub UI",
-      "tag": "★ 8,694",
-      "date": "2026-12-20T12:00:21Z",
-      "summary": "Toolkit with accessible components, styles, and examples for your next web app"
-    },
-    {
-      "id": "a70539d6d2ed",
-      "title": "Tarry",
-      "url": "https://www.producthunt.com/products/tarry",
+      "id": "88926dc25ceb",
+      "title": "WhatsUp",
+      "url": "https://www.producthunt.com/products/whatsup",
       "source": "Product Hunt",
       "tag": "Launch",
-      "date": "2026-12-20T06:19:19Z",
-      "summary": "A personal assistant that runs the AI on your own PC Discussion | Link"
+      "date": "2026-12-20T20:03:32Z",
+      "summary": "Find the AI agent making your Mac run hot Discussion | Link"
     },
     {
-      "id": "1836516abbfc",
-      "title": "wickenico/WailBrew",
-      "url": "https://github.com/wickenico/WailBrew",
+      "id": "b47bdf594699",
+      "title": "Lomra",
+      "url": "https://www.producthunt.com/products/lomra",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-20T19:49:21Z",
+      "summary": "Local-first AI canvas for image, video, and 3D workflows Discussion | Link"
+    },
+    {
+      "id": "787ebb367b73",
+      "title": "Raycast Agents",
+      "url": "https://www.producthunt.com/products/raycast",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-20T18:44:55Z",
+      "summary": "Run Claude Code and Codex in one Mac app Discussion | Link"
+    },
+    {
+      "id": "56807b0e0ec3",
+      "title": "Descript Expand Frame & Erase",
+      "url": "https://www.producthunt.com/products/descript",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-20T17:57:35Z",
+      "summary": "Reframe videos and remove objects without a reshoot Discussion | Link"
+    },
+    {
+      "id": "8ab2f4f3a2e8",
+      "title": "SEO MCP by Screpy",
+      "url": "https://www.producthunt.com/products/screpy",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-20T14:19:48Z",
+      "summary": "Talk to your SEO data in ChatGPT, Claude, Cursor, and Codex Discussion | Link"
+    },
+    {
+      "id": "3b90aba9accf",
+      "title": "PostHog/posthog.com",
+      "url": "https://github.com/PostHog/posthog.com",
       "source": "GitHub UI",
-      "tag": "★ 2,882",
-      "date": "2026-12-19T15:32:52Z",
-      "summary": "A modern, native Homebrew GUI for macOS to install, update and manage packages, casks and services. An open-source Cakebrew alternative."
+      "tag": "★ 1,209",
+      "date": "2026-12-20T11:56:22Z",
+      "summary": "Official docs, website, and handbook for PostHog."
     },
     {
-      "id": "5092c5121083",
-      "title": "weapp-tailwindcss/weapp-tailwindcss",
-      "url": "https://github.com/weapp-tailwindcss/weapp-tailwindcss",
-      "source": "GitHub UI",
-      "tag": "★ 1,866",
-      "date": "2026-12-19T05:53:26Z",
-      "summary": "Bring Tailwind CSS to every platform! 把 Tailwind CSS 的原子化开发体验带到全端！"
+      "id": "2e0eb3e62386",
+      "title": "Year of Travel",
+      "url": "https://www.producthunt.com/products/year-of-travel",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-20T02:30:17Z",
+      "summary": "Your year of travel, drawn on a globe Discussion | Link"
     },
     {
-      "id": "808c381ee397",
-      "title": "Visual Regression Without Repo Bloat: WCAG Contrast Assertions + Playwright Artifacts",
-      "url": "https://dev.to/prashmaybe/visual-regression-without-repo-bloat-wcag-contrast-assertions-playwright-artifacts-20bi",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-19T05:21:11Z",
-      "summary": "Most visual regression setups fail for the same reason: they treat git as an object store. You wire..."
-    },
-    {
-      "id": "cfb158bb3299",
-      "title": "Why We Traded Sass darken() for Runtime color-mix() and var(--boodoo-*)",
-      "url": "https://dev.to/prashmaybe/why-we-traded-sass-darken-for-runtime-color-mix-and-var-boodoo--4h6a",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-19T05:21:08Z",
-      "summary": "The Problem: Compile-Time Colors Lock You In Traditional CSS frameworks bake their palette..."
-    },
-    {
-      "id": "4a4f23337413",
-      "title": "Orthographic 1:1 Scale Rendering Across 269 3D Objects and 84 Equal-Area Lambert Countries in Browser JS",
-      "url": "https://dev.to/yang_rocky_2ac2041abd9a8c/orthographic-11-scale-rendering-across-269-3d-objects-and-84-equal-area-lambert-countries-in-3jgo",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-19T03:38:08Z",
-      "summary": "Comparing a blue whale, a Saturn V rocket, and France side-by-side sounds straightforward until..."
-    },
-    {
-      "id": "064f3bb26b58",
-      "title": "How to Build a Clean, Print-Ready PDF Invoice Offline in Pure HTML & CSS (No SaaS, No Watermarks)",
-      "url": "https://dev.to/fastshiplab/how-to-build-a-clean-print-ready-pdf-invoice-offline-in-pure-html-css-no-saas-no-watermarks-54l",
-      "source": "DEV.to",
-      "tag": "#webdev",
-      "date": "2026-12-19T03:36:19Z",
-      "summary": "Most freelancers only send 2 to 15 invoices a month. Yet almost every \"free online invoice generator\"..."
-    },
-    {
-      "id": "087d958b1112",
-      "title": "19/12 - Intermediate CSS - CSS Functions (1)",
-      "url": "https://dev.to/learner666/1912-intermediate-css-css-functions-1-24od",
-      "source": "DEV.to",
-      "tag": "#html",
-      "date": "2026-12-19T03:36:10Z",
-      "summary": "19/12 TOP - Intermediate HTML and CSS: 40%. Intermediate CSS Concepts - CSS Functions (1) Almost..."
-    },
-    {
-      "id": "054e2c5cb109",
-      "title": "recoloring svg avatar parts with css variables in the browser",
-      "url": "https://dev.to/squarefacegen/recoloring-svg-avatar-parts-with-css-variables-in-the-browser-5hmf",
-      "source": "DEV.to",
-      "tag": "#svg",
-      "date": "2026-12-19T03:32:07Z",
-      "summary": "The idea If you build a small avatar editor, the simplest way to offer recoloring is to..."
-    },
-    {
-      "id": "82c1093138dd",
-      "title": "Test where a responsive crop puts the subject",
-      "url": "https://dev.to/james_rafalko/test-where-a-responsive-crop-puts-the-subject-leh",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-19T01:19:33Z",
-      "summary": "AI disclosure: This article and its cover were generated with AI for Upklik. A website card can keep..."
-    },
-    {
-      "id": "2e3d8ccf7b14",
-      "title": "You Thought You Mastered CSS… Then You Opened a Modern Stylesheet",
-      "url": "https://dev.to/fscss/you-thought-you-mastered-css-then-you-opened-a-modern-stylesheet-5fam",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-18T23:27:36Z",
-      "summary": "You learned CSS properly maybe one or two years ago. Flexbox felt solid. Grid finally made sense...."
-    },
-    {
-      "id": "bdea570c004b",
-      "title": "Why iPhone Safari zooms in when you tap an input (and the 16px fix that keeps your layout)",
-      "url": "https://dev.to/usman_farooqi_f3ef266029b/why-iphone-safari-zooms-in-when-you-tap-an-input-and-the-16px-fix-that-keeps-your-layout-4e39",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-18T21:46:43Z",
-      "summary": "A user of my downloader site sent a short complaint: \"When I paste a link the whole screen zooms in,..."
-    },
-    {
-      "id": "aa588afca4fb",
-      "title": "Why Flagship WebGL & .io Games Block Third-Party Iframes (COOP/COEP, CSP frame-ancestors & Asymmetric Bento CSS)",
-      "url": "https://dev.to/_1632d47f08cb745f873df/why-flagship-webgl-io-games-block-third-party-iframes-coopcoep-csp-frame-ancestors--362g",
-      "source": "DEV.to",
-      "tag": "#webdev",
-      "date": "2026-12-18T21:35:30Z",
-      "summary": "If you have ever inspected the network response of a modern Three.js, Godot 4, or competitive .io..."
-    },
-    {
-      "id": "ee0b85787717",
-      "title": "3D carousel in CSS: a rotating ring of cards with perspective",
-      "url": "https://dev.to/sandeep_virk_31621a43cb7c/3d-carousel-in-css-a-rotating-ring-of-cards-with-perspective-4id5",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-18T17:06:58Z",
-      "summary": "Originally published on capturemotion.dev. A 3D carousel places cards around a circle in space and..."
-    },
-    {
-      "id": "7f94812588aa",
-      "title": "Your CSS Says Vazirmatn. What Did the Browser Render?",
-      "url": "https://dev.to/nima000006/your-css-says-vazirmatn-what-did-the-browser-render-263c",
-      "source": "DEV.to",
-      "tag": "#css",
-      "date": "2026-12-18T17:05:15Z",
-      "summary": "AI assisted with the English draft and verification of the example. A Persian label can keep the..."
-    },
-    {
-      "id": "cacc65c2d1fe",
-      "title": "WCAG 2.2 AA & EAA Accessibility Checklist for Tailwind CSS Developers",
-      "url": "https://dev.to/alexcruci/wcag-22-aa-eaa-accessibility-checklist-for-tailwind-css-developers-4kc9",
-      "source": "DEV.to",
-      "tag": "#webdev",
-      "date": "2026-12-18T16:20:11Z",
-      "summary": "With the European Accessibility Act (EAA) in active enforcement alongside US ADA requirements,..."
-    },
-    {
-      "id": "285bda0bf914",
-      "title": "Design tokens in Tailwind CSS v4: three layers, dark mode",
-      "url": "https://dev.to/asjadanwar/design-tokens-in-tailwind-css-v4-three-layers-dark-mode-4kpb",
-      "source": "DEV.to",
-      "tag": "#tailwindcss",
-      "date": "2026-12-18T15:33:47Z",
-      "summary": "I owned the front end of Indexed, an AI news reader with a card feed filtered by reader intent. It..."
+      "id": "51955a69b5a3",
+      "title": "Gemini Helium",
+      "url": "https://www.producthunt.com/products/google",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-18T16:08:47Z",
+      "summary": "Faster AI for everyday tasks and parallel agents Discussion | Link"
     },
     {
       "id": "7d7cc59f8f7f",
@@ -399,40 +462,31 @@
       "summary": "Turning a studio website into a single WebGL world, where every page is a place you travel to."
     },
     {
-      "id": "220398d1ee39",
-      "title": "Why my penguins multiply their lean by their direction",
-      "url": "https://dev.to/frantisek_gejdos_052e39f7/why-my-penguins-multiply-their-lean-by-their-direction-2g0k",
-      "source": "DEV.to",
-      "tag": "#javascript",
-      "date": "2026-12-18T14:00:00Z",
-      "summary": "There is a small trap in mirroring an element with CSS and then tilting it, and my penguins walk..."
+      "id": "d32deb95bffb",
+      "title": "VladSez/easy-invoice-pdf",
+      "url": "https://github.com/VladSez/easy-invoice-pdf",
+      "source": "GitHub UI",
+      "tag": "★ 1,142",
+      "date": "2026-12-18T07:37:39Z",
+      "summary": "Free, open-source invoice generator that runs entirely in your browser. No account, no server: fill in the form and download a PDF invoic..."
     },
     {
-      "id": "49d436d47d58",
-      "title": "Rocky",
-      "url": "https://www.producthunt.com/products/rocky-2",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-18T07:54:06Z",
-      "summary": "AI Code Review With Your Own Models & Cloud Discussion | Link"
+      "id": "3313ee89efaf",
+      "title": "Singtaa/OneJS",
+      "url": "https://github.com/Singtaa/OneJS",
+      "source": "GitHub UI",
+      "tag": "★ 366",
+      "date": "2026-12-18T07:24:34Z",
+      "summary": "Your web skills, now in Unity."
     },
     {
-      "id": "3b0c7a7f88b7",
-      "title": "Hue",
-      "url": "https://www.producthunt.com/products/hue-5",
+      "id": "5ccf2b827970",
+      "title": "Elyx",
+      "url": "https://www.producthunt.com/products/elyx-2",
       "source": "Product Hunt",
       "tag": "Launch",
-      "date": "2026-12-17T20:33:13Z",
-      "summary": "Test your AI agent in simulated Gmail, Slack and more Discussion | Link"
-    },
-    {
-      "id": "317d1ca49a47",
-      "title": "FolderKlick",
-      "url": "https://www.producthunt.com/products/folderklick",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-17T20:06:11Z",
-      "summary": "Click a Finder window and your save dialog jumps there Discussion | Link"
+      "date": "2026-12-17T19:05:13Z",
+      "summary": "Design in your repo, by hand or with any AI agent Discussion | Link"
     },
     {
       "id": "5f62dad6e93c",
@@ -453,15 +507,6 @@
       "summary": "Our picks from the newest Discover entries, from text selections that catch fire to a design system for AI products."
     },
     {
-      "id": "e14e968ddd42",
-      "title": "kcsujeet/ilamy-calendar",
-      "url": "https://github.com/kcsujeet/ilamy-calendar",
-      "source": "GitHub UI",
-      "tag": "★ 357",
-      "date": "2026-12-17T11:15:05Z",
-      "summary": "A modern, open-source Full Calendar alternative for React. Month, week, day, and year views with drag-and-drop, horizontal and vertical r..."
-    },
-    {
       "id": "79e9f19661a0",
       "title": "The Accessibility Debt Of Vibe Coding",
       "url": "https://smashingmagazine.com/2026/12/accessibility-debt-vibe-coding/",
@@ -471,13 +516,13 @@
       "summary": "As vibe coding speeds up development, accessibility debt can quickly pile up. Learn why AI tools reproduce inaccessible design patterns,..."
     },
     {
-      "id": "73b51bab11b0",
-      "title": "Remixable Scrollytelling With Animation Timelines",
-      "url": "https://css-tricks.com/scrollytelling-css-animation-timelines/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-16T15:12:41Z",
-      "summary": "A choose-your-own story that's as personal — or technical — as you want. Remixable Scrollytelling With Animation Timelines originally han..."
+      "id": "742d162cdd23",
+      "title": "Lake Browser",
+      "url": "https://www.producthunt.com/products/lake-browser",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-12-17T05:21:22Z",
+      "summary": "Private iPhone browser where your data + AI stays on device Discussion | Link"
     },
     {
       "id": "95077e0021ea",
@@ -489,13 +534,13 @@
       "summary": "How Little Kingdom Chess was built with Three.js and WebGPU, from toon outlines and trampled grass to animated captures and a chess AI."
     },
     {
-      "id": "beffa1ecb362",
-      "title": "Upwind",
-      "url": "https://www.producthunt.com/products/upwind",
+      "id": "b5ebbc14c8e5",
+      "title": "OpenWaka",
+      "url": "https://www.producthunt.com/products/openwaka",
       "source": "Product Hunt",
       "tag": "Launch",
-      "date": "2026-12-16T07:25:39Z",
-      "summary": "Open-source Next.js runtime for Cloudflare Workers Discussion | Link"
+      "date": "2026-12-16T07:33:33Z",
+      "summary": "An open-source AI employee for your whole team Discussion | Link"
     },
     {
       "id": "5ccad9d6bf13",
@@ -507,22 +552,13 @@
       "summary": "A synth, a GSAP timeline editor and a case CMS, built with AI to tune every detail of the Orchestrated portfolio."
     },
     {
-      "id": "a64b23d0a8b2",
-      "title": "frame-sizing",
-      "url": "https://css-tricks.com/almanac/properties/f/frame-sizing/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-15T14:50:05Z",
-      "summary": "The frame-sizing CSS property makes the horizontal or vertical size of an frame-sizing originally handwritten and published with love on..."
-    },
-    {
-      "id": "50f4d2b6f70e",
-      "title": "Awake",
-      "url": "https://www.producthunt.com/products/awake-6",
+      "id": "0f297414d49e",
+      "title": "Boski",
+      "url": "https://www.producthunt.com/products/boski",
       "source": "Product Hunt",
       "tag": "Launch",
-      "date": "2026-12-15T13:07:48Z",
-      "summary": "Keep your Mac awake when you need it Discussion | Link"
+      "date": "2026-12-15T14:00:11Z",
+      "summary": "Text a shopper that buys, tracks and handles your returns Discussion | Link"
     },
     {
       "id": "57ec1dc4f00e",
@@ -534,33 +570,6 @@
       "summary": "A mobile app can behave differently depending on the device, OS version, or network conditions. Here are the most common mobile app debug..."
     },
     {
-      "id": "f96b5ca0fca2",
-      "title": "NotchOne",
-      "url": "https://www.producthunt.com/products/notchone",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-15T09:01:00Z",
-      "summary": "Your Mac's notch, for coding agents and everyday tools Discussion | Link"
-    },
-    {
-      "id": "4b4f0d081c28",
-      "title": "Fish Audio Realtime1-Mini",
-      "url": "https://www.producthunt.com/products/fish-speech",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-14T17:04:11Z",
-      "summary": "Open-weight full-duplex voice agent with 77 ms latency Discussion | Link"
-    },
-    {
-      "id": "23674ae9f37a",
-      "title": "Clarifying random() Cache",
-      "url": "https://css-tricks.com/css-random-cache/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-14T14:48:55Z",
-      "summary": "\"Cache\" is a loaded dev term and we have to put on a different mental hat to unpack what it means in the context of randomly-returned val..."
-    },
-    {
       "id": "58433ffe1094",
       "title": "If You Speak Design: Adam Perlis on Building Alone, Listening First and the Designer’s Advantage",
       "url": "https://tympanus.net/codrops/2026/12/14/adam-perlis-if-you-speak-design/",
@@ -568,15 +577,6 @@
       "tag": "UI & Motion",
       "date": "2026-12-14T14:14:54Z",
       "summary": "Academy UX founder Adam Perlis on why designers are best placed to build now, design systems before screens, and listening first."
-    },
-    {
-      "id": "0ff55ecf7f1f",
-      "title": "Helmo",
-      "url": "https://www.producthunt.com/products/helmo",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-14T09:28:13Z",
-      "summary": "Your coding agents, in the MacBook notch Discussion | Link"
     },
     {
       "id": "df554f21df6c",
@@ -588,40 +588,13 @@
       "summary": "Giving coding agents a way to check their own UI work, with Storybook stories, Chromatic checks and the Chromatic MCP."
     },
     {
-      "id": "981c8fabf21b",
-      "title": "asdfghj1237890/mini-macau",
-      "url": "https://github.com/asdfghj1237890/mini-macau",
+      "id": "c7f3207d5182",
+      "title": "dlarroder/dalelarroder",
+      "url": "https://github.com/dlarroder/dalelarroder",
       "source": "GitHub UI",
-      "tag": "★ 645",
-      "date": "2026-12-13T15:07:51Z",
-      "summary": "Trilingual 3D visualization of Macau's public transit and aviation — LRT, buses, ferries, and MFM airport flights with schedule-driven si..."
-    },
-    {
-      "id": "5f9692dfc83d",
-      "title": "Perch",
-      "url": "https://www.producthunt.com/products/perch-15",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-13T09:17:06Z",
-      "summary": "Your AI coding agents, in the Mac notch Discussion | Link"
-    },
-    {
-      "id": "6f4748e793cd",
-      "title": "Boop Diary",
-      "url": "https://www.producthunt.com/products/boop-diary",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-11T14:54:29Z",
-      "summary": "A doodle diary that draws your days for you Discussion | Link"
-    },
-    {
-      "id": "0892b1167f8a",
-      "title": "Styling <audio> and <video> with CSS",
-      "url": "https://css-tricks.com/styling-audio-video-css/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-11T14:41:32Z",
-      "summary": "We style our images with CSS, obviously. But what about styling videos? Or audio? Declan Chidlow dives into the tricky terrain that is st..."
+      "tag": "★ 444",
+      "date": "2026-12-14T00:52:54Z",
+      "summary": "⚡️ My website built with Next.js, TypeScript, Tailwind, MDX"
     },
     {
       "id": "d723827d27a2",
@@ -642,15 +615,6 @@
       "summary": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorp..."
     },
     {
-      "id": "38730f84b828",
-      "title": "::highlight()",
-      "url": "https://css-tricks.com/almanac/pseudo-selectors/h/highlight/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-10T15:11:28Z",
-      "summary": "The ::highlight() pseudo-element applies custom highlighting styles to specific text or text fragments on the page. ::highlight() origina..."
-    },
-    {
       "id": "2199bdc1abfb",
       "title": "Less Noise, More Good Stuff: Introducing Codrops Discover",
       "url": "https://tympanus.net/codrops/2026/12/10/introducing-discover/",
@@ -658,33 +622,6 @@
       "tag": "UI & Motion",
       "date": "2026-12-10T12:00:48Z",
       "summary": "Meet Discover, a new place on Codrops to find the tools, products and resources worth knowing about on the creative web."
-    },
-    {
-      "id": "8b7af72826e7",
-      "title": "Morgen MCP",
-      "url": "https://www.producthunt.com/products/morgen",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-10T09:50:29Z",
-      "summary": "Plan your day by asking Claude or ChatGPT Discussion | Link"
-    },
-    {
-      "id": "bcdd388fb465",
-      "title": "Sites for Waking, Worlds for Dreaming: Daiki Fujita Portfolio 2026",
-      "url": "https://tympanus.net/codrops/2026/12/09/daiki-fujita-portfolio-2026/",
-      "source": "Codrops",
-      "tag": "UI & Motion",
-      "date": "2026-12-09T16:20:01Z",
-      "summary": "A portfolio you can read two ways: in Awake mode, a single memory shard guides you through the work; in Dream mode, you make your way thr..."
-    },
-    {
-      "id": "9d4bd955b8a2",
-      "title": "7 CSS Features I Use For Writing Concise Code",
-      "url": "https://css-tricks.com/7-css-features-for-concise-code/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-09T15:05:36Z",
-      "summary": "A few modern CSS rules — or at least modern ways of using existing ones — I have found that make my CSS cleaner and more concise in 2026..."
     },
     {
       "id": "78d2358205af",
@@ -696,15 +633,6 @@
       "summary": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems..."
     },
     {
-      "id": "44616c7d6e57",
-      "title": "What’s !important Newsletter #23",
-      "url": "https://css-tricks.com/newsletter/whats-important-23/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-08T14:45:43Z",
-      "summary": "Here’s Kevin Powell saying something positive about vibe coding as a pathway to learning how to code, which is nice given how divisive AI..."
-    },
-    {
       "id": "3dcc7762e6d3",
       "title": "How To Make Your Design System Documentation AI-Ready",
       "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
@@ -714,67 +642,22 @@
       "summary": "What happens when AI agents read your design system documentation? Drawing on around 1,000 agent runs, Luke Murphy shows what agents do w..."
     },
     {
-      "id": "38fe7d711753",
-      "title": "Let’s Create random() CSS Shapes",
-      "url": "https://css-tricks.com/random-css-shapes/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-07T15:08:32Z",
-      "summary": "In case you missed it, we got a new random() ! Follow along to master this new CSS feature while creating cool shapes! Let’s Create rando..."
-    },
-    {
-      "id": "a4c5d5c11b34",
-      "title": "ZizkaDB",
-      "url": "https://www.producthunt.com/products/zizka-ai",
+      "id": "bdf0abe3bf84",
+      "title": "Take Take Take",
+      "url": "https://www.producthunt.com/products/take-take-take",
       "source": "Product Hunt",
       "tag": "Launch",
-      "date": "2026-12-07T14:09:32Z",
-      "summary": "Open-source compliance database for AI agents Discussion | Link"
+      "date": "2026-12-07T13:24:00Z",
+      "summary": "Play chess, improve your game, and share your journey Discussion | Link"
     },
     {
-      "id": "1673281d0d26",
-      "title": "Strings in text-overflow: A Win for Truncated Text!",
-      "url": "https://css-tricks.com/css-text-overflow-strings/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-04T14:58:11Z",
-      "summary": "What does text-overflow: do, exactly? Well, text-overflow: ellipsis adds an ellipsis (…) to the end of the line box, replacing however ma..."
-    },
-    {
-      "id": "b0fccc8411df",
-      "title": "translate3d()",
-      "url": "https://css-tricks.com/almanac/functions/t/translate3d/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-03T16:26:16Z",
-      "summary": "The translate3d() transform function moves an element in a three-dimensional space along the x, y, and z axes. translate3d() originally h..."
-    },
-    {
-      "id": "eb6b570efb4f",
-      "title": "Expanded Font Fallbacks",
-      "url": "https://css-tricks.com/expanded-font-fallbacks/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-02T15:03:43Z",
-      "summary": "I’m replacing the heading font in a project with a new variable file. Easy enough to register the new font with @font-face right? @font-f..."
-    },
-    {
-      "id": "8d109646ef77",
-      "title": "alpha()",
-      "url": "https://css-tricks.com/almanac/functions/a/alpha/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-12-01T17:39:54Z",
-      "summary": "The CSS alpha() function takes a relative color and adds transparency to it. alpha() originally handwritten and published with love on CS..."
-    },
-    {
-      "id": "78a016fe43c5",
-      "title": "Rebound Mixtape",
-      "url": "https://www.producthunt.com/products/rebound-mixtape",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-12-01T12:49:47Z",
-      "summary": "Make a mixtape for someone, or for the whole world Discussion | Link"
+      "id": "71ad320f90df",
+      "title": "getrailsui/railsui",
+      "url": "https://github.com/getrailsui/railsui",
+      "source": "GitHub UI",
+      "tag": "★ 620",
+      "date": "2026-12-06T08:55:28Z",
+      "summary": "Professionally designed templates and components for Ruby on Rails."
     },
     {
       "id": "ef75d96edeaf",
@@ -786,15 +669,6 @@
       "summary": "A practical cross-browser testing checklist covers what to test, how to automate those checks, and what teams have learned from running t..."
     },
     {
-      "id": "616bfdb85f23",
-      "title": "CSS timeline-scope: One Scroll, Multiple Carousels",
-      "url": "https://css-tricks.com/css-timeline-scope-multiple-carousels/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-11-30T14:51:09Z",
-      "summary": "When an element tracks a timeline, like a scroll timeline or view timeline, that timeline can drive an animation in any of the parent ele..."
-    },
-    {
       "id": "195b686c3748",
       "title": "A Little Magic In December’s Hustle (2026 Wallpapers Edition)",
       "url": "https://smashingmagazine.com/2026/11/desktop-wallpaper-calendars-december-2026/",
@@ -804,22 +678,13 @@
       "summary": "With December just around the corner, how about some new desktop wallpapers to welcome the last month of the year — and the holiday seaso..."
     },
     {
-      "id": "0aefb78cd114",
-      "title": "Using light-dark() without getting caught out",
-      "url": "https://css-tricks.com/using-light-dark-without-getting-caught-out/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-11-27T16:01:31Z",
-      "summary": "I honestly hadn't thought about \"getting caught\" by light-dark() — particularly when leaning heavily on it for this site — but Martin Und..."
-    },
-    {
-      "id": "f0e1fa222c83",
-      "title": "RSS Club: Preview Art-Directed Scrollytelling Article",
-      "url": "https://css-tricks.com/rss-club-preview-art-directed-scrollytelling-article/",
-      "source": "CSS-Tricks",
-      "tag": "CSS",
-      "date": "2026-11-25T15:32:42Z",
-      "summary": "Hey folks! I’m just so dang excited about this little project I’m working on with long-time author Lee Meyer that I had to share it with..."
+      "id": "5384cb19306b",
+      "title": "Pitch MCP",
+      "url": "https://www.producthunt.com/products/pitch",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-11-20T12:07:42Z",
+      "summary": "Pull context from your tools and generate on-brand decks Discussion | Link"
     },
     {
       "id": "f5c061361b17",
@@ -849,15 +714,6 @@
       "summary": "An AI feature can save users time on a task, only for them to spend it checking the results. This practical audit helps product teams dec..."
     },
     {
-      "id": "79f5dc068d78",
-      "title": "Codetik",
-      "url": "https://www.producthunt.com/products/codetik",
-      "source": "Product Hunt",
-      "tag": "Launch",
-      "date": "2026-11-06T16:50:11Z",
-      "summary": "Small apps for big ideas Discussion | Link"
-    },
-    {
       "id": "a831c8ae3550",
       "title": "A New Community For In-House UX People",
       "url": "https://smashingmagazine.com/2026/11/ux-insiders-community-in-house-ux-people/",
@@ -874,6 +730,15 @@
       "tag": "Design & UX",
       "date": "2026-11-05T13:00:00Z",
       "summary": "As LLM chat patterns become more widespread, making them accessible is essential to ensuring everyone can access the information, tools,..."
+    },
+    {
+      "id": "7d784ed8cba0",
+      "title": "CodeRabbit Secure",
+      "url": "https://www.producthunt.com/products/coderabbit",
+      "source": "Product Hunt",
+      "tag": "Launch",
+      "date": "2026-11-03T17:12:56Z",
+      "summary": "Agentic security to fix hidden risks in your code Discussion | Link"
     },
     {
       "id": "7d1a4416a39f",
