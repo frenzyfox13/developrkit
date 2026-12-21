@@ -28,6 +28,7 @@ import {
   ArrowRight,
   Layers,
   Terminal,
+  Link2,
 } from 'lucide-react';
 import ViewModeToggle from '../components/ViewModeToggle.jsx';
 import {
@@ -110,7 +111,42 @@ export default function FullThemesGallery({
     }
   }, [initialSearchSeed]);
   const [copiedId, setCopiedId] = useState('');
-  const [inspectedTheme, setInspectedTheme] = useState(null);
+  const [inspectedTheme, setInspectedTheme] = useState(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get('theme');
+      return param ? STARTER_THEMES.find((t) => t.id === param) || null : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Sync inspected theme to URL (?tab=themes&theme=<id>) for direct X sharing
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (inspectedTheme) {
+        url.searchParams.set('tab', 'themes');
+        url.searchParams.set('theme', inspectedTheme.id);
+      } else {
+        url.searchParams.delete('theme');
+      }
+      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+    } catch {
+      // Ignore history restrictions
+    }
+  }, [inspectedTheme]);
+
+  const handleCopyThemeLink = async (theme) => {
+    const shareUrl = `${window.location.origin}/?tab=themes&theme=${encodeURIComponent(theme.id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedId(`${theme.id}-link`);
+      if (onShowToast) onShowToast(`Copied direct link to ${theme.name}!`);
+      setTimeout(() => setCopiedId(''), 1400);
+    } catch {
+      if (onShowToast) onShowToast('Clipboard unavailable.');
+    }
+  };
   const [modalDocTab, setModalDocTab] = useState('overview'); // 'overview' | 'tokens' | 'design' | 'skill' | 'css-ai'
   const [showCustomizer, setShowCustomizer] = useState(false);
   const [customColors, setCustomColors] = useState(null);
@@ -808,6 +844,20 @@ export default function FullThemesGallery({
                 </div>
 
                 <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => handleCopyThemeLink(inspectedTheme)}
+                    className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200 dark:hover:bg-zinc-900"
+                    title="Copy direct share link"
+                  >
+                    {copiedId === `${inspectedTheme.id}-link` ? (
+                      <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                    ) : (
+                      <Link2 className="h-3.5 w-3.5 shrink-0" />
+                    )}
+                    <span>{copiedId === `${inspectedTheme.id}-link` ? 'Copied' : 'Link'}</span>
+                  </button>
+
                   <button
                     type="button"
                     onClick={() => setShowCustomizer((open) => !open)}

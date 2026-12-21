@@ -4,6 +4,58 @@ Record every completed change here in reverse chronological order (newest entrie
 
 ---
 
+## [2026-12-21]
+### Added — `HolidayStatusPill` Festive AI Status Companion (`25` Lab / `55` Registry Items)
+- Added [HolidayStatusPill.jsx](file:///d:/projects/developrkit/src/components/lab/HolidayStatusPill.jsx) (inline SVG Santa, Reindeer & Tree companions with `idle | thinking | writing | searching | done` states, zero dependencies, adaptive light/dark).
+- Registered as item #1 inside [labComponents.js](file:///d:/projects/developrkit/src/data/labComponents.js), [InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx), and [build_registry.mjs](file:///d:/projects/developrkit/scripts/build_registry.mjs) (`55` shadcn registry items in `public/r/`), and updated [FeaturedStrip.jsx](file:///d:/projects/developrkit/src/components/FeaturedStrip.jsx) to `25 live`.
+- Verified `npm run build` (`2305` modules, `17.68s`, exit code `0`). *Not pushed to Git yet.*
+
+### Fixed — Mobile AI Skills List Actions & Navbar Right-Edge Fit
+- Stacked `Kit`, `Copy`, and new **Link** share buttons cleanly beneath skill name & summary on mobile (`<640px`) in [AgentSkillsGallery.jsx](file:///d:/projects/developrkit/src/galleries/AgentSkillsGallery.jsx) list view so long slugs never collide, and added a compact `Link2` share button on grid cards too.
+- Compacted mobile Search and Sponsor buttons to crisp icon triggers on `<640px` in [Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx) so Logo, Search, Kit, Theme toggle, and Sponsor all fit cleanly with zero clipping.
+- Verified `npm run build` (`2303` modules, `8.49s`, exit code `0`). *Not pushed to Git yet.*
+
+### Added — 4 High-Signal AI Skills from `github.com/topics/ai-skills` (`23` Total)
+- Added `karpathy-minimal-coding`, `superpowers-tdd-workflow`, `typescript-modular-patterns`, and `skill-authoring-spec` plus 3 verified hub links (`github.com/topics/ai-skills`, `mattpocock/skills`, `anthropics/skills`) inside [agentSkills.js](file:///d:/projects/developrkit/src/data/agentSkills.js).
+- Synced [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js) and [FeaturedStrip.jsx](file:///d:/projects/developrkit/src/components/FeaturedStrip.jsx) (`23 + MCP`).
+- Verified `npm run build` (`2303` modules, `16.39s`, exit code `0`). *Not pushed to Git yet.*
+
+### Updated — Calm Navbar & Boilerplate UI Block Cleanup
+- Removed 4 redundant tab-duplicate buttons (`Lab`, `Tools`, `AI Skills`, `Directory`) from [Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx) and broadened the `Ctrl+K` pill search trigger so the top header stays spacious and uncluttered.
+- Trimmed 5 plain v1.0 boilerplate blocks from [uiBlocks.js](file:///d:/projects/developrkit/src/data/uiBlocks.js) (`kpi-stats-row`, `minimal-saas-4col-footer`, `compact-indie-startup-footer`, `gradient-split-cta-banner`, `early-access-waitlist-box`; `45` high-craft blocks remaining) and synced [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js).
+- Verified `npm run build` (`2303` modules, `6.28s`, exit code `0`). *Not pushed to Git per request.*
+
+### Added — 4 MIT-Inspired Lab Showpieces (`Galleries & Cards` + `Charts`, `54` Registry Items)
+- Built 4 zero-dependency components in `src/components/lab/`: [GlassEnvelope.jsx](file:///d:/projects/developrkit/src/components/lab/GlassEnvelope.jsx), [CardStackCarousel.jsx](file:///d:/projects/developrkit/src/components/lab/CardStackCarousel.jsx), [DynamicIslandToast.jsx](file:///d:/projects/developrkit/src/components/lab/DynamicIslandToast.jsx), and [ActivityRings.jsx](file:///d:/projects/developrkit/src/components/lab/ActivityRings.jsx).
+- Registered all 4 at the top of [src/data/labComponents.js](file:///d:/projects/developrkit/src/data/labComponents.js) (new `Galleries & Cards` & `Charts` categories), [InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx), and [scripts/build_registry.mjs](file:///d:/projects/developrkit/scripts/build_registry.mjs) (`24` Lab + `30` Theme manifests = `54` registry items in `public/r/`).
+- Updated [FeaturedStrip.jsx](file:///d:/projects/developrkit/src/components/FeaturedStrip.jsx) count pill to `24 live`.
+- Verified `npm run build` (`2303` modules, `16.77s`, exit code `0`).
+
+### Added — Direct Shareable Deep-Links for Lab, AI Skills & Full Themes
+- Synced `?tab=lab&c=<id>` in [InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx) and added a **Copy Link** icon button on the floating action pill.
+- Synced `?tab=skills&skill=<id>` in [AgentSkillsGallery.jsx](file:///d:/projects/developrkit/src/galleries/AgentSkillsGallery.jsx) and added a **Link** button inside the `SKILL.md` modal footer.
+- Synced `?tab=themes&theme=<id>` in [FullThemesGallery.jsx](file:///d:/projects/developrkit/src/galleries/FullThemesGallery.jsx) and added a **Link** button inside the Theme modal header.
+- Cleaned up stale `c`, `skill`, and `theme` params when switching tabs in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx).
+- Verified `npm run build` (`2295` modules, `17.21s`, exit code `0`).
+
+### Upgraded — 2-Step `/drop/:slug` Page, `FeaturedStrip` & Editorial Footer
+- Upgraded [DropGatePage.jsx](file:///d:/projects/developrkit/src/components/DropGatePage.jsx) to a crisp 2-step unlock flow (paste X post link -> follow `@mujebolnedo`, no notifications required -> Unlocked card with soft green status pills, bold `open <title>` CTA, copyable destination URL field, and `explore developrkit` shortcut). Verified existing phone-to-GitHub workflow ([add-x-drop.yml](file:///d:/projects/developrkit/.github/ISSUE_TEMPLATE/add-x-drop.yml) + [.github/workflows/add-x-drop.yml](file:///d:/projects/developrkit/.github/workflows/add-x-drop.yml)) feeds directly into this page automatically.
+- Created [FeaturedStrip.jsx](file:///d:/projects/developrkit/src/components/FeaturedStrip.jsx) spotlighting **Interactive Lab (`20 live`)**, **AI Skills & MCP (`19 + MCP`)**, and the latest `/drop/<slug>` entry right beneath the Hero in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx).
+- Replaced the 1-line footer in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx) with a calm 3-column editorial footer (`Explore`, `Build`, `Connect` + `@mujebolnedo`).
+- Verified `npm run build` (`2295` modules, `27.19s`, exit code `0`).
+
+### Added — RewampUI-Style Lab Showcase + 6 Zero-Dependency X-Worthy Components
+- Built 6 pure Canvas/CSS/React components (zero `three.js`): [AiStatusOrbPill.jsx](file:///d:/projects/developrkit/src/components/lab/AiStatusOrbPill.jsx), [WireframeOrbPill.jsx](file:///d:/projects/developrkit/src/components/lab/WireframeOrbPill.jsx), [LiquidCursorGradient.jsx](file:///d:/projects/developrkit/src/components/lab/LiquidCursorGradient.jsx), [SlideToConfirmButton.jsx](file:///d:/projects/developrkit/src/components/lab/SlideToConfirmButton.jsx), [DayNightSkyToggle.jsx](file:///d:/projects/developrkit/src/components/lab/DayNightSkyToggle.jsx), and [CharacterScrambleText.jsx](file:///d:/projects/developrkit/src/components/lab/CharacterScrambleText.jsx).
+- Registered all 6 at the top of [src/data/labComponents.js](file:///d:/projects/developrkit/src/data/labComponents.js) and [scripts/build_registry.mjs](file:///d:/projects/developrkit/scripts/build_registry.mjs) (`20` Lab + `30` Theme shadcn manifests = `50` items in `public/r/`).
+- Rebuilt [src/galleries/InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx) with a grouped left sidebar, centered live preview stage, floating vertical 4-icon action pill (`Download`, `Code`, `Controls/Info`, `Theme`), split right-hand drawer (`Install | Component | Usage | Dependencies`), and a transparent **Credits & Attribution** footer.
+- Backed up `InteractiveLabGallery.jsx` to `.ai-memory/backups/InteractiveLabGallery.jsx.2026-12-21.bak` and verified `npm run build` (`2294` modules, `10.57s`, exit code `0`).
+
+### Updated — ResourceHive-Inspired Warm Hero Refresh & Hidden Top SponsorStrip
+- Added `Instrument Serif` (italic) in [index.html](file:///d:/projects/developrkit/index.html) and `.font-serif-accent` + warm `#FAF8F5` cream canvas in [src/index.css](file:///d:/projects/developrkit/src/index.css) (dark mode stays `#09090b`), matched on the sticky header in [src/components/Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx).
+- Added optional `hideStrip` prop to [src/components/SponsorStrip.jsx](file:///d:/projects/developrkit/src/components/SponsorStrip.jsx) and hid the above-the-fold sponsor banner in [src/App.jsx](file:///d:/projects/developrkit/src/App.jsx) while keeping the Sponsor modal accessible via the Navbar button.
+- Replaced the left-aligned Hero block with a centered editorial Hero (*"UI kits worth your time, **ready to ship.**"*), clean **Explore Interactive Lab** pill CTA, live **Live Radar** + views pills, and quiet `@mujebolnedo` link.
+- Backed up `src/App.jsx` to `.ai-memory/backups/App.jsx.2026-12-21.bak` (rotated older `2026-12-09` backup) and verified `npm run build` (`2282` modules, `11.26s`, exit code `0`).
+
 ## [2026-12-11]
 ### Updated — Swapped `AI Skills` and `Color Palettes` Tabs
 - Reordered `DIRECTORY_TABS` in [src/data/tabs.js](file:///d:/projects/developrkit/src/data/tabs.js) so `AI Skills` (`skills`) now sits first (`DIRECTORY_TABS[0]`, default landing screen) and `Color Palettes` (`palettes`) sits 7th between `Directory` and `Tools`.

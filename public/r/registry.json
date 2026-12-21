@@ -4,6 +4,159 @@
   "homepage": "https://developrkit.netlify.app",
   "items": [
     {
+      "name": "holiday-status-pill",
+      "type": "registry:ui",
+      "title": "HolidayStatusPill",
+      "description": "Expressive festive inline SVG AI status pills (Santa, Reindeer, Tree) reacting to idle, thinking, writing, searching & done states.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/holiday-status-pill.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "glass-envelope",
+      "type": "registry:ui",
+      "title": "GlassEnvelope",
+      "description": "Frosted glass envelope where stacked note and photo cards smoothly fan out on hover or tap.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/glass-envelope.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "card-stack-carousel",
+      "type": "registry:ui",
+      "title": "CardStackCarousel",
+      "description": "Swipeable layered photo gallery deck with pointer drag-to-dismiss and spring return.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/card-stack-carousel.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "dynamic-island-toast",
+      "type": "registry:ui",
+      "title": "DynamicIslandToast",
+      "description": "Apple-style multi-state morphing status pill switching between Idle, Music, Timer, and Upload.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/dynamic-island-toast.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "activity-rings",
+      "type": "registry:ui",
+      "title": "ActivityRings",
+      "description": "Animated Apple-style radial progress rings built in pure SVG with rounded caps and Replay.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/activity-rings.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "ai-status-orb-pill",
+      "type": "registry:ui",
+      "title": "AiStatusOrbPill",
+      "description": "Floating status pill featuring a glowing liquid plasma orb rendered in pure HTML5 Canvas (zero three.js).",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/ai-status-orb-pill.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "wireframe-orb-pill",
+      "type": "registry:ui",
+      "title": "WireframeOrbPill",
+      "description": "Draggable spinning 3D wireframe sphere inside a crisp status pill using pure 2D Canvas projection.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/wireframe-orb-pill.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "liquid-cursor-gradient",
+      "type": "registry:ui",
+      "title": "LiquidCursorGradient",
+      "description": "Mouse-tracking liquid gradient hero canvas with spring-lerp pointer follow and layered radial color blooms.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/liquid-cursor-gradient.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "slide-to-confirm-button",
+      "type": "registry:ui",
+      "title": "SlideToConfirmButton",
+      "description": "Smooth drag-to-confirm pill button with dynamic progress fill, spring-back release, and check morph.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/slide-to-confirm-button.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "day-night-sky-toggle",
+      "type": "registry:ui",
+      "title": "DayNightSkyToggle",
+      "description": "Playful sky theme toggle morphing smoothly between sunlit clouds and a starry night sky with moon craters.",
+      "dependencies": [],
+      "files": [
+        {
+          "path": "components/ui/day-night-sky-toggle.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
+      "name": "character-scramble-text",
+      "type": "registry:ui",
+      "title": "CharacterScrambleText",
+      "description": "Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.",
+      "dependencies": [
+        "lucide-react"
+      ],
+      "files": [
+        {
+          "path": "components/ui/character-scramble-text.jsx",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "closing-tiles",
       "type": "registry:ui",
       "title": "ClosingTiles",

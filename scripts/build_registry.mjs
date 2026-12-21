@@ -25,6 +25,83 @@ const SITE_ORIGIN = 'https://developrkit.netlify.app';
 
 const LAB_REGISTRY_ITEMS = [
   {
+    name: 'holiday-status-pill',
+    title: 'HolidayStatusPill',
+    sourceFile: 'HolidayStatusPill.jsx',
+    description:
+      'Expressive festive inline SVG AI status pills (Santa, Reindeer, Tree) reacting to idle, thinking, writing, searching & done states.',
+  },
+  {
+    name: 'glass-envelope',
+    title: 'GlassEnvelope',
+    sourceFile: 'GlassEnvelope.jsx',
+    description:
+      'Frosted glass envelope where stacked note and photo cards smoothly fan out on hover or tap.',
+  },
+  {
+    name: 'card-stack-carousel',
+    title: 'CardStackCarousel',
+    sourceFile: 'CardStackCarousel.jsx',
+    description:
+      'Swipeable layered photo gallery deck with pointer drag-to-dismiss and spring return.',
+  },
+  {
+    name: 'dynamic-island-toast',
+    title: 'DynamicIslandToast',
+    sourceFile: 'DynamicIslandToast.jsx',
+    description:
+      'Apple-style multi-state morphing status pill switching between Idle, Music, Timer, and Upload.',
+  },
+  {
+    name: 'activity-rings',
+    title: 'ActivityRings',
+    sourceFile: 'ActivityRings.jsx',
+    description:
+      'Animated Apple-style radial progress rings built in pure SVG with rounded caps and Replay.',
+  },
+  {
+    name: 'ai-status-orb-pill',
+    title: 'AiStatusOrbPill',
+    sourceFile: 'AiStatusOrbPill.jsx',
+    description:
+      'Floating status pill featuring a glowing liquid plasma orb rendered in pure HTML5 Canvas (zero three.js).',
+  },
+  {
+    name: 'wireframe-orb-pill',
+    title: 'WireframeOrbPill',
+    sourceFile: 'WireframeOrbPill.jsx',
+    description:
+      'Draggable spinning 3D wireframe sphere inside a crisp status pill using pure 2D Canvas projection.',
+  },
+  {
+    name: 'liquid-cursor-gradient',
+    title: 'LiquidCursorGradient',
+    sourceFile: 'LiquidCursorGradient.jsx',
+    description:
+      'Mouse-tracking liquid gradient hero canvas with spring-lerp pointer follow and layered radial color blooms.',
+  },
+  {
+    name: 'slide-to-confirm-button',
+    title: 'SlideToConfirmButton',
+    sourceFile: 'SlideToConfirmButton.jsx',
+    description:
+      'Smooth drag-to-confirm pill button with dynamic progress fill, spring-back release, and check morph.',
+  },
+  {
+    name: 'day-night-sky-toggle',
+    title: 'DayNightSkyToggle',
+    sourceFile: 'DayNightSkyToggle.jsx',
+    description:
+      'Playful sky theme toggle morphing smoothly between sunlit clouds and a starry night sky with moon craters.',
+  },
+  {
+    name: 'character-scramble-text',
+    title: 'CharacterScrambleText',
+    sourceFile: 'CharacterScrambleText.jsx',
+    description:
+      'Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.',
+  },
+  {
     name: 'closing-tiles',
     title: 'ClosingTiles',
     sourceFile: 'ClosingTiles.jsx',

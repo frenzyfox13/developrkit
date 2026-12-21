@@ -1,0 +1,17 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "character-scramble-text",
+  "type": "registry:ui",
+  "title": "CharacterScrambleText",
+  "description": "Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.",
+  "dependencies": [
+    "lucide-react"
+  ],
+  "files": [
+    {
+      "path": "components/ui/character-scramble-text.jsx",
+      "type": "registry:ui",
+      "content": "// ============================================================================\n// CharacterScrambleText — Kinetic Letter-Scramble Reveal Headline\n// Pure React micro-interaction: hovers or clicks resolve gibberish smoothly\n// into crisp copy. Zero dependencies; great for hero tags and CTAs.\n// ============================================================================\n\nimport { useEffect, useRef, useState } from 'react';\nimport { RefreshCw } from 'lucide-react';\n\nconst GLYPHS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789!#$%&*';\n\nexport default function CharacterScrambleText({\n  text = 'CRAFTED FOR BUILDERS',\n  speed = 32,\n}) {\n  const [display, setDisplay] = useState(text);\n  const timerRef = useRef(null);\n\n  const runScramble = () => {\n    clearInterval(timerRef.current);\n    let iteration = 0;\n\n    timerRef.current = setInterval(() => {\n      setDisplay(\n        text\n          .split('')\n          .map((char, idx) => {\n            if (char === ' ') return ' ';\n            if (idx < iteration) return text[idx];\n            return GLYPHS[Math.floor(Math.random() * GLYPHS.length)];\n          })\n          .join('')\n      );\n\n      iteration += 0.45;\n      if (iteration >= text.length) {\n        setDisplay(text);\n        clearInterval(timerRef.current);\n      }\n    }, Math.max(12, speed));\n  };\n\n  useEffect(() => {\n    setDisplay(text);\n    return () => clearInterval(timerRef.current);\n  }, [text]);\n\n  return (\n    <div className=\"flex flex-col items-center gap-4\">\n      <button\n        type=\"button\"\n        onMouseEnter={runScramble}\n        onClick={runScramble}\n        className=\"group inline-flex cursor-pointer items-center gap-3 rounded-2xl border border-zinc-200 bg-white px-6 py-4 font-mono text-xl font-semibold tracking-[0.06em] text-zinc-900 shadow-sm transition-all hover:border-zinc-300 hover:shadow-md sm:text-2xl dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:hover:border-zinc-700\"\n      >\n        <span>{display}</span>\n      </button>\n      <button\n        type=\"button\"\n        onClick={runScramble}\n        className=\"inline-flex items-center gap-1.5 rounded-full border border-zinc-200 bg-white px-3 py-1 text-[11px] font-medium text-zinc-600 transition-colors hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-300\"\n      >\n        <RefreshCw className=\"h-3 w-3\" />\n        <span>Hover text or replay</span>\n      </button>\n    </div>\n  );\n}\n\n"
+    }
+  ]
+}

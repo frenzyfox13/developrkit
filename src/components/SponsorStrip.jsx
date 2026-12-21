@@ -69,6 +69,7 @@ export default function SponsorStrip({
   onOpenModal,
   onCloseModal,
   onShowToast,
+  hideStrip = false,
 }) {
   const [isCollapsed, setIsCollapsed] = useState(false);
   const [copiedEmail, setCopiedEmail] = useState(false);
@@ -105,12 +106,13 @@ export default function SponsorStrip({
   return (
     <>
       {/* --------------------------------------------------------------------
-          Compact Collapsible Bento Sponsor Strip
+          Compact Collapsible Bento Sponsor Strip (toggle via hideStrip prop)
          -------------------------------------------------------------------- */}
-      <section
-        aria-label="Community sponsors"
-        className="mx-auto max-w-6xl px-4 sm:px-6"
-      >
+      {!hideStrip && (
+        <section
+          aria-label="Community sponsors"
+          className="mx-auto max-w-6xl px-4 sm:px-6"
+        >
         <div className="rounded-xl border border-zinc-200 bg-zinc-50/70 p-2.5 sm:p-3 dark:border-zinc-800 dark:bg-zinc-900/40">
           {/* Top Bar: Headline "Powered by" Slot + Collapse + Book Button */}
           <div className="flex flex-wrap items-center justify-between gap-2">
@@ -255,6 +257,7 @@ export default function SponsorStrip({
           )}
         </div>
       </section>
+      )}
 
       {/* --------------------------------------------------------------------
           Sponsor Information Modal (3 Placements + Direct Contact)

@@ -2,8 +2,85 @@
   "$schema": "https://ui.shadcn.com/schema/registry.json",
   "name": "developrkit",
   "homepage": "https://developrkit.netlify.app",
-  "count": 44,
+  "count": 55,
   "items": [
+    {
+      "name": "holiday-status-pill",
+      "type": "registry:ui",
+      "title": "HolidayStatusPill",
+      "description": "Expressive festive inline SVG AI status pills (Santa, Reindeer, Tree) reacting to idle, thinking, writing, searching & done states.",
+      "url": "https://developrkit.netlify.app/r/holiday-status-pill.json"
+    },
+    {
+      "name": "glass-envelope",
+      "type": "registry:ui",
+      "title": "GlassEnvelope",
+      "description": "Frosted glass envelope where stacked note and photo cards smoothly fan out on hover or tap.",
+      "url": "https://developrkit.netlify.app/r/glass-envelope.json"
+    },
+    {
+      "name": "card-stack-carousel",
+      "type": "registry:ui",
+      "title": "CardStackCarousel",
+      "description": "Swipeable layered photo gallery deck with pointer drag-to-dismiss and spring return.",
+      "url": "https://developrkit.netlify.app/r/card-stack-carousel.json"
+    },
+    {
+      "name": "dynamic-island-toast",
+      "type": "registry:ui",
+      "title": "DynamicIslandToast",
+      "description": "Apple-style multi-state morphing status pill switching between Idle, Music, Timer, and Upload.",
+      "url": "https://developrkit.netlify.app/r/dynamic-island-toast.json"
+    },
+    {
+      "name": "activity-rings",
+      "type": "registry:ui",
+      "title": "ActivityRings",
+      "description": "Animated Apple-style radial progress rings built in pure SVG with rounded caps and Replay.",
+      "url": "https://developrkit.netlify.app/r/activity-rings.json"
+    },
+    {
+      "name": "ai-status-orb-pill",
+      "type": "registry:ui",
+      "title": "AiStatusOrbPill",
+      "description": "Floating status pill featuring a glowing liquid plasma orb rendered in pure HTML5 Canvas (zero three.js).",
+      "url": "https://developrkit.netlify.app/r/ai-status-orb-pill.json"
+    },
+    {
+      "name": "wireframe-orb-pill",
+      "type": "registry:ui",
+      "title": "WireframeOrbPill",
+      "description": "Draggable spinning 3D wireframe sphere inside a crisp status pill using pure 2D Canvas projection.",
+      "url": "https://developrkit.netlify.app/r/wireframe-orb-pill.json"
+    },
+    {
+      "name": "liquid-cursor-gradient",
+      "type": "registry:ui",
+      "title": "LiquidCursorGradient",
+      "description": "Mouse-tracking liquid gradient hero canvas with spring-lerp pointer follow and layered radial color blooms.",
+      "url": "https://developrkit.netlify.app/r/liquid-cursor-gradient.json"
+    },
+    {
+      "name": "slide-to-confirm-button",
+      "type": "registry:ui",
+      "title": "SlideToConfirmButton",
+      "description": "Smooth drag-to-confirm pill button with dynamic progress fill, spring-back release, and check morph.",
+      "url": "https://developrkit.netlify.app/r/slide-to-confirm-button.json"
+    },
+    {
+      "name": "day-night-sky-toggle",
+      "type": "registry:ui",
+      "title": "DayNightSkyToggle",
+      "description": "Playful sky theme toggle morphing smoothly between sunlit clouds and a starry night sky with moon craters.",
+      "url": "https://developrkit.netlify.app/r/day-night-sky-toggle.json"
+    },
+    {
+      "name": "character-scramble-text",
+      "type": "registry:ui",
+      "title": "CharacterScrambleText",
+      "description": "Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.",
+      "url": "https://developrkit.netlify.app/r/character-scramble-text.json"
+    },
     {
       "name": "closing-tiles",
       "type": "registry:ui",

@@ -1,6 +1,6 @@
 # DeveloprKit — Full AI Agent Context (`llms-full.txt`)
 
-> Single-request reference combining all 14 shadcn-compatible Lab components, 30 Design Systems, 19 SKILL.md packs, and verified zero-login CDN endpoints.
+> Single-request reference combining all 25 shadcn-compatible Lab components, 30 Design Systems, 23 SKILL.md packs, and verified zero-login CDN endpoints.
 > Registry Manifest: https://developrkit.netlify.app/r/registry.json
 > Compact Index: https://developrkit.netlify.app/llms.txt
 
@@ -8,6 +8,28 @@
 
 ## 1. Interactive Lab & Device Mockup Frames (14 `registry:ui` Items)
 
+- **HolidayStatusPill** (`holiday-status-pill`): Expressive festive inline SVG AI status pills (Santa, Reindeer, Tree) reacting to idle, thinking, writing, searching & done states.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/holiday-status-pill.json`
+- **GlassEnvelope** (`glass-envelope`): Frosted glass envelope where stacked note and photo cards smoothly fan out on hover or tap.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/glass-envelope.json`
+- **CardStackCarousel** (`card-stack-carousel`): Swipeable layered photo gallery deck with pointer drag-to-dismiss and spring return.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/card-stack-carousel.json`
+- **DynamicIslandToast** (`dynamic-island-toast`): Apple-style multi-state morphing status pill switching between Idle, Music, Timer, and Upload.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/dynamic-island-toast.json`
+- **ActivityRings** (`activity-rings`): Animated Apple-style radial progress rings built in pure SVG with rounded caps and Replay.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/activity-rings.json`
+- **AiStatusOrbPill** (`ai-status-orb-pill`): Floating status pill featuring a glowing liquid plasma orb rendered in pure HTML5 Canvas (zero three.js).
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/ai-status-orb-pill.json`
+- **WireframeOrbPill** (`wireframe-orb-pill`): Draggable spinning 3D wireframe sphere inside a crisp status pill using pure 2D Canvas projection.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/wireframe-orb-pill.json`
+- **LiquidCursorGradient** (`liquid-cursor-gradient`): Mouse-tracking liquid gradient hero canvas with spring-lerp pointer follow and layered radial color blooms.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/liquid-cursor-gradient.json`
+- **SlideToConfirmButton** (`slide-to-confirm-button`): Smooth drag-to-confirm pill button with dynamic progress fill, spring-back release, and check morph.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/slide-to-confirm-button.json`
+- **DayNightSkyToggle** (`day-night-sky-toggle`): Playful sky theme toggle morphing smoothly between sunlit clouds and a starry night sky with moon craters.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/day-night-sky-toggle.json`
+- **CharacterScrambleText** (`character-scramble-text`): Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.
+  Install: `npx shadcn@latest add https://developrkit.netlify.app/r/character-scramble-text.json`
 - **ClosingTiles** (`closing-tiles`): Interactive 3D rotating sphere of mosaic tiles with pointer drag/hover boost and a real WebGL shader CTA button.
   Install: `npx shadcn@latest add https://developrkit.netlify.app/r/closing-tiles.json`
 - **WebGLAurora** (`webgl-aurora`): Hardware-accelerated GLSL FBM fragment shader rendering fluid atmospheric aurora ribbons with offscreen pause.
@@ -672,3 +694,82 @@ description: Design clean, predictable REST, GraphQL, and JSON-RPC 2.0 API endpo
 ## 2. Edge, CORS & Zero-Auth Hygiene
 - Configure explicit `Access-Control-Allow-Origin`, `Access-Control-Allow-Methods`, and `OPTIONS` preflight handling on public read-only endpoints.
 - Keep read-only catalogs idempotent, cache-friendly, and free of stateful mutations.
+
+---
+
+### karpathy-minimal-coding (`karpathy-minimal-coding` · UI & Aesthetics)
+Think before coding, write the simplest change that works, stay strictly surgical, and verify every step with zero bloat.
+
+---
+name: karpathy-minimal-coding
+description: Apply calm, surgical software engineering habits: clarify assumptions, write minimal code, avoid speculative abstractions, and verify results.
+---
+
+# Minimal & Surgical Coding Rules
+
+## 1. Simplicity First
+- Write the smallest clear change that solves today’s task — zero speculative helpers or unrequested refactors.
+- Surface assumptions explicitly instead of silently guessing when requirements are ambiguous.
+
+## 2. Surgical Edits & Verification
+- Touch only the files and lines directly required for the goal; match surrounding style and naming.
+- Define a concrete verification check (build, test, or visual check) and confirm it passes before finishing.
+
+---
+
+### superpowers-tdd-workflow (`superpowers-tdd-workflow` · Accessibility & UX)
+Plan -> write a failing check -> implement the minimal fix -> verify green -> review cleanly before every merge.
+
+---
+name: superpowers-tdd-workflow
+description: Structured engineering workflow for AI agents: brainstorm cleanly, plan small verifiable steps, test first when practical, and verify before reporting done.
+---
+
+# Structured Plan-Test-Verify Workflow
+
+## 1. Align Before Building
+1. Clarify scope, edge cases, and non-goals before editing code.
+2. Break work into short, independently verifiable tasks.
+
+## 2. Red -> Green -> Verify
+- Reproduce a bug or define the expected check first before changing logic.
+- Make the minimal edit to pass, run the real build/test command, and report exact verified output.
+
+---
+
+### typescript-modular-patterns (`typescript-modular-patterns` · Tailwind & CSS)
+Strict TypeScript ergonomics, discriminated unions, narrow helper boundaries, and zero `any` drift across React apps.
+
+---
+name: typescript-modular-patterns
+description: Enforce crisp, maintainable TypeScript patterns with discriminated unions, inferred return types, and clean module boundaries.
+---
+
+# TypeScript Modular Craft
+
+## 1. Model Real States
+- Prefer discriminated unions (`{ status: "idle" | "loading" | "error" | "ready" }`) over loose boolean bags.
+- Avoid `any`; narrow `unknown` inputs at the edge where API or storage data enters.
+
+## 2. Keep Modules Readable
+- Co-locate types with the feature that owns them instead of dumping everything into one global file.
+- Export small, predictable functions with explicit error handling and zero hidden side effects.
+
+---
+
+### skill-authoring-spec (`skill-authoring-spec` · UI & Aesthetics)
+Write compact, high-signal SKILL.md bundles with clear YAML frontmatter, focused triggers, and progressive disclosure.
+
+---
+name: skill-authoring-spec
+description: Author crisp, portable SKILL.md instruction files that load cleanly on demand without bloating agent system prompts.
+---
+
+# SKILL.md Authoring Guidelines
+
+## 1. Tight Frontmatter
+- Include exact `name` (kebab-case) and a concrete 1-sentence `description` explaining *when* to activate the skill.
+
+## 2. Progressive Disclosure
+- Keep the core `SKILL.md` short, scannable, and imperative — put bulky references or templates in separate helper files.
+- Remove generic advice; focus strictly on repeatable rules, guardrails, and concrete verification steps.

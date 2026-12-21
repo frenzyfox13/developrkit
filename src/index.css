@@ -12,18 +12,31 @@
   html {
     font-family: 'Inter', system-ui, -apple-system, sans-serif;
     scroll-behavior: smooth;
+    background-color: #FAF8F5;
   }
 
-  /* Subtle selection highlight matching the minimal zinc/slate aesthetic */
+  html.dark {
+    background-color: #09090b;
+  }
+
+  /* Subtle selection highlight matching the warm editorial / zinc aesthetic */
   ::selection {
     background-color: rgb(24 24 27);
-    color: rgb(250 250 250);
+    color: rgb(250 248 245);
   }
 
   .dark ::selection {
     background-color: rgb(244 244 245);
     color: rgb(9 9 11);
   }
+}
+
+/* Editorial italic serif accent inspired by calm curated resource hubs */
+.font-serif-accent {
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
 }
 
 /* Smooth infinite ticker glide for LiveRadarTicker (pauses on hover) */

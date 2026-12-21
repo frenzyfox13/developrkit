@@ -20,6 +20,17 @@
 // and registering its ?raw source + controls schema below.
 // ============================================================================
 
+import holidayStatusPillSource from '../components/lab/HolidayStatusPill.jsx?raw';
+import aiStatusOrbPillSource from '../components/lab/AiStatusOrbPill.jsx?raw';
+import wireframeOrbPillSource from '../components/lab/WireframeOrbPill.jsx?raw';
+import liquidCursorGradientSource from '../components/lab/LiquidCursorGradient.jsx?raw';
+import slideToConfirmButtonSource from '../components/lab/SlideToConfirmButton.jsx?raw';
+import dayNightSkyToggleSource from '../components/lab/DayNightSkyToggle.jsx?raw';
+import characterScrambleTextSource from '../components/lab/CharacterScrambleText.jsx?raw';
+import cardStackCarouselSource from '../components/lab/CardStackCarousel.jsx?raw';
+import glassEnvelopeSource from '../components/lab/GlassEnvelope.jsx?raw';
+import dynamicIslandToastSource from '../components/lab/DynamicIslandToast.jsx?raw';
+import activityRingsSource from '../components/lab/ActivityRings.jsx?raw';
 import closingTilesSource from '../components/lab/ClosingTiles.jsx?raw';
 import webglAuroraSource from '../components/lab/WebGLAurora.jsx?raw';
 import webglShaderOrbSource from '../components/lab/WebGLShaderOrb.jsx?raw';
@@ -36,13 +47,280 @@ import terminalFrameSource from '../components/lab/TerminalFrame.jsx?raw';
 import phoneFrameSource from '../components/lab/PhoneFrame.jsx?raw';
 
 export const LAB_CATEGORIES = [
-  '3D & Sphere',
+  'AI & Status',
+  'Galleries & Cards',
   'WebGL Shader',
+  'Motion & FX',
+  'Charts',
+  '3D & Sphere',
   'Interactive',
   'Mockup Frames',
 ];
 
 export const LAB_COMPONENTS = [
+  {
+    id: 'holiday-status-pill',
+    name: 'HolidayStatusPill',
+    fileName: 'HolidayStatusPill.jsx',
+    category: 'AI & Status',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Original festive SVG AI status companion · Zero dependencies',
+    description:
+      'Expressive inline SVG holiday companions (Santa, Reindeer, Tree) reacting live to idle, thinking, writing, searching & done AI states.',
+    defaultProps: {
+      character: 'santa',
+      status: 'thinking',
+      iconSize: 36,
+      showDemoControls: true,
+    },
+    controls: [
+      { key: 'iconSize', label: 'Icon Size (px)', type: 'range', min: 28, max: 52, step: 2, description: 'Diameter of the circular SVG companion badge.' },
+    ],
+    sourceCode: holidayStatusPillSource,
+  },
+  {
+    id: 'glass-envelope',
+    name: 'GlassEnvelope',
+    fileName: 'GlassEnvelope.jsx',
+    category: 'Galleries & Cards',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Tactile envelope fan study · Pure React + CSS',
+    description:
+      'Frosted glass envelope where stacked note and photo cards smoothly fan out on hover or tap — zero dependencies.',
+    defaultProps: {
+      title: 'Darkroom Prints',
+      fromLabel: 'From: Studio',
+      accentColor: '#38bdf8',
+    },
+    controls: [
+      { key: 'title', label: 'Card Title', type: 'text', description: 'Title printed on the front fanning card.' },
+      { key: 'fromLabel', label: 'Sender Label', type: 'text', description: 'Small header printed above the card title.' },
+      { key: 'accentColor', label: 'Card Accent', type: 'color', description: 'Gradient tint for the right peeking photo card.' },
+    ],
+    sourceCode: glassEnvelopeSource,
+  },
+  {
+    id: 'card-stack-carousel',
+    name: 'CardStackCarousel',
+    fileName: 'CardStackCarousel.jsx',
+    category: 'Galleries & Cards',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'MIT card stack pattern (21st.dev / Cult UI inspired) · Pure React pointer drag',
+    description:
+      'Swipeable layered photo gallery deck with pointer drag-to-dismiss, spring return, prev/next controls & clean fallback gradients.',
+    defaultProps: {
+      width: 270,
+      height: 330,
+    },
+    controls: [
+      { key: 'width', label: 'Deck Width (px)', type: 'range', min: 220, max: 360, step: 10, description: 'Card width in pixels.' },
+      { key: 'height', label: 'Deck Height (px)', type: 'range', min: 260, max: 400, step: 10, description: 'Card height in pixels.' },
+    ],
+    sourceCode: cardStackCarouselSource,
+  },
+  {
+    id: 'dynamic-island-toast',
+    name: 'DynamicIslandToast',
+    fileName: 'DynamicIslandToast.jsx',
+    category: 'AI & Status',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Inspired by MIT opencoredev/islandcn · Zero dependencies',
+    description:
+      'Apple-style multi-state morphing status pill smoothly transitioning between Idle, Music, Timer, and Upload views.',
+    defaultProps: {
+      trackName: 'Midnight Drift',
+      artist: 'Lo-Fi Radio',
+      accentColor: '#10b981',
+    },
+    controls: [
+      { key: 'trackName', label: 'Track Title', type: 'text', description: 'Song or media label shown in Music mode.' },
+      { key: 'artist', label: 'Artist / Subtitle', type: 'text', description: 'Secondary caption shown beneath the track title.' },
+      { key: 'accentColor', label: 'Accent Hue', type: 'color', description: 'Equalizer and icon badge accent color.' },
+    ],
+    sourceCode: dynamicIslandToastSource,
+  },
+  {
+    id: 'activity-rings',
+    name: 'ActivityRings',
+    fileName: 'ActivityRings.jsx',
+    category: 'Charts',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Radial SVG progress rings · Inspired by clean open-source chart primitives',
+    description:
+      'Animated Apple-style radial progress rings built in pure SVG with crisp rounded caps, tabular legend & Replay button.',
+    defaultProps: {
+      movePercent: 82,
+      exercisePercent: 66,
+      standPercent: 91,
+      moveColor: '#f43f5e',
+      exerciseColor: '#10b981',
+      standColor: '#38bdf8',
+      size: 180,
+    },
+    controls: [
+      { key: 'movePercent', label: 'Outer Ring (%)', type: 'range', min: 0, max: 100, step: 1, description: 'Completion percentage for the outer ring.' },
+      { key: 'exercisePercent', label: 'Middle Ring (%)', type: 'range', min: 0, max: 100, step: 1, description: 'Completion percentage for the middle ring.' },
+      { key: 'standPercent', label: 'Inner Ring (%)', type: 'range', min: 0, max: 100, step: 1, description: 'Completion percentage for the inner ring.' },
+      { key: 'moveColor', label: 'Outer Color', type: 'color', description: 'Stroke hue of the outer ring.' },
+      { key: 'exerciseColor', label: 'Middle Color', type: 'color', description: 'Stroke hue of the middle ring.' },
+      { key: 'standColor', label: 'Inner Color', type: 'color', description: 'Stroke hue of the inner ring.' },
+      { key: 'size', label: 'Size (px)', type: 'range', min: 140, max: 240, step: 10, description: 'SVG diameter in pixels.' },
+    ],
+    sourceCode: activityRingsSource,
+  },
+  {
+    id: 'ai-status-orb-pill',
+    name: 'AiStatusOrbPill',
+    fileName: 'AiStatusOrbPill.jsx',
+    category: 'AI & Status',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Open-source AI status pill study · Pure HTML5 Canvas (zero three.js)',
+    description:
+      'Floating status pill featuring a glowing liquid plasma orb rendered in pure Canvas — built for AI loading states and shareable hero demos.',
+    defaultProps: {
+      label: 'manifesting',
+      highlight: 'vibes...',
+      primaryColor: '#1d4ed8',
+      accentColor: '#60a5fa',
+      orbSize: 26,
+      speed: 1,
+    },
+    controls: [
+      { key: 'label', label: 'Lead Text', type: 'text', description: 'Muted verb displayed beside the glowing orb.' },
+      { key: 'highlight', label: 'Accent Word', type: 'text', description: 'Bold status word completing the pill copy.' },
+      { key: 'primaryColor', label: 'Core Color', type: 'color', description: 'Deep inner hue of the swirling plasma orb.' },
+      { key: 'accentColor', label: 'Glow Color', type: 'color', description: 'Bright ribbon & highlight color inside the orb.' },
+      { key: 'orbSize', label: 'Orb Size (px)', type: 'range', min: 18, max: 44, step: 2, description: 'Diameter of the Canvas plasma sphere in pixels.' },
+      { key: 'speed', label: 'Swirl Speed', type: 'range', min: 0.2, max: 2.5, step: 0.1, description: 'Multiplier controlling liquid ribbon rotation speed.' },
+    ],
+    sourceCode: aiStatusOrbPillSource,
+  },
+  {
+    id: 'wireframe-orb-pill',
+    name: 'WireframeOrbPill',
+    fileName: 'WireframeOrbPill.jsx',
+    category: 'AI & Status',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Open-source wireframe sphere study · Pure 2D Canvas projection (zero three.js)',
+    description:
+      'Draggable spinning 3D wireframe sphere inside a crisp status pill with pointer momentum — zero Three.js dependency.',
+    defaultProps: {
+      label: 'analyzing...',
+      ringCount: 7,
+      speed: 1,
+      size: 34,
+      strokeColor: '#18181b',
+    },
+    controls: [
+      { key: 'label', label: 'Status Text', type: 'text', description: 'Text rendered beside the draggable wireframe orb.' },
+      { key: 'ringCount', label: 'Ring Count', type: 'range', min: 3, max: 12, step: 1, description: 'Number of tilted meridian rings forming the sphere.' },
+      { key: 'speed', label: 'Spin Speed', type: 'range', min: 0, max: 2.5, step: 0.1, description: 'Idle angular spin speed when not dragged.' },
+      { key: 'size', label: 'Orb Size (px)', type: 'range', min: 24, max: 54, step: 2, description: 'Canvas width and height in pixels.' },
+      { key: 'strokeColor', label: 'Line Color', type: 'color', description: 'Stroke hue for the projected wireframe rings.' },
+    ],
+    sourceCode: wireframeOrbPillSource,
+  },
+  {
+    id: 'liquid-cursor-gradient',
+    name: 'LiquidCursorGradient',
+    fileName: 'LiquidCursorGradient.jsx',
+    category: 'WebGL Shader',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Interactive fluid gradient background study · Pure HTML5 Canvas',
+    description:
+      'Mouse-tracking liquid gradient hero canvas with spring-lerp pointer follow and layered radial color blooms.',
+    defaultProps: {
+      headline: 'Liquid cursor gradients',
+      subtext: 'Move your cursor across the canvas',
+      colorA: '#6366f1',
+      colorB: '#ec4899',
+      colorC: '#14b8a6',
+      backdrop: '#18181b',
+      speed: 0.8,
+      height: 300,
+    },
+    controls: [
+      { key: 'headline', label: 'Headline', type: 'text', description: 'Overlay title centered inside the gradient card.' },
+      { key: 'subtext', label: 'Subtext', type: 'text', description: 'Supporting line beneath the overlay title.' },
+      { key: 'colorA', label: 'Cursor Hue', type: 'color', description: 'Color bloom that smoothly tracks the pointer.' },
+      { key: 'colorB', label: 'Secondary Hue', type: 'color', description: 'Slow orbiting left gradient bloom.' },
+      { key: 'colorC', label: 'Accent Hue', type: 'color', description: 'Slow orbiting right gradient bloom.' },
+      { key: 'backdrop', label: 'Backdrop', type: 'color', description: 'Dark base canvas behind additive color blends.' },
+      { key: 'speed', label: 'Drift Speed', type: 'range', min: 0.1, max: 2, step: 0.1, description: 'Ambient speed of the background color blooms.' },
+      { key: 'height', label: 'Stage Height', type: 'range', min: 220, max: 420, step: 10, description: 'Height of the gradient preview frame in pixels.' },
+    ],
+    sourceCode: liquidCursorGradientSource,
+  },
+  {
+    id: 'slide-to-confirm-button',
+    name: 'SlideToConfirmButton',
+    fileName: 'SlideToConfirmButton.jsx',
+    category: 'Motion & FX',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Tactile micro-interaction study · Pure React pointer events',
+    description:
+      'Smooth drag-to-confirm pill button with dynamic progress fill, spring-back release, success check morph, and reset action.',
+    defaultProps: {
+      label: 'Slide to deploy',
+      confirmedLabel: 'Deployed successfully',
+      accentColor: '#10b981',
+      width: 276,
+    },
+    controls: [
+      { key: 'label', label: 'Idle Label', type: 'text', description: 'Prompt shown before the user slides the knob.' },
+      { key: 'confirmedLabel', label: 'Success Label', type: 'text', description: 'Label shown once the action is confirmed.' },
+      { key: 'accentColor', label: 'Accent Color', type: 'color', description: 'Track fill color during drag and success state.' },
+      { key: 'width', label: 'Width (px)', type: 'range', min: 220, max: 360, step: 8, description: 'Overall horizontal width of the slider track.' },
+    ],
+    sourceCode: slideToConfirmButtonSource,
+  },
+  {
+    id: 'day-night-sky-toggle',
+    name: 'DayNightSkyToggle',
+    fileName: 'DayNightSkyToggle.jsx',
+    category: 'Motion & FX',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Tactile theme switch study · Pure CSS orbital animation',
+    description:
+      'Playful sky theme toggle morphing smoothly between sunlit clouds and a starry night sky with moon craters.',
+    defaultProps: {
+      scale: 1.25,
+    },
+    controls: [
+      { key: 'scale', label: 'Scale', type: 'range', min: 0.85, max: 2, step: 0.05, description: 'Visual scale multiplier for previewing the switch.' },
+    ],
+    sourceCode: dayNightSkyToggleSource,
+  },
+  {
+    id: 'character-scramble-text',
+    name: 'CharacterScrambleText',
+    fileName: 'CharacterScrambleText.jsx',
+    category: 'Motion & FX',
+    usesWebGL: false,
+    license: 'MIT',
+    attribution: 'Kinetic typography reveal study · Pure React interval scramble',
+    description:
+      'Crisp kinetic character-scramble effect that resolves random glyphs smoothly into your headline on hover or click.',
+    defaultProps: {
+      text: 'CRAFTED FOR BUILDERS',
+      speed: 32,
+    },
+    controls: [
+      { key: 'text', label: 'Headline Text', type: 'text', description: 'Target string revealed after the scramble finishes.' },
+      { key: 'speed', label: 'Tick Delay (ms)', type: 'range', min: 14, max: 80, step: 2, description: 'Milliseconds between scramble animation frames.' },
+    ],
+    sourceCode: characterScrambleTextSource,
+  },
   {
     id: 'closing-tiles',
     name: 'ClosingTiles',

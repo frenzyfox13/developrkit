@@ -99,7 +99,7 @@ export default function Navbar({
   }, []);
 
   return (
-    <header className="sticky top-0 z-30 border-b border-zinc-200 bg-white/85 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/85">
+    <header className="sticky top-0 z-30 border-b border-zinc-200/80 bg-[#FAF8F5]/85 backdrop-blur-md dark:border-zinc-800 dark:bg-zinc-950/85">
       <div className="mx-auto flex h-14 max-w-6xl items-center justify-between gap-3 px-4 sm:px-6">
         {/* ------------------------------------------------------------------
             Brand Logo & Wordmark
@@ -131,12 +131,12 @@ export default function Navbar({
         <button
           type="button"
           onClick={onOpenSearch}
-          className="flex h-9 min-w-[120px] flex-1 max-w-[175px] items-center justify-between gap-2 rounded-lg border border-zinc-200 bg-zinc-50/80 px-2.5 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-100/80 hover:text-zinc-800 xl:px-3 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
+          className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-zinc-200/90 bg-white/80 text-xs text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-white hover:text-zinc-800 sm:w-auto sm:max-w-[260px] sm:flex-1 sm:justify-between sm:gap-2 sm:px-3 dark:border-zinc-800 dark:bg-zinc-900/80 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-200"
           aria-label="Search resources (Ctrl+K)"
         >
           <span className="flex items-center gap-2 truncate">
             <Search className="h-3.5 w-3.5 shrink-0" />
-            <span className="truncate">Search resources...</span>
+            <span className="hidden truncate sm:inline">Search resources...</span>
           </span>
           <kbd className="hidden shrink-0 rounded border border-zinc-200 bg-white px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 sm:inline-block dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-400">
             Ctrl+K
@@ -144,74 +144,11 @@ export default function Navbar({
         </button>
 
         {/* ------------------------------------------------------------------
-            Right Action Controls: Directory, Theme Toggle, GitHub Star, Sponsor
-            Add or reorder utility buttons here.
+            Right Action Controls (Calm & Uncluttered)
+            Tab switching stays inside the clean horizontal tab bar below so
+            the top header stays spacious like a curated studio.
            ------------------------------------------------------------------ */}
-        <div className="flex shrink-0 items-center gap-1.5 xl:gap-2">
-          {/* Quick Jump to Interactive 3D & WebGL Lab */}
-          {onOpenLab && (
-            <button
-              type="button"
-              onClick={onOpenLab}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex ${
-                activeTab === 'lab'
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              <Cpu className="h-3.5 w-3.5 shrink-0" />
-              <span>Lab</span>
-            </button>
-          )}
-
-          {/* Quick Jump to Color & Theme Tools */}
-          {onOpenTools && (
-            <button
-              type="button"
-              onClick={onOpenTools}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors lg:inline-flex ${
-                activeTab === 'tools'
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              <Wrench className="h-3.5 w-3.5 shrink-0" />
-              <span>Tools</span>
-            </button>
-          )}
-
-          {/* Quick Jump to AI Skills Tab */}
-          {onOpenSkills && (
-            <button
-              type="button"
-              onClick={onOpenSkills}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors xl:inline-flex ${
-                activeTab === 'skills'
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              <Bot className="h-3.5 w-3.5 shrink-0" />
-              <span>AI Skills</span>
-            </button>
-          )}
-
-          {/* Quick Jump to Curated Directory Tab */}
-          {onOpenDirectory && (
-            <button
-              type="button"
-              onClick={onOpenDirectory}
-              className={`hidden h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors md:inline-flex ${
-                activeTab === 'directory'
-                  ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
-                  : 'border-zinc-200 bg-white text-zinc-700 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
-              }`}
-            >
-              <Compass className="h-3.5 w-3.5 shrink-0" />
-              <span>Directory</span>
-            </button>
-          )}
-
+        <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
           {/* AI Agent Docs / llms.txt Modal Trigger */}
           {onOpenAiDocs && (
             <button
@@ -290,10 +227,11 @@ export default function Navbar({
           <button
             type="button"
             onClick={onOpenSponsor}
-            className="inline-flex h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-900 bg-zinc-900 px-3 text-xs font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+            aria-label="Sponsor DeveloprKit"
+            className="inline-flex h-9 w-9 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-900 bg-zinc-900 text-xs font-medium text-white transition-colors hover:bg-zinc-800 sm:w-auto sm:px-3 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
           >
             <Heart className="h-3.5 w-3.5 shrink-0" />
-            <span>Sponsor</span>
+            <span className="hidden sm:inline">Sponsor</span>
           </button>
         </div>
       </div>

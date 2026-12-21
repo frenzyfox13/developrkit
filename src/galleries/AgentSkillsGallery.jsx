@@ -22,6 +22,7 @@ import {
   Plus,
   Plug,
   FolderGit2,
+  Link2,
 } from 'lucide-react';
 import ViewModeToggle from '../components/ViewModeToggle.jsx';
 import {
@@ -102,7 +103,42 @@ export default function AgentSkillsGallery({
   const [viewMode, setViewMode] = useState('grid');
   const [cliTarget, setCliTarget] = useState(CLI_TARGET_DIRS[0]);
   const [copiedId, setCopiedId] = useState('');
-  const [inspectedSkill, setInspectedSkill] = useState(null);
+  const [inspectedSkill, setInspectedSkill] = useState(() => {
+    try {
+      const param = new URLSearchParams(window.location.search).get('skill');
+      return param ? AGENT_SKILLS.find((s) => s.id === param) || null : null;
+    } catch {
+      return null;
+    }
+  });
+
+  // Sync inspected skill to URL (?tab=skills&skill=<id>) for direct X sharing
+  useEffect(() => {
+    try {
+      const url = new URL(window.location.href);
+      if (inspectedSkill) {
+        url.searchParams.set('tab', 'skills');
+        url.searchParams.set('skill', inspectedSkill.id);
+      } else {
+        url.searchParams.delete('skill');
+      }
+      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+    } catch {
+      // Ignore history restrictions
+    }
+  }, [inspectedSkill]);
+
+  const handleCopySkillLink = async (skill) => {
+    const shareUrl = `${window.location.origin}/?tab=skills&skill=${encodeURIComponent(skill.id)}`;
+    try {
+      await navigator.clipboard.writeText(shareUrl);
+      setCopiedId(`${skill.id}-link`);
+      if (showToast) showToast(`Copied direct link to ${skill.name}!`);
+      setTimeout(() => setCopiedId(''), 1400);
+    } catch {
+      if (showToast) showToast('Clipboard unavailable.');
+    }
+  };
   const [isMcpOpen, setIsMcpOpen] = useState(false);
   const [isHubsOpen, setIsHubsOpen] = useState(false);
   const [activeMcpClient, setActiveMcpClient] = useState('antigravity');
@@ -325,31 +361,33 @@ export default function AgentSkillsGallery({
                 }}
                 role="button"
                 tabIndex={0}
-                className="group flex cursor-pointer items-center justify-between gap-3 px-4 py-3 text-left transition-colors hover:bg-zinc-50/80 focus:outline-none focus:bg-zinc-50 dark:hover:bg-zinc-900/40 dark:focus:bg-zinc-900/40"
+                className="group flex cursor-pointer flex-col gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-zinc-50/80 focus:outline-none focus:bg-zinc-50 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-3 dark:hover:bg-zinc-900/40 dark:focus:bg-zinc-900/40"
               >
-                <div className="flex min-w-0 flex-1 items-center gap-2.5">
-                  <span
-                    className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
-                    aria-hidden="true"
-                  />
-                  {skill.trending && (
-                    <span className="hidden shrink-0 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-sky-700 sm:inline-flex dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
-                      Trending
+                <div className="min-w-0 flex-1 space-y-1 sm:flex sm:items-center sm:gap-2.5 sm:space-y-0">
+                  <div className="flex min-w-0 items-center gap-2">
+                    <span
+                      className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
+                      aria-hidden="true"
+                    />
+                    <span className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                      {skill.name}
                     </span>
-                  )}
-                  <span className="shrink-0 font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                    {skill.name}
-                  </span>
+                    {skill.trending && (
+                      <span className="shrink-0 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-sky-700 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
+                        Trending
+                      </span>
+                    )}
+                  </div>
                   <span className="hidden text-zinc-300 sm:inline dark:text-zinc-700">
                     ·
                   </span>
-                  <span className="min-w-0 truncate text-xs text-zinc-500 dark:text-zinc-400">
+                  <span className="block truncate pl-4 text-xs text-zinc-500 sm:min-w-0 sm:flex-1 sm:pl-0 dark:text-zinc-400">
                     {skill.summary}
                   </span>
                 </div>
 
                 <div
-                  className="flex shrink-0 items-center gap-1.5"
+                  className="flex shrink-0 items-center justify-end gap-1.5 pl-4 sm:justify-start sm:pl-0"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 md:inline dark:text-zinc-500">
@@ -386,6 +424,21 @@ export default function AgentSkillsGallery({
                       <Copy className="h-3 w-3 shrink-0" />
                     )}
                     <span>{isCopied ? 'Copied' : 'Copy'}</span>
+                  </button>
+
+                  <button
+                    type="button"
+                    onClick={() => handleCopySkillLink(skill)}
+                    title="Copy direct share link"
+                    aria-label={`Copy share link for ${skill.name}`}
+                    className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2 text-[11px] font-medium text-zinc-600 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                  >
+                    {copiedId === `${skill.id}-link` ? (
+                      <Check className="h-3 w-3 shrink-0 text-emerald-500" />
+                    ) : (
+                      <Link2 className="h-3 w-3 shrink-0" />
+                    )}
+                    <span className="sm:hidden">{copiedId === `${skill.id}-link` ? 'Copied' : 'Link'}</span>
                   </button>
                 </div>
               </div>
@@ -490,6 +543,20 @@ export default function AgentSkillsGallery({
                       )}
                       <span>{isCopied ? 'Copied' : 'Copy'}</span>
                     </button>
+
+                    <button
+                      type="button"
+                      onClick={() => handleCopySkillLink(skill)}
+                      title="Copy direct share link"
+                      aria-label={`Copy share link for ${skill.name}`}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-500 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+                    >
+                      {copiedId === `${skill.id}-link` ? (
+                        <Check className="h-3 w-3 shrink-0 text-emerald-500" />
+                      ) : (
+                        <Link2 className="h-3 w-3 shrink-0" />
+                      )}
+                    </button>
                   </div>
                 </div>
               </article>
@@ -588,6 +655,20 @@ export default function AgentSkillsGallery({
               </div>
 
               <div className="flex flex-wrap items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handleCopySkillLink(inspectedSkill)}
+                  className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-xs font-medium text-zinc-700 hover:bg-zinc-50 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:bg-zinc-900"
+                  title="Copy direct share link"
+                >
+                  {copiedId === `${inspectedSkill.id}-link` ? (
+                    <Check className="h-3.5 w-3.5 shrink-0 text-emerald-600" />
+                  ) : (
+                    <Link2 className="h-3.5 w-3.5 shrink-0" />
+                  )}
+                  <span>{copiedId === `${inspectedSkill.id}-link` ? 'Copied' : 'Link'}</span>
+                </button>
+
                 {onToggleKitSkill && (
                   <button
                     type="button"

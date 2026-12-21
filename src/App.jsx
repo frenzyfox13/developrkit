@@ -27,6 +27,7 @@ import {
 import Navbar from './components/Navbar.jsx';
 import SponsorStrip from './components/SponsorStrip.jsx';
 import LiveRadarTicker from './components/LiveRadarTicker.jsx';
+import FeaturedStrip from './components/FeaturedStrip.jsx';
 import AiDocsModal from './components/AiDocsModal.jsx';
 import StarterKitDrawer from './components/StarterKitDrawer.jsx';
 import SponsorPill from './components/SponsorPill.jsx';
@@ -302,6 +303,9 @@ export default function App() {
       const url = new URL(window.location.href);
       if (url.searchParams.get('tab') !== activeTab) {
         url.searchParams.set('tab', activeTab);
+        if (activeTab !== 'lab') url.searchParams.delete('c');
+        if (activeTab !== 'skills') url.searchParams.delete('skill');
+        if (activeTab !== 'themes') url.searchParams.delete('theme');
         window.history.replaceState(null, '', `${url.pathname}${url.search}`);
       }
     } catch {
@@ -798,7 +802,7 @@ export default function App() {
   }
 
   return (
-    <div className="min-h-screen bg-white text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+    <div className="min-h-screen bg-[#FAF8F5] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
       {/* Sticky Top Navbar */}
       <Navbar
         isDark={isDark}
@@ -827,54 +831,89 @@ export default function App() {
 
       <main className="pb-16">
         {/* ------------------------------------------------------------------
-            Compact Hero Section
-            Sets a welcoming, zero-friction tone right at the top.
+            Warm Editorial Hero Section (ResourceHive-inspired calm layout)
+            Centered headline with italic serif accent + 1 clear CTA + quiet
+            attribution/status links. Modify copy or primary action below.
            ------------------------------------------------------------------ */}
-        <section className="mx-auto max-w-6xl px-4 pb-6 pt-8 sm:px-6 sm:pt-10">
-          <div className="max-w-3xl">
-            <div className="flex flex-wrap items-center gap-2">
-              <div className="inline-flex h-7 items-center gap-2 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
-                <span>100% browser-only</span>
-                <span className="text-zinc-300 dark:text-zinc-700">/</span>
-                <span>Zero login</span>
-                <span className="text-zinc-300 dark:text-zinc-700">/</span>
-                <span>MIT Open Source</span>
-              </div>
+        <section className="mx-auto max-w-4xl px-4 pb-8 pt-12 text-center sm:px-6 sm:pb-10 sm:pt-16">
+          <div className="flex flex-wrap items-center justify-center gap-2">
+            <button
+              type="button"
+              onClick={() => setIsRadarOpen(true)}
+              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/80 px-3 text-[11px] font-medium text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100/80 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/70"
+              title="Open WorldMonitor-style Live Design Radar Newsroom"
+            >
+              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
+              <span>Live Radar</span>
+              <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
+            </button>
 
-              {visitCount !== null && (
-                <div
-                  className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-2.5 font-mono text-[11px] font-medium tabular-nums text-zinc-600 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
-                  title="Total sessions recorded across DeveloprKit"
-                >
-                  <Eye className="h-3.5 w-3.5 shrink-0 text-zinc-400 dark:text-zinc-500" />
-                  <span>{visitCount.toLocaleString()}</span>
-                  <span className="font-sans">views</span>
-                </div>
-              )}
-
-              <button
-                type="button"
-                onClick={() => setIsRadarOpen(true)}
-                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/75 px-2.5 text-[11px] font-medium text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100/80 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/70"
-                title="Open WorldMonitor-style Live Design Radar Newsroom"
+            {visitCount !== null && (
+              <div
+                className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200/80 bg-white/80 px-3 font-mono text-[11px] font-medium tabular-nums text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
+                title="Total sessions recorded across DeveloprKit"
               >
-                <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-                <span>Live Radar</span>
-                <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
-              </button>
-            </div>
+                <Eye className="h-3 w-3 shrink-0 text-zinc-400 dark:text-zinc-500" />
+                <span>{visitCount.toLocaleString()}</span>
+                <span className="font-sans">views</span>
+              </div>
+            )}
+          </div>
 
-            <h1 className="mt-3 text-xl font-semibold tracking-tight text-zinc-900 sm:text-2xl dark:text-zinc-100">
-              DeveloprKit — Ready-made UI palettes, font pairings, icons, blocks &amp; live design radar. 100% free, zero login.
-            </h1>
+          <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+            UI kits worth your time,{' '}
+            <span className="font-serif-accent text-[1.12em] font-normal text-zinc-800 dark:text-zinc-200">
+              ready to ship.
+            </span>
+          </h1>
+
+          <p className="mx-auto mt-4 max-w-xl text-sm text-zinc-600 sm:text-base dark:text-zinc-400">
+            AI skills, interactive motion components, icons, palettes, and themes — free, browser-local, and zero login.
+          </p>
+
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+            <button
+              type="button"
+              onClick={() => {
+                setSearchQuery('');
+                setActiveTab('lab');
+              }}
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-sky-200 bg-sky-50 px-5 text-sm font-medium text-sky-900 shadow-sm transition-all hover:-translate-y-0.5 hover:border-sky-300 hover:bg-sky-100/90 hover:shadow dark:border-sky-900 dark:bg-sky-950/60 dark:text-sky-100 dark:hover:bg-sky-900/70"
+            >
+              <span>Explore Interactive Lab</span>
+              <ChevronRight className="h-4 w-4" />
+            </button>
+
+            <a
+              href="https://x.com/mujebolnedo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+            >
+              <span>New drops on X</span>
+              <span className="font-medium text-zinc-800 dark:text-zinc-200">@mujebolnedo</span>
+            </a>
           </div>
         </section>
 
         {/* Slim Auto-Scrolling Live Design Radar Bar (opens full WorldMonitor board) */}
         <LiveRadarTicker onOpenRadar={() => setIsRadarOpen(true)} />
 
-        {/* Horizontal JellyKit-Style Sponsor Strip */}
+        {/* Compact 3-Card Spotlight Row (Interactive Lab, AI Skills, Latest Drop) */}
+        <FeaturedStrip
+          onOpenLab={() => {
+            setSearchQuery('');
+            setActiveTab('lab');
+          }}
+          onOpenSkills={() => {
+            setSearchQuery('');
+            setActiveTab('skills');
+          }}
+        />
+
+        {/* Sponsor Strip hidden above the fold — modal stays accessible from Navbar */}
         <SponsorStrip
+          hideStrip
           isModalOpen={isSponsorOpen}
           onOpenModal={() => setIsSponsorOpen(true)}
           onCloseModal={() => setIsSponsorOpen(false)}
@@ -1048,14 +1087,117 @@ export default function App() {
         </section>
       </main>
 
-      {/* Subtle Footer */}
-      <footer className="border-t border-zinc-200 py-6 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:text-zinc-400">
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          DeveloprKit — Free, fast, browser-only UI toolkit. Press{' '}
-          <kbd className="rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] dark:border-zinc-800">
-            Ctrl+K
-          </kbd>{' '}
-          anytime to jump sections.
+      {/* Clean 3-Column Editorial Footer */}
+      <footer className="border-t border-zinc-200/80 bg-white/50 py-10 text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
+        <div className="mx-auto grid max-w-6xl gap-8 px-4 sm:grid-cols-4 sm:px-6">
+          <div className="space-y-2">
+            <div className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+              DeveloprKit
+            </div>
+            <p className="max-w-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              Free, browser-local UI kits, AI skills, interactive motion components, and live design radar.
+            </p>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-400">
+              Explore
+            </div>
+            <ul className="space-y-1.5">
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('lab')}
+                  className="hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  Interactive Lab
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('skills')}
+                  className="hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  AI Skills &amp; MCP
+                </button>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('themes')}
+                  className="hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  Full Themes
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-400">
+              Build
+            </div>
+            <ul className="space-y-1.5">
+              <li>
+                <a href="/llms.txt" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                  llms.txt
+                </a>
+              </li>
+              <li>
+                <a href="/r/index.json" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                  shadcn Registry
+                </a>
+              </li>
+              <li>
+                <button
+                  type="button"
+                  onClick={() => setIsSponsorOpen(true)}
+                  className="hover:text-zinc-900 dark:hover:text-zinc-100"
+                >
+                  Sponsor DeveloprKit
+                </button>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-2">
+            <div className="text-[10px] font-semibold uppercase tracking-[0.1em] text-zinc-400">
+              Connect
+            </div>
+            <ul className="space-y-1.5">
+              <li>
+                <a href="https://x.com/mujebolnedo" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                  𝕏 @mujebolnedo
+                </a>
+              </li>
+              <li>
+                <a href="https://github.com/frenzyfox13/developrkit" target="_blank" rel="noopener noreferrer" className="hover:text-zinc-900 dark:hover:text-zinc-100">
+                  GitHub Repository
+                </a>
+              </li>
+              <li>
+                <span className="text-[11px] text-zinc-400">
+                  Press <kbd className="rounded border border-zinc-200 px-1 py-0.5 font-mono text-[10px] dark:border-zinc-800">Ctrl+K</kbd> to jump
+                </span>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        <div className="mx-auto mt-8 flex max-w-6xl flex-wrap items-center justify-between gap-2 border-t border-zinc-200/70 px-4 pt-5 text-[11px] text-zinc-400 sm:px-6 dark:border-zinc-800/70">
+          <span>DeveloprKit · MIT Open Source</span>
+          <span>
+            Curated by{' '}
+            <a
+              href="https://x.com/mujebolnedo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="font-medium text-zinc-600 hover:text-zinc-900 dark:text-zinc-300 dark:hover:text-white"
+            >
+              @mujebolnedo
+            </a>
+          </span>
         </div>
       </footer>
 

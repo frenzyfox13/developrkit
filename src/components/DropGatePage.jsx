@@ -1,19 +1,22 @@
 // ============================================================================
 // DropGatePage Component — Standalone /drop/:slug & /drop?d=... X-Link Gate
-// Styled with a calm, elevated creator card, crisp domain preview, and tactile
-// pill "Open ->" action while preserving DeveloprKit's Light & Dark themes.
+// Clean 2-step unlock page for viral X drops (zero notifications prompt):
+//   1. Paste a valid X post link (x.com/<user>/status/<id>)
+//   2. Follow @mujebolnedo on X + confirm click
+//   3. Unlocked: bold Open button + copyable URL field + Explore Lab shortcut
+// Every drop added from your phone via GitHub Issue (`add-x-drop.yml`) uses
+// this exact page automatically.
 // ============================================================================
 
 import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   ArrowRight,
-  ExternalLink,
-  Lock,
+  Check,
+  Copy,
   Moon,
   RotateCcw,
   Sun,
-  Unlock,
   AlertCircle,
 } from 'lucide-react';
 import xDrops from '../data/xDrops.json';
@@ -25,22 +28,6 @@ const STORAGE_KEY_PREFIX = 'developrkit_drop_unlocked_';
 
 function getStorageKey(dropId) {
   return `${STORAGE_KEY_PREFIX}${dropId}`;
-}
-
-function formatDestinationDisplay(rawUrl) {
-  const value = String(rawUrl || '').trim();
-  if (!value) return '';
-  if (value.startsWith('/')) {
-    return `developrkit.netlify.app${value}`;
-  }
-  try {
-    const parsed = new URL(value);
-    const host = parsed.hostname.replace(/^www\./i, '');
-    const path = parsed.pathname === '/' ? '' : parsed.pathname;
-    return `${host}${path}`;
-  } catch {
-    return value.replace(/^https?:\/\//i, '').replace(/^www\./i, '');
-  }
 }
 
 export default function DropGatePage({
@@ -62,6 +49,8 @@ export default function DropGatePage({
 
   const [postUrl, setPostUrl] = useState('');
   const [errorMsg, setErrorMsg] = useState('');
+  const [linkVerified, setLinkVerified] = useState(false);
+  const [copiedUrl, setCopiedUrl] = useState(false);
   const [isUnlocked, setIsUnlocked] = useState(() => {
     if (!activeDropId) return false;
     try {
@@ -71,21 +60,26 @@ export default function DropGatePage({
     }
   });
 
-  // Sync unlocked state if drop changes
+  // Sync unlock state when route slug changes
   useEffect(() => {
     if (!activeDropId) {
       setIsUnlocked(false);
+      setLinkVerified(false);
       return;
     }
     try {
-      setIsUnlocked(localStorage.getItem(getStorageKey(activeDropId)) === '1');
+      const saved = localStorage.getItem(getStorageKey(activeDropId)) === '1';
+      setIsUnlocked(saved);
+      setLinkVerified(saved);
     } catch {
       setIsUnlocked(false);
+      setLinkVerified(false);
     }
     setErrorMsg('');
   }, [activeDropId]);
 
-  const handleVerifySubmit = (event) => {
+  // Step 1: Validate X post link
+  const handleVerifyLink = (event) => {
     event.preventDefault();
     if (!drop) return;
 
@@ -115,13 +109,18 @@ export default function DropGatePage({
     }
 
     setErrorMsg('');
+    setLinkVerified(true);
+  };
+
+  // Step 2: Confirm follow and unlock resource
+  const handleConfirmFollow = () => {
+    if (!drop) return;
     setIsUnlocked(true);
     try {
       localStorage.setItem(getStorageKey(drop.slug), '1');
     } catch {
       // Ignore storage errors in private mode
     }
-
     if (showToast) {
       showToast(`Unlocked "${drop.title}"!`);
     }
@@ -130,6 +129,7 @@ export default function DropGatePage({
   const handleResetLock = () => {
     if (!drop) return;
     setIsUnlocked(false);
+    setLinkVerified(false);
     setPostUrl('');
     setErrorMsg('');
     try {
@@ -142,234 +142,295 @@ export default function DropGatePage({
     }
   };
 
+  const handleCopyDestination = async () => {
+    if (!drop) return;
+    const absoluteUrl = drop.targetUrl.startsWith('/')
+      ? `${window.location.origin}${drop.targetUrl}`
+      : drop.targetUrl;
+    try {
+      await navigator.clipboard.writeText(absoluteUrl);
+      setCopiedUrl(true);
+      if (showToast) showToast('Link copied!');
+      setTimeout(() => setCopiedUrl(false), 1500);
+    } catch {
+      if (showToast) showToast('Clipboard unavailable.');
+    }
+  };
+
   const creatorHandle = drop?.creatorHandle || 'mujebolnedo';
-  const creatorInitial = creatorHandle.charAt(0).toUpperCase() || 'M';
-  const destinationLabel = drop ? formatDestinationDisplay(drop.targetUrl) : '';
+  const stepIndex = isUnlocked ? 3 : linkVerified ? 2 : 1;
+
+  const destinationDisplay = drop
+    ? drop.targetUrl.startsWith('/')
+      ? `${window.location.origin}${drop.targetUrl}`
+      : drop.targetUrl
+    : '';
 
   return (
-    <div className="flex min-h-screen flex-col bg-zinc-50/70 text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
-      {/* Minimal Top Utility Bar */}
-      <header className="px-4 pt-4 sm:px-6">
-        <div className="mx-auto flex max-w-2xl items-center justify-between gap-3">
-          <button
-            type="button"
-            onClick={onNavigateHome}
-            className="inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200/90 bg-white px-3 text-xs font-medium text-zinc-600 shadow-xs transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
+    <div className="flex min-h-screen flex-col bg-[#FAF8F5] text-zinc-900 dark:bg-zinc-950 dark:text-zinc-100">
+      {/* Minimal Top Bar */}
+      <header className="px-4 pt-5 sm:px-6">
+        <div className="mx-auto flex max-w-xl items-center justify-between gap-3">
+          <a
+            href={`https://x.com/${creatorHandle}`}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center gap-2 text-xs font-medium text-zinc-700 transition-colors hover:text-zinc-950 dark:text-zinc-300 dark:hover:text-white"
           >
-            <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
-            <span>DeveloprKit</span>
-          </button>
+            <span className="font-semibold text-zinc-900 dark:text-zinc-100">𝕏</span>
+            <span>@{creatorHandle}</span>
+          </a>
 
-          <button
-            type="button"
-            onClick={onToggleTheme}
-            className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-zinc-200/90 bg-white text-zinc-600 shadow-xs transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
-            aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          >
-            {isDark ? (
-              <Sun className="h-3.5 w-3.5" />
-            ) : (
-              <Moon className="h-3.5 w-3.5" />
-            )}
-          </button>
+          <div className="flex items-center gap-2">
+            <span className="rounded-full border border-zinc-200/90 bg-white/80 px-2.5 py-0.5 text-[11px] font-medium text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400">
+              drop
+            </span>
+            <button
+              type="button"
+              onClick={onToggleTheme}
+              className="flex h-7 w-7 items-center justify-center rounded-full border border-zinc-200/90 bg-white/80 text-zinc-600 transition-colors hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
+            >
+              {isDark ? <Sun className="h-3.5 w-3.5" /> : <Moon className="h-3.5 w-3.5" />}
+            </button>
+          </div>
         </div>
       </header>
 
-      {/* Centered Creator Card + Drop State */}
-      <main className="mx-auto flex w-full max-w-md flex-1 flex-col items-center justify-center px-4 py-10 sm:px-6">
+      {/* Main Content */}
+      <main className="mx-auto flex w-full max-w-xl flex-1 flex-col justify-center px-4 py-10 sm:px-6">
         {!drop ? (
-          <div className="w-full rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-[0_10px_30px_-12px_rgba(0,0,0,0.08)] sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
+          <div className="rounded-2xl border border-zinc-200 bg-white p-6 text-center shadow-sm sm:p-8 dark:border-zinc-800 dark:bg-zinc-900">
             <span className="mx-auto flex h-11 w-11 items-center justify-center rounded-xl border border-zinc-200 bg-zinc-50 text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
               <AlertCircle className="h-5 w-5" />
             </span>
             <h1 className="mt-4 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
               Drop not found
             </h1>
-            <p className="mt-2 text-xs leading-relaxed text-zinc-600 dark:text-zinc-400">
-              {encodedDrop
-                ? 'This drop link looks incomplete or damaged. Try an active drop below or return to DeveloprKit.'
-                : 'No drop exists for that link yet. Try one of our active drops below.'}
+            <p className="mt-2 text-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
+              No drop exists for that link yet. Try one of the active drops below.
             </p>
-
             <div className="mt-5 flex flex-wrap justify-center gap-2">
               {xDrops.map((item) => (
                 <a
                   key={item.slug}
                   href={`/drop/${item.slug}`}
-                  className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-3 font-mono text-[11px] font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
+                  className="inline-flex h-8 items-center gap-1.5 rounded-full border border-zinc-200 bg-zinc-50 px-3 font-mono text-[11px] font-medium text-zinc-700 hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-300"
                 >
                   <span>/drop/{item.slug}</span>
-                  <ArrowRight className="h-3 w-3 shrink-0" />
+                  <ArrowRight className="h-3 w-3" />
                 </a>
               ))}
             </div>
           </div>
         ) : (
-          <div className="w-full space-y-6 text-center">
-            {/* Elevated Top Creator Card */}
-            <div className="mx-auto flex flex-col items-center rounded-2xl border border-zinc-200/80 bg-white px-6 py-4 shadow-[0_10px_28px_-14px_rgba(0,0,0,0.12)] dark:border-zinc-800 dark:bg-zinc-900">
-              <a
-                href={`https://x.com/${creatorHandle}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="flex h-12 w-12 items-center justify-center rounded-2xl border border-zinc-200 bg-zinc-900 text-base font-semibold text-white shadow-sm transition-transform hover:scale-105 dark:border-zinc-700 dark:bg-zinc-100 dark:text-zinc-900"
-                aria-label={`@${creatorHandle} on X`}
-              >
-                {creatorInitial}
-              </a>
-              <a
-                href={`https://x.com/${creatorHandle}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="mt-2 text-sm font-semibold text-zinc-900 hover:underline dark:text-zinc-100"
-              >
-                @{creatorHandle}
-              </a>
-              <span className="text-[11px] text-zinc-500 dark:text-zinc-400">
-                Resource Drop · DeveloprKit
-              </span>
-            </div>
-
-            {/* Status + Title + Description */}
-            <div className="space-y-1.5 px-2">
-              <div className="inline-flex items-center gap-1.5 text-[11px] font-medium text-zinc-500 dark:text-zinc-400">
-                {isUnlocked ? (
-                  <>
-                    <Unlock className="h-3 w-3 text-emerald-500" />
-                    <span className="text-emerald-600 dark:text-emerald-400">
-                      Unlocked
-                    </span>
-                  </>
-                ) : (
-                  <>
-                    <Lock className="h-3 w-3 text-zinc-400" />
-                    <span>X Post Verification</span>
-                  </>
-                )}
-              </div>
-
-              <h1 className="text-2xl font-bold tracking-tight text-zinc-900 dark:text-zinc-100">
+          <div className="space-y-5">
+            {/* Editorial Headline */}
+            <div className="space-y-2">
+              <h1 className="text-3xl font-bold lowercase tracking-tight text-zinc-900 sm:text-4xl dark:text-zinc-50">
                 {drop.title}
               </h1>
+              <p className="max-w-md text-sm leading-relaxed text-zinc-500 dark:text-zinc-400">
+                paste the X post link, then follow @{creatorHandle} to unlock the direct link.
+              </p>
+            </div>
 
-              {drop.description && (
-                <p className="mx-auto max-w-sm text-xs leading-relaxed text-zinc-500 sm:text-sm dark:text-zinc-400">
-                  {drop.description}
-                </p>
+            {/* Clean 2-Step Unlock Card with 3-Bar Progress Indicator */}
+            <div className="rounded-2xl border border-zinc-200/90 bg-white p-5 shadow-[0_12px_36px_-18px_rgba(0,0,0,0.12)] sm:p-6 dark:border-zinc-800 dark:bg-zinc-900">
+              {/* Progress Segments */}
+              <div className="mb-5 grid grid-cols-3 gap-2" aria-hidden="true">
+                {[1, 2, 3].map((seg) => (
+                  <div
+                    key={seg}
+                    className={`h-1 rounded-full transition-colors ${
+                      seg <= stepIndex
+                        ? 'bg-zinc-900 dark:bg-zinc-100'
+                        : 'bg-zinc-200 dark:bg-zinc-800'
+                    }`}
+                  />
+                ))}
+              </div>
+
+              {isUnlocked ? (
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+                      Unlocked
+                    </div>
+                    <h2 className="mt-1 text-lg font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                      direct link, ready to go.
+                    </h2>
+                  </div>
+
+                  {/* Soft Green Confirmation Pills */}
+                  <div className="flex flex-wrap gap-2">
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <Check className="h-3 w-3" />
+                      post link added
+                    </span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                      <Check className="h-3 w-3" />
+                      followed @{creatorHandle}
+                    </span>
+                  </div>
+
+                  {/* Bold Primary Open Button */}
+                  <a
+                    href={drop.targetUrl}
+                    target={drop.targetUrl.startsWith('http') ? '_blank' : undefined}
+                    rel={drop.targetUrl.startsWith('http') ? 'noopener noreferrer' : undefined}
+                    className="inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 text-sm font-semibold lowercase text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                  >
+                    <span>open {drop.title}</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </a>
+
+                  {/* Copyable Destination URL Box */}
+                  <div className="flex items-center justify-between gap-2 rounded-xl border border-zinc-200/80 bg-[#FAF8F5] px-3 py-2 dark:border-zinc-800 dark:bg-zinc-950">
+                    <span className="truncate font-mono text-xs text-zinc-600 dark:text-zinc-300">
+                      {destinationDisplay}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={handleCopyDestination}
+                      className="inline-flex h-7 shrink-0 items-center gap-1 rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-700 transition-colors hover:bg-zinc-50 dark:border-zinc-700 dark:bg-zinc-900 dark:text-zinc-200"
+                    >
+                      {copiedUrl ? (
+                        <Check className="h-3 w-3 text-emerald-600" />
+                      ) : (
+                        <Copy className="h-3 w-3" />
+                      )}
+                      <span>{copiedUrl ? 'copied' : 'copy'}</span>
+                    </button>
+                  </div>
+
+                  <div className="flex items-center justify-between pt-1">
+                    <button
+                      type="button"
+                      onClick={onNavigateHome}
+                      className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+                    >
+                      <span>explore developrkit</span>
+                      <ArrowRight className="h-3 w-3" />
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={handleResetLock}
+                      className="inline-flex items-center gap-1 text-[11px] text-zinc-400 transition-colors hover:text-zinc-700 dark:hover:text-zinc-300"
+                      title="Reset unlock state on this browser"
+                    >
+                      <RotateCcw className="h-3 w-3" />
+                      <span>reset</span>
+                    </button>
+                  </div>
+                </div>
+              ) : !linkVerified ? (
+                /* Step 1: Paste X Post Link */
+                <form onSubmit={handleVerifyLink} className="space-y-4">
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+                      Step 1 of 2
+                    </div>
+                    <label
+                      htmlFor="drop-x-url"
+                      className="mt-1 block text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100"
+                    >
+                      paste the X post link
+                    </label>
+                  </div>
+
+                  <input
+                    id="drop-x-url"
+                    type="url"
+                    value={postUrl}
+                    onChange={(event) => {
+                      setPostUrl(event.target.value);
+                      if (errorMsg) setErrorMsg('');
+                    }}
+                    placeholder={`https://x.com/${creatorHandle}/status/1234567890`}
+                    className="h-11 w-full rounded-xl border border-zinc-200 bg-[#FAF8F5] px-3.5 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100"
+                    required
+                  />
+
+                  {errorMsg && (
+                    <div
+                      role="alert"
+                      className="flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
+                    >
+                      <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
+                      <span>{errorMsg}</span>
+                    </div>
+                  )}
+
+                  <button
+                    type="submit"
+                    className="inline-flex h-11 w-full items-center justify-center gap-2 rounded-xl bg-zinc-900 px-5 text-sm font-semibold lowercase text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                  >
+                    <span>continue</span>
+                    <ArrowRight className="h-4 w-4" />
+                  </button>
+                </form>
+              ) : (
+                /* Step 2: Follow @creatorHandle (No notifications required) */
+                <div className="space-y-4">
+                  <div>
+                    <div className="text-[10px] font-semibold uppercase tracking-[0.12em] text-zinc-400">
+                      Step 2 of 2
+                    </div>
+                    <h2 className="mt-1 text-base font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+                      follow @{creatorHandle} on X
+                    </h2>
+                    <p className="mt-1 text-xs text-zinc-500 dark:text-zinc-400">
+                      quick follow for more free UI drops — then tap unlock below.
+                    </p>
+                  </div>
+
+                  <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2.5 py-1 text-[11px] font-medium text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                    <Check className="h-3 w-3" />
+                    post link added
+                  </span>
+
+                  <div className="flex flex-col gap-2 sm:flex-row">
+                    <a
+                      href={`https://x.com/${creatorHandle}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl border border-zinc-200 bg-zinc-50 px-4 text-xs font-semibold text-zinc-900 transition-colors hover:bg-zinc-100 dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100"
+                    >
+                      <span>𝕏 Follow @{creatorHandle}</span>
+                    </a>
+                    <button
+                      type="button"
+                      onClick={handleConfirmFollow}
+                      className="inline-flex h-11 flex-1 items-center justify-center gap-2 rounded-xl bg-zinc-900 px-4 text-xs font-semibold lowercase text-white transition-colors hover:bg-zinc-800 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
+                    >
+                      <Check className="h-3.5 w-3.5" />
+                      <span>i followed — unlock</span>
+                    </button>
+                  </div>
+                </div>
               )}
             </div>
 
-            {/* Tactile Action Card */}
-            {isUnlocked ? (
-              <div className="rounded-2xl border border-zinc-200/80 bg-white p-5 text-left shadow-[0_14px_34px_-14px_rgba(0,0,0,0.14)] dark:border-zinc-800 dark:bg-zinc-900">
-                <div className="truncate text-sm font-semibold tracking-tight text-zinc-900 sm:text-base dark:text-zinc-100">
-                  {destinationLabel}
-                </div>
-
-                {drop.targetUrl !== destinationLabel && (
-                  <p className="mt-0.5 truncate font-mono text-[11px] text-zinc-400 dark:text-zinc-500">
-                    {drop.targetUrl}
-                  </p>
-                )}
-
-                <div className="mt-4 flex items-center justify-between gap-2">
-                  <a
-                    href={drop.targetUrl}
-                    target={
-                      drop.targetUrl.startsWith('http') ? '_blank' : undefined
-                    }
-                    rel={
-                      drop.targetUrl.startsWith('http')
-                        ? 'noopener noreferrer'
-                        : undefined
-                    }
-                    className="inline-flex h-10 items-center gap-2 whitespace-nowrap rounded-full border border-zinc-200 bg-white px-5 text-xs font-semibold text-zinc-900 shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-all hover:-translate-y-0.5 hover:border-zinc-300 hover:shadow-[0_6px_18px_rgba(0,0,0,0.12)] dark:border-zinc-700 dark:bg-zinc-950 dark:text-zinc-100 dark:hover:border-zinc-600"
-                  >
-                    <span>Open</span>
-                    <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-                    {drop.targetUrl.startsWith('http') && (
-                      <ExternalLink className="h-3 w-3 shrink-0 text-zinc-400" />
-                    )}
-                  </a>
-
-                  <button
-                    type="button"
-                    onClick={handleResetLock}
-                    className="inline-flex h-9 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200 bg-zinc-50 px-3 text-[11px] font-medium text-zinc-500 transition-colors hover:border-zinc-300 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:text-zinc-100"
-                    title="Reset unlock state on this browser"
-                  >
-                    <RotateCcw className="h-3 w-3 shrink-0" />
-                    <span>Reset lock</span>
-                  </button>
-                </div>
-              </div>
-            ) : (
-              <form
-                onSubmit={handleVerifySubmit}
-                className="rounded-2xl border border-zinc-200/80 bg-white p-5 text-left shadow-[0_14px_34px_-14px_rgba(0,0,0,0.14)] dark:border-zinc-800 dark:bg-zinc-900"
-              >
-                <label
-                  htmlFor="drop-x-url"
-                  className="block text-xs font-medium text-zinc-700 dark:text-zinc-300"
-                >
-                  Paste the X post link to unlock
-                </label>
-
-                <input
-                  id="drop-x-url"
-                  type="url"
-                  value={postUrl}
-                  onChange={(event) => {
-                    setPostUrl(event.target.value);
-                    if (errorMsg) setErrorMsg('');
-                  }}
-                  placeholder={`https://x.com/${creatorHandle}/status/1234567890`}
-                  className="mt-2 h-10 w-full rounded-xl border border-zinc-200 bg-zinc-50 px-3 font-mono text-xs text-zinc-900 placeholder:text-zinc-400 focus:border-zinc-400 focus:bg-white focus:outline-none dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-100 dark:placeholder:text-zinc-500 dark:focus:border-zinc-600"
-                  required
-                />
-
-                {drop.expectedPostIdOrUrl && (
-                  <p className="mt-1.5 font-mono text-[11px] text-zinc-500 dark:text-zinc-400">
-                    Expected status ID:{' '}
-                    <span className="text-zinc-700 dark:text-zinc-300">
-                      {drop.expectedPostIdOrUrl}
-                    </span>
-                  </p>
-                )}
-
-                {errorMsg && (
-                  <div
-                    role="alert"
-                    className="mt-3 flex items-start gap-2 rounded-xl border border-rose-200 bg-rose-50 px-3 py-2 text-xs text-rose-700 dark:border-rose-900/60 dark:bg-rose-950/30 dark:text-rose-300"
-                  >
-                    <AlertCircle className="mt-0.5 h-3.5 w-3.5 shrink-0" />
-                    <span>{errorMsg}</span>
-                  </div>
-                )}
-
-                <button
-                  type="submit"
-                  className="mt-4 inline-flex h-10 w-full items-center justify-center gap-2 whitespace-nowrap rounded-full border border-zinc-900 bg-zinc-900 px-5 text-xs font-semibold text-white shadow-sm transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
-                >
-                  <Unlock className="h-3.5 w-3.5 shrink-0" />
-                  <span>Unlock Resource</span>
-                </button>
-              </form>
+            {/* Description Paragraph Underneath */}
+            {drop.description && (
+              <p className="text-xs leading-relaxed text-zinc-500 sm:text-sm dark:text-zinc-400">
+                <span className="font-semibold text-zinc-800 dark:text-zinc-200">
+                  {drop.title}
+                </span>{' '}
+                — {drop.description}
+              </p>
             )}
 
-            {/* Clean Footer Line Matching Reference */}
-            <p className="pt-2 text-xs text-zinc-500 dark:text-zinc-400">
-              The next resources drop on my X,{' '}
-              <a
-                href={`https://x.com/${creatorHandle}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="font-medium text-zinc-800 underline underline-offset-2 hover:text-zinc-950 dark:text-zinc-200 dark:hover:text-white"
-              >
-                @{creatorHandle}
-              </a>
-              .
-            </p>
+            <button
+              type="button"
+              onClick={onNavigateHome}
+              className="inline-flex items-center gap-1.5 text-xs text-zinc-400 transition-colors hover:text-zinc-800 dark:hover:text-zinc-200"
+            >
+              <ArrowLeft className="h-3 w-3" />
+              <span>back to developrkit</span>
+            </button>
           </div>
         )}
       </main>
