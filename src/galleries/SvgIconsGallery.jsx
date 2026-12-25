@@ -16,7 +16,6 @@
 // ============================================================================
 
 import { Fragment, lazy, Suspense, useEffect, useMemo, useRef, useState } from 'react';
-import NativeSponsorCard from '../components/NativeSponsorCard.jsx';
 import {
   Search,
   SlidersHorizontal,
@@ -1017,13 +1016,6 @@ export default function SvgIconsGallery({
 
                 return (
                   <Fragment key={icon.id}>
-                    {idx === 7 && (
-                      <NativeSponsorCard
-                        variant="icon"
-                        cardDensity={cardDensity}
-                        onOpenSponsor={onOpenSponsor}
-                      />
-                    )}
                     {iconTile}
                   </Fragment>
                 );

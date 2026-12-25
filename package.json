@@ -5,7 +5,7 @@
   "type": "module",
   "scripts": {
     "dev": "vite",
-    "build": "node scripts/build_registry.mjs && vite build",
+    "build": "node scripts/build_registry.mjs && vite build && node scripts/prerender_seo.mjs",
     "preview": "vite preview"
   },
   "dependencies": {

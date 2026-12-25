@@ -105,31 +105,38 @@ export default function AgentSkillsGallery({
   const [copiedId, setCopiedId] = useState('');
   const [inspectedSkill, setInspectedSkill] = useState(() => {
     try {
-      const param = new URLSearchParams(window.location.search).get('skill');
+      const pathMatch = window.location.pathname.match(/^\/skills\/([^/]+)\/?$/i);
+      const param =
+        (pathMatch && pathMatch[1] ? decodeURIComponent(pathMatch[1]).trim() : '') ||
+        new URLSearchParams(window.location.search).get('skill');
       return param ? AGENT_SKILLS.find((s) => s.id === param) || null : null;
     } catch {
       return null;
     }
   });
 
-  // Sync inspected skill to URL (?tab=skills&skill=<id>) for direct X sharing
+  // Sync inspected skill to clean canonical path (/skills/<slug>) for X sharing
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
       if (inspectedSkill) {
-        url.searchParams.set('tab', 'skills');
-        url.searchParams.set('skill', inspectedSkill.id);
+        const next = `/skills/${encodeURIComponent(inspectedSkill.id)}`;
+        if (window.location.pathname !== next) {
+          window.history.replaceState(null, '', next);
+        }
+      } else if (/^\/skills\/[^/]+/i.test(window.location.pathname)) {
+        window.history.replaceState(null, '', '/?tab=skills');
       } else {
         url.searchParams.delete('skill');
+        window.history.replaceState(null, '', `${url.pathname}${url.search}`);
       }
-      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
     } catch {
       // Ignore history restrictions
     }
   }, [inspectedSkill]);
 
   const handleCopySkillLink = async (skill) => {
-    const shareUrl = `${window.location.origin}/?tab=skills&skill=${encodeURIComponent(skill.id)}`;
+    const shareUrl = `https://developrkit.netlify.app/skills/${encodeURIComponent(skill.id)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedId(`${skill.id}-link`);
@@ -361,38 +368,39 @@ export default function AgentSkillsGallery({
                 }}
                 role="button"
                 tabIndex={0}
-                className="group flex cursor-pointer flex-col gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-zinc-50/80 focus:outline-none focus:bg-zinc-50 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:py-3 dark:hover:bg-zinc-900/40 dark:focus:bg-zinc-900/40"
+                className="group flex cursor-pointer flex-col gap-2.5 px-4 py-3.5 text-left transition-colors hover:bg-zinc-50/80 focus:bg-zinc-50 focus:outline-none md:grid md:grid-cols-[270px_minmax(0,1fr)_96px_auto] md:items-center md:gap-4 md:py-3 dark:hover:bg-zinc-900/40 dark:focus:bg-zinc-900/40"
               >
-                <div className="min-w-0 flex-1 space-y-1 sm:flex sm:items-center sm:gap-2.5 sm:space-y-0">
-                  <div className="flex min-w-0 items-center gap-2">
-                    <span
-                      className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
-                      aria-hidden="true"
-                    />
-                    <span className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
-                      {skill.name}
+                {/* Col 1: Fixed-width dot + skill name + optional TRENDING badge */}
+                <div className="flex min-w-0 items-center gap-2">
+                  <span
+                    className={`h-2 w-2 shrink-0 rounded-full ${dotClass}`}
+                    aria-hidden="true"
+                  />
+                  <span className="truncate font-mono text-xs font-semibold text-zinc-900 dark:text-zinc-100">
+                    {skill.name}
+                  </span>
+                  {skill.trending && (
+                    <span className="shrink-0 rounded-full border border-sky-200 bg-sky-50 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wide text-sky-700 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
+                      Trending
                     </span>
-                    {skill.trending && (
-                      <span className="shrink-0 rounded-full border border-sky-200 bg-sky-50 px-2 py-0.5 text-[10px] font-medium uppercase tracking-wide text-sky-700 dark:border-sky-800/70 dark:bg-sky-950/50 dark:text-sky-300">
-                        Trending
-                      </span>
-                    )}
-                  </div>
-                  <span className="hidden text-zinc-300 sm:inline dark:text-zinc-700">
-                    ·
-                  </span>
-                  <span className="block truncate pl-4 text-xs text-zinc-500 sm:min-w-0 sm:flex-1 sm:pl-0 dark:text-zinc-400">
-                    {skill.summary}
-                  </span>
+                  )}
                 </div>
 
+                {/* Col 2: Flex single-line summary aligned to exact same vertical edge */}
+                <span className="block min-w-0 truncate pl-4 text-xs text-zinc-500 md:pl-0 dark:text-zinc-400">
+                  {skill.summary}
+                </span>
+
+                {/* Col 3: Fixed-width aligned uppercase domain tag */}
+                <span className="hidden font-mono text-[10px] font-medium uppercase tracking-wider text-zinc-400 md:block md:text-right dark:text-zinc-500">
+                  {skill.domain}
+                </span>
+
+                {/* Col 4: Flush-right actions */}
                 <div
-                  className="flex shrink-0 items-center justify-end gap-1.5 pl-4 sm:justify-start sm:pl-0"
+                  className="flex shrink-0 items-center justify-end gap-1.5 pl-4 md:pl-0"
                   onClick={(e) => e.stopPropagation()}
                 >
-                  <span className="hidden font-mono text-[10px] uppercase tracking-wider text-zinc-400 md:inline dark:text-zinc-500">
-                    {skill.domain}
-                  </span>
 
                   {onToggleKitSkill && (
                     <button

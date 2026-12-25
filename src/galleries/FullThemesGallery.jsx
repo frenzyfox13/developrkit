@@ -113,31 +113,38 @@ export default function FullThemesGallery({
   const [copiedId, setCopiedId] = useState('');
   const [inspectedTheme, setInspectedTheme] = useState(() => {
     try {
-      const param = new URLSearchParams(window.location.search).get('theme');
+      const pathMatch = window.location.pathname.match(/^\/themes\/([^/]+)\/?$/i);
+      const param =
+        (pathMatch && pathMatch[1] ? decodeURIComponent(pathMatch[1]).trim() : '') ||
+        new URLSearchParams(window.location.search).get('theme');
       return param ? STARTER_THEMES.find((t) => t.id === param) || null : null;
     } catch {
       return null;
     }
   });
 
-  // Sync inspected theme to URL (?tab=themes&theme=<id>) for direct X sharing
+  // Sync inspected theme to clean canonical path (/themes/<slug>) for X sharing
   useEffect(() => {
     try {
       const url = new URL(window.location.href);
       if (inspectedTheme) {
-        url.searchParams.set('tab', 'themes');
-        url.searchParams.set('theme', inspectedTheme.id);
+        const next = `/themes/${encodeURIComponent(inspectedTheme.id)}`;
+        if (window.location.pathname !== next) {
+          window.history.replaceState(null, '', next);
+        }
+      } else if (/^\/themes\/[^/]+/i.test(window.location.pathname)) {
+        window.history.replaceState(null, '', '/?tab=themes');
       } else {
         url.searchParams.delete('theme');
+        window.history.replaceState(null, '', `${url.pathname}${url.search}`);
       }
-      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
     } catch {
       // Ignore history restrictions
     }
   }, [inspectedTheme]);
 
   const handleCopyThemeLink = async (theme) => {
-    const shareUrl = `${window.location.origin}/?tab=themes&theme=${encodeURIComponent(theme.id)}`;
+    const shareUrl = `https://developrkit.netlify.app/themes/${encodeURIComponent(theme.id)}`;
     try {
       await navigator.clipboard.writeText(shareUrl);
       setCopiedId(`${theme.id}-link`);

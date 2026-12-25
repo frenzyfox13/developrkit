@@ -114,13 +114,8 @@ export default function Navbar({
           <span className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-zinc-200 bg-zinc-50 text-zinc-900 transition-colors group-hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-100 dark:group-hover:border-zinc-700">
             <Layers className="h-4 w-4 shrink-0" />
           </span>
-          <span className="flex items-baseline gap-2">
-            <span className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
-              DeveloprKit
-            </span>
-            <span className="hidden rounded border border-zinc-200 px-1.5 py-0.5 font-mono text-[10px] font-medium text-zinc-500 sm:inline-block dark:border-zinc-800 dark:text-zinc-400">
-              v0.1
-            </span>
+          <span className="text-sm font-semibold tracking-tight text-zinc-900 dark:text-zinc-100">
+            DeveloprKit
           </span>
         </button>
 

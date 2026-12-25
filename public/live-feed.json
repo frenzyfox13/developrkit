@@ -1,6 +1,6 @@
 {
   "updatedAt": "2026-12-25T03:40:27Z",
-  "count": 100,
+  "count": 99,
   "items": [
     {
       "id": "5f850bcb52e1",
@@ -64,15 +64,6 @@
       "tag": "Launch",
       "date": "2026-12-25T02:37:40Z",
       "summary": "Show HN launch with 1 points on Hacker News."
-    },
-    {
-      "id": "36fbccaaa975",
-      "title": "andymai/gridfinity-layout-tool",
-      "url": "https://github.com/andymai/gridfinity-layout-tool",
-      "source": "GitHub UI",
-      "tag": "★ 698",
-      "date": "2026-12-25T02:03:12Z",
-      "summary": "A web app to plan drawer layouts with Gridfinity, a modular storage system that you 3D print. Design bins, and export baseplates as STL,..."
     },
     {
       "id": "7a07a9bc9e0c",

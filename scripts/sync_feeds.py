@@ -39,6 +39,25 @@ REQUEST_TIMEOUT = 15
 ITEMS_PER_SOURCE = 15
 SUMMARY_MAX_LEN = 140
 
+# Exclude off-theme launches (crypto proofs, Linux desktop apps, invoices, etc.)
+EXCLUDED_TOPIC_PATTERNS = re.compile(
+    r"\b("
+    r"crypto|zk-?proof|zero-?knowledge|blockchain|solidity|web3|defi|nft|tokenomics|"
+    r"bitcoin|ethereum|solana|wallet|smart contract|"
+    r"linux desktop|gnome|kde|hyprland|wayland|arch linux|nixos|systemd|kernel|"
+    r"invoice matching|accounts payable|erp|tax return|bookkeeping|payroll|"
+    r"bible study|cricket|elf64|c11|gridfinity|3d print|garmin|mutation testing|"
+    r"tree of life|archaeon|humanoid"
+    r")\b",
+    re.IGNORECASE,
+)
+
+
+def is_on_theme(item: dict) -> bool:
+    """Keep Live Radar focused on UI, web design, CSS, motion, and dev tools."""
+    haystack = f"{item.get('title', '')} {item.get('summary', '')}"
+    return not EXCLUDED_TOPIC_PATTERNS.search(haystack)
+
 ROOT_DIR = Path(__file__).resolve().parent.parent
 OUTPUT_PATH = ROOT_DIR / "public" / "live-feed.json"
 
@@ -340,12 +359,18 @@ def main() -> None:
         except Exception as exc:  # noqa: BLE001 - isolate per-source network errors
             print(f"[WARN] {name} failed: {exc}")
 
-    # Deduplicate by URL while preserving newest entries
+    # Filter out off-theme entries & deduplicate by URL while preserving newest
     deduped_by_url: dict[str, dict] = {}
+    skipped_off_theme = 0
     for item in collected:
+        if not is_on_theme(item):
+            skipped_off_theme += 1
+            continue
         url = item["url"]
         if url not in deduped_by_url:
             deduped_by_url[url] = item
+
+    print(f"[FILTER] Skipped {skipped_off_theme} off-theme items")
 
     sorted_items = sorted(
         deduped_by_url.values(),

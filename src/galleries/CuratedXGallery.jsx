@@ -8,7 +8,7 @@
 // Add or edit curated entries directly inside src/data/curatedX.json.
 // ============================================================================
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   ExternalLink,
@@ -21,7 +21,6 @@ import {
   Sparkles,
 } from 'lucide-react';
 import curatedXEntries from '../data/curatedX.json';
-import NativeSponsorCard from '../components/NativeSponsorCard.jsx';
 import ViewModeToggle from '../components/ViewModeToggle.jsx';
 
 export const CURATED_X_CATEGORIES = [
@@ -170,7 +169,7 @@ export default function CuratedXGallery({
           <div className="flex flex-wrap items-center justify-between gap-2 sm:justify-end">
             <span className="inline-flex h-8 items-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-2.5 text-[11px] font-medium text-zinc-600 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">
               <Sparkles className="h-3 w-3 shrink-0 text-amber-500" />
-              <span>Direct X links · Zero re-hosted media</span>
+              <span>Creator profiles &amp; refs · Zero re-hosted media</span>
             </span>
 
             <a
@@ -266,15 +265,10 @@ export default function CuratedXGallery({
             const profileUrl = `https://x.com/${item.creatorHandle}`;
 
             return (
-              <Fragment key={item.id}>
-                {filteredEntries.length >= 6 && idx === 5 && (
-                  <NativeSponsorCard
-                    variant="row"
-                    onOpenSponsor={onOpenSponsor}
-                  />
-                )}
-
-                <div className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40">
+              <div
+                key={item.id}
+                className="flex items-center justify-between gap-3 px-4 py-3 transition-colors hover:bg-zinc-50/80 dark:hover:bg-zinc-900/40"
+              >
                   <div className="flex min-w-0 flex-1 items-center gap-2.5">
                     <span
                       className={`hidden shrink-0 items-center whitespace-nowrap rounded border px-1.5 py-0.5 font-mono text-[10px] font-medium sm:inline-flex ${badgeStyle}`}
@@ -324,18 +318,13 @@ export default function CuratedXGallery({
                       rel="noopener noreferrer"
                       className="inline-flex h-7 items-center gap-1 whitespace-nowrap rounded-lg border border-zinc-900 bg-zinc-900 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
                     >
-                      <span>View</span>
+                      <span>{item.isProfileOnly ? 'Profile' : 'View'}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
                   </div>
                 </div>
-              </Fragment>
             );
           })}
-
-          {filteredEntries.length > 0 && filteredEntries.length < 6 && (
-            <NativeSponsorCard variant="row" onOpenSponsor={onOpenSponsor} />
-          )}
         </div>
       ) : (
         <div className="grid grid-cols-1 gap-4 md:grid-cols-2 lg:grid-cols-3">
@@ -347,15 +336,10 @@ export default function CuratedXGallery({
             const profileUrl = `https://x.com/${item.creatorHandle}`;
 
             return (
-              <Fragment key={item.id}>
-                {filteredEntries.length >= 6 && idx === 5 && (
-                  <NativeSponsorCard
-                    variant="directory"
-                    onOpenSponsor={onOpenSponsor}
-                  />
-                )}
-
-                <article className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700">
+              <article
+                key={item.id}
+                className="flex flex-col justify-between overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+              >
                   <div className="p-4">
                     {/* Top Metadata Row: Category Badge & Added Date */}
                     <div className="flex items-center justify-between gap-2">
@@ -367,7 +351,7 @@ export default function CuratedXGallery({
 
                       <span className="inline-flex shrink-0 items-center gap-1 font-mono text-[10px] text-zinc-400 dark:text-zinc-500">
                         <Calendar className="h-3 w-3 shrink-0" />
-                        <span>{item.addedDate}</span>
+                        <span>{item.addedDate || 'Creator ref'}</span>
                       </span>
                     </div>
 
@@ -416,7 +400,7 @@ export default function CuratedXGallery({
                       rel="noopener noreferrer"
                       className="inline-flex h-8 items-center justify-center gap-1.5 whitespace-nowrap rounded-md border border-zinc-900 bg-zinc-900 px-2.5 text-[11px] font-medium text-white transition-colors hover:bg-zinc-800 dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
                     >
-                      <span>View on X</span>
+                      <span>{item.isProfileOnly ? 'Creator Profile' : 'View on X'}</span>
                       <ExternalLink className="h-3 w-3 shrink-0" />
                     </a>
 
@@ -434,16 +418,8 @@ export default function CuratedXGallery({
                     </button>
                   </div>
                 </article>
-              </Fragment>
             );
           })}
-
-          {filteredEntries.length > 0 && filteredEntries.length < 6 && (
-            <NativeSponsorCard
-              variant="directory"
-              onOpenSponsor={onOpenSponsor}
-            />
-          )}
         </div>
       )}
     </div>

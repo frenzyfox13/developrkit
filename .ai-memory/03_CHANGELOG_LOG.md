@@ -4,6 +4,56 @@ Record every completed change here in reverse chronological order (newest entrie
 
 ---
 
+## [2026-12-25]
+### Added — Static SEO Pre-Rendering (`105` Pages + `sitemap.xml`) & Clean Canonical Routes
+- Backed up `.ai-memory/*.md` to `.ai-memory/backups/2026-12-25-seo-prerender/`.
+- Created [scripts/prerender_seo.mjs](file:///d:/projects/developrkit/scripts/prerender_seo.mjs) (zero dependencies, pure Node ESM; reads `public/r/registry.json` for Lab items so zero `.jsx` imports are needed in Node) and wired it after `vite build` in [package.json](file:///d:/projects/developrkit/package.json).
+- Generates `105` static HTML pages (`24` alternatives + `3` stacks + `30` themes + `23` skills + `25` lab) with unique `<title>`, `<meta name="description">`, canonical URLs, OG/Twitter tags, JSON-LD, semantic fallback HTML inside `<div id="root">`, and valid `dist/sitemap.xml` (`106` URLs).
+- Updated [App.jsx](file:///d:/projects/developrkit/src/App.jsx), [AlternativesGallery.jsx](file:///d:/projects/developrkit/src/galleries/AlternativesGallery.jsx), [InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx), [FullThemesGallery.jsx](file:///d:/projects/developrkit/src/galleries/FullThemesGallery.jsx), and [AgentSkillsGallery.jsx](file:///d:/projects/developrkit/src/galleries/AgentSkillsGallery.jsx) to parse `/alternatives/:slug`, `/themes/:slug`, `/skills/:slug`, and `/lab/:slug` on load and copy clean canonical URLs (keeping `/drop/:slug` and `?tab=...&item=...` working).
+- Verified `netlify.toml` & `public/_redirects` already use non-forced `/* /index.html 200`, so Netlify serves pre-rendered HTML files directly to crawlers and visitors.
+
+### Removed — `v0.1` Badge in Navbar
+- Removed the legacy `v0.1` badge next to **DeveloprKit** in [Navbar.jsx](file:///d:/projects/developrkit/src/components/Navbar.jsx) for a cleaner, calmer header.
+
+### Updated — Hero X Pill, Strict AI Skills Grid & Alternatives List/Grid View
+- Upgraded Hero `@mujebolnedo` link in [App.jsx](file:///d:/projects/developrkit/src/App.jsx) into a crisp **Follow `@mujebolnedo`** pill button right beside **Explore Interactive Lab**.
+- Locked desktop rows in [AgentSkillsGallery.jsx](file:///d:/projects/developrkit/src/galleries/AgentSkillsGallery.jsx) into a strict 4-column CSS grid (`md:grid-cols-[270px_minmax(0,1fr)_96px_auto]`) so every description, uppercase domain tag, and action row aligns vertically.
+- Added primary `language` (`TypeScript`, `Python`, `Go`, `Rust`, `Clojure`, `PHP`, `C++`) to all 24 entries in [alternatives.js](file:///d:/projects/developrkit/src/data/alternatives.js).
+- Added a **List / Grid** switcher (`ViewModeToggle`) to [AlternativesGallery.jsx](file:///d:/projects/developrkit/src/galleries/AlternativesGallery.jsx) featuring an `awesomeosai.com`-style aligned table view (`Icons | Name | 1-line summary | Language | ★ Stars | License | Copy Link | ↗`) plus the 3-token metadata footer (`language · ★ stars · license`) on Grid cards.
+- Logged post-holiday reminder to flip default Lab component back to `AiStatusOrbPill` or `WebGLAurora` in [02_FEATURES_STATE.md](file:///d:/projects/developrkit/.ai-memory/02_FEATURES_STATE.md).
+
+### Added — 24 Open-Source Alternatives, 3 Starter Stacks, Quick Filters & Cached GitHub Stars
+- Expanded [alternatives.js](file:///d:/projects/developrkit/src/data/alternatives.js) from `12` to `24` curated swaps (adding Open WebUI, Perplexica, bolt.diy, n8n, Kokoro, Whisper, Excalidraw, Umami, Listmonk, Mattermost, OBS Studio, and Appsmith) with `tags`, `savingsNote`, `paidIcon`/`ossIcon`, `ossAccent`, and new `Analytics` category.
+- Added `STARTER_STACKS` (`stack-indie-saas`, `stack-design-content`, `stack-local-ai`) and `QUICK_FILTER_CHIPS` (`Self-host`, `Local-first`, `Docker`, `MIT License`, `Apache-2.0`).
+- Created [githubStars.js](file:///d:/projects/developrkit/src/utils/githubStars.js) for 24h `localStorage`-cached, deduped GitHub star count lookups with silent fallback.
+- Upgraded [AlternativesGallery.jsx](file:///d:/projects/developrkit/src/galleries/AlternativesGallery.jsx) with the 3-card **Starter Stacks** strip (overlapped mini logos, click-to-filter, deep-link `?tab=alternatives&item=<stack-slug>`), stackable quick-filter chips, quiet GitHub `★` pills, and a `"Suggest a Swap ↗"` footer link.
+- Verified `awesomeosai.com` UI in Playwright and updated [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js).
+
+### Updated — Logo-First Redesign for Open-Source Alternatives Cards
+- Added `paidIcon`, `ossIcon` (`simple-icons` slugs), and `ossAccent` hex tints to all 12 entries in [alternatives.js](file:///d:/projects/developrkit/src/data/alternatives.js).
+- Redesigned [AlternativesGallery.jsx](file:///d:/projects/developrkit/src/galleries/AlternativesGallery.jsx) cards with a spacious visual logo-swap header (40×40 muted Paid tile → arrow → 44×44 brand-tinted OSS tile via Iconify `simple-icons` CDN with automatic monogram fallback), 1 quiet top-right license pill, bold 18px OSS title + `Replaces <Paid> · Self-hostable` subtitle, calm 2-line description, and decluttered action row (`Visit ↗` primary button + 36×36 GitHub & Link icon buttons with green Check flash).
+
+### Updated — Temporarily Hid Curated from X Tab
+- Commented out `curated-x` (`X Curated`) in [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js), [App.jsx](file:///d:/projects/developrkit/src/App.jsx), and [CommandSearch.jsx](file:///d:/projects/developrkit/src/components/CommandSearch.jsx) until entries are replaced with verified direct X post URLs (`10` active single-row tabs). Source files (`CuratedXGallery.jsx` and `curatedX.json`) remain preserved.
+
+### Added — Open-Source Alternatives Tab (`?tab=alternatives`) & Direct Deep-Links (`?tab=...&item=<slug>`)
+- Backed up `.ai-memory/*.md` to `.ai-memory/backups/2026-12-25-cleanup-oss-alts/`.
+- Created [alternatives.js](file:///d:/projects/developrkit/src/data/alternatives.js) with 12 Paid -> Open-Source swaps (`Figma -> Penpot`, `Framer -> Webstudio`, `Notion -> AFFiNE`, `Linear -> Plane`, `Loom -> Cap`, `Vercel -> Coolify`, `Postman -> Hoppscotch`, `Firebase -> Supabase`, `Airtable -> NocoDB`, `Calendly -> Cal.com`, `Mixpanel -> PostHog`, `Sentry -> GlitchTip`).
+- Created [AlternativesGallery.jsx](file:///d:/projects/developrkit/src/galleries/AlternativesGallery.jsx) with search, category filter pills with live counts, two-side Paid -> Open-Source comparison cards, `Visit` / `GitHub` / `Link` (`?tab=alternatives&item=<slug>`) buttons, smooth scroll, and 2-second highlight ring on deep-link load.
+- Registered `Alternatives` in [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js), [App.jsx](file:///d:/projects/developrkit/src/App.jsx), and [CommandSearch.jsx](file:///d:/projects/developrkit/src/components/CommandSearch.jsx).
+- Wired `?item=<slug>` deep-link parsing, URL sync, 2-second highlight ring, and canonical `https://developrkit.netlify.app/?tab=...&item=<slug>` Copy Link buttons across [InteractiveLabGallery.jsx](file:///d:/projects/developrkit/src/galleries/InteractiveLabGallery.jsx) (with legacy `?c=` fallback) and [ToolsGallery.jsx](file:///d:/projects/developrkit/src/galleries/ToolsGallery.jsx) (new header **Copy Link** button).
+
+### Fixed — Layout Chrome Overlaps, Tab Clipping, Hero Polish, Off-Theme Tools, Curated X & Live Radar
+- Removed floating bottom-left `<SponsorPill />` from [App.jsx](file:///d:/projects/developrkit/src/App.jsx) so it never overlaps footer copyright text; lifted [SupportToast.jsx](file:///d:/projects/developrkit/src/components/SupportToast.jsx) to `bottom-16 right-4` to stay clear of the bottom-right Netlify badge.
+- Removed repeated `NativeSponsorCard` AD cards from [ColorPalettesGallery.jsx](file:///d:/projects/developrkit/src/galleries/ColorPalettesGallery.jsx), [SvgIconsGallery.jsx](file:///d:/projects/developrkit/src/galleries/SvgIconsGallery.jsx), and [CuratedXGallery.jsx](file:///d:/projects/developrkit/src/galleries/CuratedXGallery.jsx), keeping Navbar **Sponsor** + 1 subtle placement in `DirectoryGallery.jsx`.
+- Compacted all 11 tab labels in [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js) and tightened tab padding/gap in [App.jsx](file:///d:/projects/developrkit/src/App.jsx) so every tab fits single-row on desktop without horizontal clipping.
+- Added `text-balance` and `whitespace-nowrap` on `"ready to ship."` in the Hero `<h1>` (`App.jsx`) to eliminate the orphan `"ship."` wrap, and fixed `Glass ui alarm` -> `Glass UI Alarm` in [xDrops.json](file:///d:/projects/developrkit/src/data/xDrops.json).
+- Removed off-theme `JSON & TS`, `Regex Tester`, and `JWT Decoder` from [ToolsGallery.jsx](file:///d:/projects/developrkit/src/galleries/ToolsGallery.jsx), [tabs.js](file:///d:/projects/developrkit/src/data/tabs.js), and [CommandSearch.jsx](file:///d:/projects/developrkit/src/components/CommandSearch.jsx) (`8` UI/design tools remaining).
+- Cleaned placeholder `x.com/search?q=from%3A...` URLs and identical `2026-12-11` dates in [curatedX.json](file:///d:/projects/developrkit/src/data/curatedX.json); updated [CuratedXGallery.jsx](file:///d:/projects/developrkit/src/galleries/CuratedXGallery.jsx) to clearly label profile references (`"Creator Profile"` / `"Creator ref"`).
+- Added `EXCLUDED_TOPIC_PATTERNS` filtering inside [sync_feeds.py](file:///d:/projects/developrkit/scripts/sync_feeds.py) and re-filtered [live-feed.json](file:///d:/projects/developrkit/public/live-feed.json) (`100 -> 93` items, removed 7 off-theme entries).
+
+---
+
 ## [2026-12-21]
 ### Added — `HolidayStatusPill` Festive AI Status Companion (`25` Lab / `55` Registry Items)
 - Added [HolidayStatusPill.jsx](file:///d:/projects/developrkit/src/components/lab/HolidayStatusPill.jsx) (inline SVG Santa, Reindeer & Tree companions with `idle | thinking | writing | searching | done` states, zero dependencies, adaptive light/dark).

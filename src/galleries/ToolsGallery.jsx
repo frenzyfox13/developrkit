@@ -33,21 +33,37 @@ import {
   Maximize2,
   X,
   ArrowUpDown,
+  Link2,
 } from 'lucide-react';
 
+const CANONICAL_SITE_URL = 'https://developrkit.netlify.app';
+
 const SUB_TOOLS = [
-  { id: 'shades', label: 'Shade Generator' },
-  { id: 'contrast', label: 'Contrast Checker' },
-  { id: 'mesh', label: 'Mesh & Patterns' },
-  { id: 'waves', label: 'Wave Divider' },
-  { id: 'clamp', label: 'CSS clamp()' },
-  { id: 'bezier', label: 'Cubic-Bezier' },
-  { id: 'json', label: 'JSON & TS' },
-  { id: 'regex', label: 'Regex Tester' },
-  { id: 'jwt', label: 'JWT Decoder' },
-  { id: 'og', label: 'OG & Favicon' },
-  { id: 'mocks', label: 'Mock & Avatars' },
+  { id: 'shades', slug: 'shade-generator', label: 'Shade Generator' },
+  { id: 'contrast', slug: 'contrast-checker', label: 'Contrast Checker' },
+  { id: 'mesh', slug: 'mesh-patterns', label: 'Mesh & Patterns' },
+  { id: 'waves', slug: 'wave-divider', label: 'Wave Divider' },
+  { id: 'clamp', slug: 'css-clamp', label: 'CSS clamp()' },
+  { id: 'bezier', slug: 'cubic-bezier', label: 'Cubic-Bezier' },
+  { id: 'og', slug: 'og-favicon', label: 'OG & Favicon' },
+  { id: 'mocks', slug: 'mock-avatars', label: 'Mock & Avatars' },
 ];
+
+function resolveToolFromItemSlug(raw) {
+  const clean = String(raw || '').trim().toLowerCase();
+  if (!clean) return null;
+  const direct = SUB_TOOLS.find((t) => t.id === clean || t.slug === clean);
+  if (direct) return direct.id;
+  if (clean.includes('shade')) return 'shades';
+  if (clean.includes('contrast') || clean.includes('wcag')) return 'contrast';
+  if (clean.includes('mesh') || clean.includes('pattern') || clean.includes('gradient')) return 'mesh';
+  if (clean.includes('wave') || clean.includes('divider')) return 'waves';
+  if (clean.includes('clamp') || clean.includes('fluid')) return 'clamp';
+  if (clean.includes('bezier') || clean.includes('easing')) return 'bezier';
+  if (clean.includes('og') || clean.includes('favicon')) return 'og';
+  if (clean.includes('mock') || clean.includes('avatar')) return 'mocks';
+  return null;
+}
 
 const MESH_PRESETS = [
   {
@@ -556,8 +572,50 @@ export default function ToolsGallery({
 }) {
   const notify = showToast || onShowToast || (() => {});
 
-  const [activeTool, setActiveTool] = useState('shades'); // 'shades' | 'contrast' | 'mesh' | 'waves'
+  const [activeTool, setActiveTool] = useState(() => {
+    try {
+      const itemParam = new URLSearchParams(window.location.search).get('item');
+      return resolveToolFromItemSlug(itemParam) || 'shades';
+    } catch {
+      return 'shades';
+    }
+  });
   const [copiedKey, setCopiedKey] = useState('');
+  const [isDeepLinkHighlighted, setIsDeepLinkHighlighted] = useState(false);
+
+  // Trigger a subtle 2-second highlight ring when arriving via ?tab=tools&item=...
+  useEffect(() => {
+    try {
+      const itemParam = new URLSearchParams(window.location.search).get('item');
+      if (resolveToolFromItemSlug(itemParam)) {
+        setIsDeepLinkHighlighted(true);
+        const timer = setTimeout(() => setIsDeepLinkHighlighted(false), 2200);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Ignore query parsing errors
+    }
+    return undefined;
+  }, []);
+
+  // Keep URL synced to ?tab=tools&item=<slug>
+  useEffect(() => {
+    const current = SUB_TOOLS.find((t) => t.id === activeTool) || SUB_TOOLS[0];
+    try {
+      const url = new URL(window.location.href);
+      url.searchParams.set('tab', 'tools');
+      url.searchParams.set('item', current.slug);
+      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+    } catch {
+      // Ignore history API restrictions
+    }
+  }, [activeTool]);
+
+  const handleCopyToolLink = () => {
+    const current = SUB_TOOLS.find((t) => t.id === activeTool) || SUB_TOOLS[0];
+    const shareUrl = `${CANONICAL_SITE_URL}/?tab=tools&item=${encodeURIComponent(current.slug)}`;
+    copyText(shareUrl, `Copied direct link to ${current.label}!`, 'tool-share-link');
+  };
 
   // Shade Generator state
   const [baseHex, setBaseHex] = useState('#6366F1');
@@ -611,12 +669,6 @@ export default function ToolsGallery({
       setActiveTool('clamp');
     } else if (q.includes('bezier') || q.includes('easing')) {
       setActiveTool('bezier');
-    } else if (q.includes('json') || q.includes('typescript')) {
-      setActiveTool('json');
-    } else if (q.includes('regex')) {
-      setActiveTool('regex');
-    } else if (q.includes('jwt') || q.includes('token')) {
-      setActiveTool('jwt');
     } else if (
       q.includes('favicon') ||
       q.includes('opengraph') ||
@@ -967,24 +1019,46 @@ export default function ToolsGallery({
       {/* --------------------------------------------------------------------
           Sub-Tool Switcher Header
          -------------------------------------------------------------------- */}
-      <div className="flex flex-col gap-3 rounded-xl border border-zinc-200 bg-zinc-50/60 p-3 sm:flex-row sm:items-center sm:justify-between sm:p-4 dark:border-zinc-800 dark:bg-zinc-900/30">
-        <div className="flex items-center gap-2.5">
-          <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
-            <Wrench className="h-4 w-4" />
-          </span>
-          <div>
-            <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-              Color, SVG &amp; Dev Utilities Studio
-            </h2>
-            <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
-              11 browser-local frontend, color &amp; developer utilities with zero backend calls.
-            </p>
+      <div
+        className={`flex flex-col gap-3 rounded-xl border bg-zinc-50/60 p-3 transition-all duration-300 sm:p-4 dark:bg-zinc-900/30 ${
+          isDeepLinkHighlighted
+            ? 'border-sky-500 ring-2 ring-sky-400/50 ring-offset-2 ring-offset-[#FAF8F5] dark:border-sky-400 dark:ring-sky-500/40 dark:ring-offset-zinc-950'
+            : 'border-zinc-200 dark:border-zinc-800'
+        }`}
+      >
+        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-zinc-200 bg-white text-zinc-800 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-200">
+              <Wrench className="h-4 w-4" />
+            </span>
+            <div>
+              <h2 className="text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                Color, SVG &amp; UI Design Studio
+              </h2>
+              <p className="text-[11px] text-zinc-500 dark:text-zinc-400">
+                8 browser-local UI, color &amp; motion utilities with zero backend calls.
+              </p>
+            </div>
           </div>
+
+          <button
+            type="button"
+            onClick={handleCopyToolLink}
+            className="inline-flex h-8 shrink-0 items-center justify-center gap-1.5 whitespace-nowrap rounded-lg border border-zinc-200 bg-white px-3 text-xs font-medium text-zinc-700 transition-colors hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-300 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100"
+            title="Copy direct share link to the active tool"
+          >
+            {copiedKey === 'tool-share-link' ? (
+              <Check className="h-3.5 w-3.5 shrink-0 text-emerald-500" />
+            ) : (
+              <Link2 className="h-3.5 w-3.5 shrink-0" />
+            )}
+            <span>{copiedKey === 'tool-share-link' ? 'Copied!' : 'Copy Link'}</span>
+          </button>
         </div>
 
         <div
           role="tablist"
-          aria-label="Frontend and color studio tools"
+          aria-label="UI and color studio tools"
           className="flex flex-wrap gap-1 rounded-lg border border-zinc-200 bg-white p-1 dark:border-zinc-800 dark:bg-zinc-950"
         >
           {SUB_TOOLS.map((tool) => (
@@ -1975,9 +2049,9 @@ export default function ToolsGallery({
       )}
 
       {/* ====================================================================
-          TOOLS 5–9: Browser-Local Frontend & Dev Utilities
+          TOOLS 5–6: Browser-Local UI Motion & Fluid Typography Utilities
          ==================================================================== */}
-      {['clamp', 'bezier', 'json', 'regex', 'jwt'].includes(activeTool) && (
+      {['clamp', 'bezier'].includes(activeTool) && (
         <Suspense
           fallback={
             <div className="rounded-xl border border-zinc-200 bg-white p-8 text-center text-xs text-zinc-500 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400">

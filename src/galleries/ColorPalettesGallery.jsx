@@ -11,8 +11,7 @@
 // Customize curated palettes in CURATED_PALETTES or templates in helpers below.
 // ============================================================================
 
-import { Fragment, useEffect, useMemo, useState } from 'react';
-import NativeSponsorCard from '../components/NativeSponsorCard.jsx';
+import { useEffect, useMemo, useState } from 'react';
 import {
   Search,
   LayoutTemplate,
@@ -590,15 +589,10 @@ export default function ColorPalettesGallery({
             const promptCopied = copiedId === `${palette.id}-prompt`;
 
             return (
-              <Fragment key={palette.id}>
-                {visiblePalettes.length >= 6 && idx === 5 && (
-                  <NativeSponsorCard
-                    variant="directory"
-                    onOpenSponsor={onOpenSponsor}
-                  />
-                )}
-
-                <article className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700">
+              <article
+                key={palette.id}
+                className="flex flex-col overflow-hidden rounded-xl border border-zinc-200 bg-white transition-colors hover:border-zinc-300 dark:border-zinc-800 dark:bg-zinc-950 dark:hover:border-zinc-700"
+              >
                 {/* Card Header: Palette Name + Curated/Tone Tag + Pin to Kit */}
                 <div className="flex items-center justify-between gap-2 border-b border-zinc-100 px-3.5 py-2.5 dark:border-zinc-900">
                   <div className="flex min-w-0 items-center gap-2">
@@ -800,7 +794,6 @@ export default function ColorPalettesGallery({
                   </button>
                 </div>
               </article>
-              </Fragment>
             );
           })}
         </div>

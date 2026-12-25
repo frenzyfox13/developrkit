@@ -22,6 +22,7 @@ import {
   Eye,
   Cpu,
   AtSign,
+  ArrowLeftRight,
 } from 'lucide-react';
 
 import Navbar from './components/Navbar.jsx';
@@ -30,7 +31,6 @@ import LiveRadarTicker from './components/LiveRadarTicker.jsx';
 import FeaturedStrip from './components/FeaturedStrip.jsx';
 import AiDocsModal from './components/AiDocsModal.jsx';
 import StarterKitDrawer from './components/StarterKitDrawer.jsx';
-import SponsorPill from './components/SponsorPill.jsx';
 import SupportToast from './components/SupportToast.jsx';
 import Toast from './components/Toast.jsx';
 import AgentSkillsGallery from './galleries/AgentSkillsGallery.jsx';
@@ -54,7 +54,10 @@ const ToolsGallery = lazy(() => import('./galleries/ToolsGallery.jsx'));
 const InteractiveLabGallery = lazy(() =>
   import('./galleries/InteractiveLabGallery.jsx')
 );
-const CuratedXGallery = lazy(() => import('./galleries/CuratedXGallery.jsx'));
+// const CuratedXGallery = lazy(() => import('./galleries/CuratedXGallery.jsx')); // Hidden until verified X post links are ready
+const AlternativesGallery = lazy(() =>
+  import('./galleries/AlternativesGallery.jsx')
+);
 const DropGatePage = lazy(() => import('./components/DropGatePage.jsx'));
 const MakeDropPage = lazy(() => import('./components/MakeDropPage.jsx'));
 
@@ -95,6 +98,23 @@ function decodeKitBase64Url(encoded) {
   const binary = atob(padded);
   const bytes = Uint8Array.from(binary, (c) => c.charCodeAt(0));
   return JSON.parse(new TextDecoder().decode(bytes));
+}
+
+// Resolve clean SEO path routes (/alternatives/:slug, /themes/:slug, /skills/:slug, /lab/:slug)
+function resolveCleanSectionRoute() {
+  try {
+    const pathname = window.location.pathname || '/';
+    const match = pathname.match(/^\/(alternatives|themes|skills|lab)(?:\/([^/]+))?\/?$/i);
+    if (match) {
+      return {
+        tab: match[1].toLowerCase(),
+        slug: match[2] ? decodeURIComponent(match[2]) : '',
+      };
+    }
+  } catch {
+    // Ignore malformed paths
+  }
+  return { tab: '', slug: '' };
 }
 
 // Resolve standalone /make-drop, /drop/:slug, or /drop?d=... routes cleanly
@@ -142,6 +162,7 @@ const TAB_ICONS = {
   skills: Bot,
   tools: Wrench,
   lab: Cpu,
+  alternatives: ArrowLeftRight,
   'curated-x': AtSign,
 };
 
@@ -183,6 +204,10 @@ export default function App() {
 
   const [activeTab, setActiveTab] = useState(() => {
     try {
+      const cleanRoute = resolveCleanSectionRoute();
+      if (cleanRoute.tab && DIRECTORY_TABS.some((tab) => tab.id === cleanRoute.tab)) {
+        return cleanRoute.tab;
+      }
       const param = new URLSearchParams(window.location.search).get('tab');
       if (param && DIRECTORY_TABS.some((tab) => tab.id === param)) {
         return param;
@@ -301,12 +326,21 @@ export default function App() {
     if (dropRoute.mode !== 'gallery') return;
     try {
       const url = new URL(window.location.href);
+      const cleanRoute = resolveCleanSectionRoute();
+      // Preserve clean SEO path URLs like /alternatives/figma-penpot on initial load
+      if (cleanRoute.tab === activeTab && cleanRoute.slug) {
+        return;
+      }
       if (url.searchParams.get('tab') !== activeTab) {
         url.searchParams.set('tab', activeTab);
         if (activeTab !== 'lab') url.searchParams.delete('c');
         if (activeTab !== 'skills') url.searchParams.delete('skill');
         if (activeTab !== 'themes') url.searchParams.delete('theme');
-        window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+        if (!['alternatives', 'lab', 'tools'].includes(activeTab)) {
+          url.searchParams.delete('item');
+        }
+        const nextPath = cleanRoute.tab ? '/' : url.pathname;
+        window.history.replaceState(null, '', `${nextPath}${url.search}`);
       }
     } catch {
       // Ignore history API restrictions
@@ -860,9 +894,9 @@ export default function App() {
             )}
           </div>
 
-          <h1 className="mx-auto mt-5 max-w-2xl text-4xl font-semibold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
+          <h1 className="mx-auto mt-5 max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
             UI kits worth your time,{' '}
-            <span className="font-serif-accent text-[1.12em] font-normal text-zinc-800 dark:text-zinc-200">
+            <span className="font-serif-accent whitespace-nowrap text-[1.12em] font-normal text-zinc-800 dark:text-zinc-200">
               ready to ship.
             </span>
           </h1>
@@ -871,7 +905,7 @@ export default function App() {
             AI skills, interactive motion components, icons, palettes, and themes — free, browser-local, and zero login.
           </p>
 
-          <div className="mt-6 flex flex-wrap items-center justify-center gap-4">
+          <div className="mt-6 flex flex-wrap items-center justify-center gap-3">
             <button
               type="button"
               onClick={() => {
@@ -888,10 +922,10 @@ export default function App() {
               href="https://x.com/mujebolnedo"
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 text-xs text-zinc-500 transition-colors hover:text-zinc-900 dark:text-zinc-400 dark:hover:text-zinc-100"
+              className="inline-flex h-10 items-center gap-2 rounded-full border border-zinc-900 bg-zinc-900 px-5 text-sm font-medium text-white shadow-sm transition-all hover:-translate-y-0.5 hover:bg-zinc-800 hover:shadow dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900 dark:hover:bg-zinc-200"
             >
-              <span>New drops on X</span>
-              <span className="font-medium text-zinc-800 dark:text-zinc-200">@mujebolnedo</span>
+              <span aria-hidden="true" className="text-sm leading-none">𝕏</span>
+              <span>Follow @mujebolnedo</span>
             </a>
           </div>
         </section>
@@ -931,7 +965,7 @@ export default function App() {
           <div
             role="tablist"
             aria-label="Resource categories"
-            className="dk-no-scrollbar flex items-center gap-1.5 overflow-x-auto border-b border-zinc-200 pb-3 dark:border-zinc-800"
+            className="dk-no-scrollbar flex items-center gap-1 overflow-x-auto border-b border-zinc-200 pb-3 dark:border-zinc-800"
           >
             {DIRECTORY_TABS.map((tab) => {
               const Icon = TAB_ICONS[tab.id];
@@ -949,7 +983,7 @@ export default function App() {
                     }
                     setActiveTab(tab.id);
                   }}
-                  className={`inline-flex h-8 shrink-0 items-center gap-2 whitespace-nowrap rounded-lg border px-3 text-xs font-medium transition-colors ${
+                  className={`inline-flex h-8 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-lg border px-2.5 text-xs font-medium transition-colors ${
                     isSelected
                       ? 'border-zinc-900 bg-zinc-900 text-white dark:border-zinc-100 dark:bg-zinc-100 dark:text-zinc-900'
                       : 'border-zinc-200 bg-white text-zinc-600 hover:border-zinc-300 hover:bg-zinc-50 hover:text-zinc-900 dark:border-zinc-800 dark:bg-zinc-950 dark:text-zinc-400 dark:hover:border-zinc-700 dark:hover:bg-zinc-900 dark:hover:text-zinc-100'
@@ -1056,19 +1090,21 @@ export default function App() {
                     }
                   />
                 </div>
-              ) : activeTab === 'curated-x' ? (
+              ) : activeTab === 'alternatives' ? (
                 <div role="tabpanel">
-                  <CuratedXGallery
+                  <AlternativesGallery
                     searchQuery={searchQuery}
                     onSearchChange={setSearchQuery}
                     initialSearchSeed={
-                      tabSearchSeed.tab === 'curated-x' ? tabSearchSeed : null
+                      tabSearchSeed.tab === 'alternatives'
+                        ? tabSearchSeed
+                        : null
                     }
-                    onOpenSponsor={() => setIsSponsorOpen(true)}
                     showToast={showToast}
                   />
                 </div>
               ) : (
+                // CuratedXGallery hidden for now — re-enable in tabs.js & here once direct X post URLs are ready
                 <div role="tabpanel">
                   <InteractiveLabGallery
                     searchQuery={searchQuery}
@@ -1218,6 +1254,7 @@ export default function App() {
               if (
                 tabId === 'directory' ||
                 tabId === 'skills' ||
+                tabId === 'alternatives' ||
                 tabId === 'curated-x'
               ) {
                 setSearchQuery(itemQuery);
@@ -1273,10 +1310,7 @@ export default function App() {
         showToast={showToast}
       />
 
-      {/* Dismissible Bottom-Left Sponsor Pill */}
-      <SponsorPill />
-
-      {/* Dismissible Support Card (45s delay) */}
+      {/* Dismissible Support Card (45s delay, lifted clear of bottom badges) */}
       <SupportToast />
 
       {/* Reusable Bottom-Right Copy Feedback Toast */}

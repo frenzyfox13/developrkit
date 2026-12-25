@@ -82,7 +82,7 @@ export default function SupportToast() {
     <aside
       role="dialog"
       aria-label="Support DeveloprKit"
-      className={`fixed bottom-4 right-4 z-40 w-[calc(100vw-2rem)] max-w-xs rounded-xl border border-zinc-200 bg-white p-3.5 shadow-xl transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-950 ${
+      className={`fixed bottom-16 right-4 z-40 w-[calc(100vw-2rem)] max-w-xs rounded-xl border border-zinc-200 bg-white p-3.5 shadow-xl transition-all duration-300 dark:border-zinc-800 dark:bg-zinc-950 ${
         isEntered ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
       }`}
     >

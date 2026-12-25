@@ -27,6 +27,7 @@ import {
   Bot,
   Cpu,
   AtSign,
+  ArrowLeftRight,
   X,
 } from 'lucide-react';
 import { DIRECTORY_TABS } from '../data/tabs.js';
@@ -35,7 +36,8 @@ import { UI_BLOCKS } from '../data/uiBlocks.js';
 import { DIRECTORY_SITES } from '../data/directorySites.js';
 import { AGENT_SKILLS } from '../data/agentSkills.js';
 import { LAB_COMPONENTS } from '../data/labComponents.js';
-import curatedXEntries from '../data/curatedX.json';
+import { OSS_ALTERNATIVES } from '../data/alternatives.js';
+// import curatedXEntries from '../data/curatedX.json'; // Hidden with X Curated tab
 import { STARTER_PAIRINGS } from '../galleries/FontPairingsGallery.jsx';
 import { CURATED_PALETTES } from '../galleries/ColorPalettesGallery.jsx';
 
@@ -56,6 +58,8 @@ const RESOURCE_BADGE_STYLES = {
   Lab: 'border-fuchsia-200 bg-fuchsia-50 text-fuchsia-700 dark:border-fuchsia-900/60 dark:bg-fuchsia-950/40 dark:text-fuchsia-300',
   'Curated X':
     'border-sky-200 bg-sky-50 text-sky-700 dark:border-sky-900/60 dark:bg-sky-950/40 dark:text-sky-300',
+  Alternative:
+    'border-emerald-200 bg-emerald-50 text-emerald-700 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300',
   Illustration:
     'border-orange-200 bg-orange-50 text-orange-700 dark:border-orange-900/60 dark:bg-orange-950/40 dark:text-orange-300',
 };
@@ -70,6 +74,7 @@ const RESOURCE_ICONS = {
   Tool: Wrench,
   Lab: Cpu,
   'Curated X': AtSign,
+  Alternative: ArrowLeftRight,
   Illustration: Sparkles,
 };
 
@@ -265,24 +270,6 @@ export default function CommandSearch({
         searchValue: 'bezier easing',
       },
       {
-        id: 'tool-json',
-        title: 'JSON Formatter & JSON -> TypeScript',
-        subtitle: 'Format, minify, sort keys, or generate TypeScript interfaces from JSON.',
-        searchValue: 'json typescript',
-      },
-      {
-        id: 'tool-regex',
-        title: 'Regex Tester',
-        subtitle: 'Test regular expressions live with flags, presets, highlights & capture groups.',
-        searchValue: 'regex',
-      },
-      {
-        id: 'tool-jwt',
-        title: 'JWT Decoder',
-        subtitle: 'Decode JWT header, payload, iat/exp timestamps locally in your browser.',
-        searchValue: 'jwt',
-      },
-      {
         id: 'tool-og',
         title: 'OG Image (1200×630) & Social Card Maker',
         subtitle: 'Design 1200×630 OpenGraph / Twitter cards on canvas and export PNG + <meta> tags.',
@@ -329,19 +316,36 @@ export default function CommandSearch({
       }
     });
 
-    // 9. Curated from X (Creator Feed)
-    curatedXEntries.forEach((entry) => {
+    // 9. Curated from X (temporarily hidden until direct X post links are added)
+    // curatedXEntries.forEach((entry) => {
+    //   const hay =
+    //     `${entry.title} @${entry.creatorHandle} ${entry.category} ${(entry.tags || []).join(' ')}`.toLowerCase();
+    //   if (hay.includes(clean)) {
+    //     results.push({
+    //       id: `curated-x-${entry.id}`,
+    //       kind: 'Curated X',
+    //       tabId: 'curated-x',
+    //       searchValue: entry.creatorHandle,
+    //       title: entry.title,
+    //       subtitle: `@${entry.creatorHandle} · ${entry.category}`,
+    //       url: entry.xPostUrl,
+    //     });
+    //   }
+    // });
+
+    // 9b. Open-Source Alternatives (Paid -> OSS)
+    OSS_ALTERNATIVES.forEach((alt) => {
       const hay =
-        `${entry.title} @${entry.creatorHandle} ${entry.category} ${(entry.tags || []).join(' ')}`.toLowerCase();
+        `${alt.paidName} ${alt.ossName} ${alt.license} ${alt.category} ${alt.whySwitch} open source alternative`.toLowerCase();
       if (hay.includes(clean)) {
         results.push({
-          id: `curated-x-${entry.id}`,
-          kind: 'Curated X',
-          tabId: 'curated-x',
-          searchValue: entry.creatorHandle,
-          title: entry.title,
-          subtitle: `@${entry.creatorHandle} · ${entry.category}`,
-          url: entry.xPostUrl,
+          id: `alt-${alt.slug}`,
+          kind: 'Alternative',
+          tabId: 'alternatives',
+          searchValue: alt.ossName,
+          title: `${alt.paidName} → ${alt.ossName}`,
+          subtitle: `${alt.category} · ${alt.license} · ${alt.whySwitch}`,
+          url: alt.ossUrl,
         });
       }
     });

@@ -1,14 +1,13 @@
 // ============================================================================
 // Navigation Tabs Registry — DeveloprKit
-// Single source of truth for the 10 main resource tabs and Ctrl+K search items.
-// Add, rename, or reorder gallery tabs here and both App.jsx and
-// CommandSearch.jsx will automatically stay in sync.
+// Single source of truth for the 10 active single-row resource tabs and
+// Ctrl+K search items. Short labels keep the desktop tab bar unclipped.
 // ============================================================================
 
 export const DIRECTORY_TABS = [
   {
     id: 'skills',
-    label: 'AI Skills',
+    label: 'Skills',
     chunk: 'Skills',
     description: '23 open-source SKILL.md rules across Design, Frontend, Motion, Automation & Research + zero-auth /api/mcp.',
     sourceLabel: 'src/data/agentSkills.js',
@@ -16,7 +15,7 @@ export const DIRECTORY_TABS = [
   },
   {
     id: 'fonts',
-    label: 'Font Pairings',
+    label: 'Fonts',
     chunk: 'Chunk 3',
     description: 'Curated Google Fonts heading + body pairings with live preview and instant CSS copy.',
     sourceLabel: 'Google Fonts Index (MIT)',
@@ -24,7 +23,7 @@ export const DIRECTORY_TABS = [
   },
   {
     id: 'icons',
-    label: 'SVG Icons',
+    label: 'Icons',
     chunk: 'Chunk 4',
     description: '30,000+ Iconify icons across 6 packs + unDraw, Soft 3D, Clay 3D & Fluent 3D packs.',
     sourceLabel: 'Iconify + withicons + unDraw + Fluent 3D',
@@ -32,7 +31,7 @@ export const DIRECTORY_TABS = [
   },
   {
     id: 'blocks',
-    label: 'UI Blocks',
+    label: 'Blocks',
     chunk: 'Chunk 5',
     description: '45 high-craft Tailwind blocks, animated buttons, CSS loaders, cards, navbars, AI chats & auth forms.',
     sourceLabel: 'Curated MIT Blocks',
@@ -40,11 +39,27 @@ export const DIRECTORY_TABS = [
   },
   {
     id: 'themes',
-    label: 'Full Themes',
+    label: 'Themes',
     chunk: 'Chunk 5',
     description: '30 starter DESIGN.md & SKILL.md design systems across 7 industries with live token editor.',
     sourceLabel: 'DESIGN.md Blueprints (30)',
     keywords: ['theme', 'design.md', 'skill.md', 'system', 'tokens', 'dark', 'light', 'industry', 'ai', 'developer', 'fintech', 'tailwind'],
+  },
+  {
+    id: 'lab',
+    label: 'Lab',
+    chunk: 'Lab',
+    description: '25 interactive React + WebGL/3D & Device Frame components with live Playground controls, Props docs & shadcn CLI registry.',
+    sourceLabel: 'src/galleries/InteractiveLabGallery.jsx',
+    keywords: ['lab', 'webgl', '3d', 'shader', 'aurora', 'orb', 'sphere', 'closingtiles', 'tilt', 'spotlight', 'dock', 'magnetic', 'playground', 'border beam', 'bento', 'tabs', 'stepper', 'ticker', 'prompt', 'browser', 'terminal', 'phone', 'mockup', 'frame', 'holiday'],
+  },
+  {
+    id: 'alternatives',
+    label: 'Alternatives',
+    chunk: 'OSS Alts',
+    description: '24 curated Paid -> Open-Source swaps + 3 Starter Stacks with licenses, GitHub stars, filters & 1-click share URLs.',
+    sourceLabel: 'src/data/alternatives.js',
+    keywords: ['open source', 'alternatives', 'oss', 'self-host', 'free', 'figma', 'penpot', 'framer', 'webstudio', 'notion', 'affine', 'linear', 'plane', 'loom', 'cap', 'vercel', 'coolify', 'postman', 'hoppscotch', 'firebase', 'supabase', 'airtable', 'nocodb', 'calendly', 'cal.com', 'mixpanel', 'posthog', 'sentry', 'glitchtip'],
   },
   {
     id: 'directory',
@@ -56,7 +71,7 @@ export const DIRECTORY_TABS = [
   },
   {
     id: 'palettes',
-    label: 'Color Palettes',
+    label: 'Palettes',
     chunk: 'Chunk 2',
     description: '1,000 MIT color palettes previewed live on mini UI cards with CSS & AI prompt copy.',
     sourceLabel: 'nice-color-palettes (MIT)',
@@ -66,25 +81,17 @@ export const DIRECTORY_TABS = [
     id: 'tools',
     label: 'Tools',
     chunk: 'Studio',
-    description: '11 browser-local studios: shades, contrast, 16 CSS patterns, waves, clamp(), bezier, JSON->TS, regex, JWT, OG/Favicon & Mock Avatars.',
+    description: '8 browser-local UI & design studios: shades, contrast, 16 CSS patterns, waves, clamp(), bezier, OG/Favicon & Mock Avatars.',
     sourceLabel: 'src/galleries/ToolsGallery.jsx',
-    keywords: ['tools', 'shade', 'tailwind', 'oklch', 'wcag', 'contrast', 'color', 'studio', 'mesh', 'gradient', 'pattern', 'pattern craft', 'wave', 'divider', 'clamp', 'bezier', 'easing', 'json', 'typescript', 'regex', 'jwt', 'og', 'opengraph', 'social', 'favicon', 'mock', 'avatar', 'dummy', 'seed'],
+    keywords: ['tools', 'shade', 'tailwind', 'oklch', 'wcag', 'contrast', 'color', 'studio', 'mesh', 'gradient', 'pattern', 'pattern craft', 'wave', 'divider', 'clamp', 'bezier', 'easing', 'og', 'opengraph', 'social', 'favicon', 'mock', 'avatar', 'dummy', 'seed'],
   },
-  {
-    id: 'lab',
-    label: 'Lab',
-    chunk: 'Lab',
-    description: '14 interactive React + WebGL/3D & Device Frame components with live Playground controls, Props docs & shadcn CLI registry.',
-    sourceLabel: 'src/galleries/InteractiveLabGallery.jsx',
-    keywords: ['lab', 'webgl', '3d', 'shader', 'aurora', 'orb', 'sphere', 'closingtiles', 'tilt', 'spotlight', 'dock', 'magnetic', 'playground', 'border beam', 'bento', 'tabs', 'stepper', 'ticker', 'prompt', 'browser', 'terminal', 'phone', 'mockup', 'frame'],
-  },
-  {
-    id: 'curated-x',
-    label: 'Curated from X',
-    chunk: 'Curated X',
-    description: '10 curated Web & App, Animation, 3D & SVG inspirations from X with direct @creator attribution.',
-    sourceLabel: 'src/data/curatedX.json',
-    keywords: ['x', 'twitter', 'curated', 'creators', 'animation', '3d', 'svg', 'web', 'inspiration', 'feed'],
-  },
+  // Temporarily hidden until entries use verified direct X post links.
+  // {
+  //   id: 'curated-x',
+  //   label: 'X Curated',
+  //   chunk: 'Curated X',
+  //   description: '10 curated creator references across Web & App, Animation, 3D & SVG with @creator attribution.',
+  //   sourceLabel: 'src/data/curatedX.json',
+  //   keywords: ['x', 'twitter', 'curated', 'creators', 'animation', '3d', 'svg', 'web', 'inspiration', 'feed'],
+  // },
 ];
-

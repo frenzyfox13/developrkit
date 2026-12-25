@@ -3,91 +3,90 @@
     "id": "x-sonner-spring-stack",
     "title": "Stacked Spring Toast Notifications with Swipe Dismiss",
     "creatorHandle": "emilkowalski_",
-    "xPostUrl": "https://x.com/search?q=from%3Aemilkowalski_%20sonner%20toast",
+    "xPostUrl": "https://x.com/emilkowalski_",
+    "isProfileOnly": true,
     "category": "Web & App",
-    "tags": ["toast", "micro-ui", "spring"],
-    "addedDate": "2026-12-11"
+    "tags": ["toast", "micro-ui", "spring"]
   },
   {
     "id": "x-command-k-craft",
     "title": "Minimalist Cmd+K Palette Keyboard Navigation & Focus Rhythm",
     "creatorHandle": "pacocoursey",
-    "xPostUrl": "https://x.com/search?q=from%3Apacocoursey%20cmdk",
+    "xPostUrl": "https://x.com/pacocoursey",
+    "isProfileOnly": true,
     "category": "Web & App",
-    "tags": ["cmdk", "keyboard", "minimal"],
-    "addedDate": "2026-12-11"
+    "tags": ["cmdk", "keyboard", "minimal"]
   },
   {
     "id": "x-css-scroll-timeline",
     "title": "Pure CSS Scroll-Driven Reveal Cards Without JS Observers",
     "creatorHandle": "jh3yy",
-    "xPostUrl": "https://x.com/search?q=from%3Ajh3yy%20scroll-driven%20animation",
+    "xPostUrl": "https://x.com/jh3yy",
+    "isProfileOnly": true,
     "category": "Animation",
-    "tags": ["css", "scroll-timeline", "keyframes"],
-    "addedDate": "2026-12-11"
+    "tags": ["css", "scroll-timeline", "keyframes"]
   },
   {
     "id": "x-gooey-morph-drawer",
     "title": "Physics-Based Morphing Navigation Pill & Drawer Transitions",
     "creatorHandle": "rauno",
-    "xPostUrl": "https://x.com/search?q=from%3Arauno%20craft%20animation",
+    "xPostUrl": "https://x.com/rauno",
+    "isProfileOnly": true,
     "category": "Animation",
-    "tags": ["motion", "drawer", "morph"],
-    "addedDate": "2026-12-11"
+    "tags": ["motion", "drawer", "morph"]
   },
   {
     "id": "x-cobe-webgl-globe",
     "title": "Lightweight 5KB Interactive WebGL Canvas Globe Setup",
     "creatorHandle": "shuding_",
-    "xPostUrl": "https://x.com/search?q=from%3Ashuding_%20webgl%20cobe",
+    "xPostUrl": "https://x.com/shuding_",
+    "isProfileOnly": true,
     "category": "3D",
-    "tags": ["webgl", "globe", "canvas"],
-    "addedDate": "2026-12-11"
+    "tags": ["webgl", "globe", "canvas"]
   },
   {
     "id": "x-mesh-gradient-shader",
     "title": "Zero-Dependency GLSL Aurora & Spatial Shader Experiments",
     "creatorHandle": "mujebolnedo",
     "xPostUrl": "https://x.com/mujebolnedo",
+    "isProfileOnly": true,
     "category": "3D",
-    "tags": ["glsl", "shader", "aurora"],
-    "addedDate": "2026-12-11"
+    "tags": ["glsl", "shader", "aurora"]
   },
   {
     "id": "x-icon-stroke-harmony",
     "title": "Optical Alignment & Consistent Stroke Weights in UI Icons",
     "creatorHandle": "steveschoger",
-    "xPostUrl": "https://x.com/search?q=from%3Asteveschoger%20svg%20icons",
+    "xPostUrl": "https://x.com/steveschoger",
+    "isProfileOnly": true,
     "category": "SVG",
-    "tags": ["svg", "icons", "stroke"],
-    "addedDate": "2026-12-11"
+    "tags": ["svg", "icons", "stroke"]
   },
   {
     "id": "x-inline-svg-patterns",
     "title": "Crisp Hairline Grid & Radial Mask SVG Backgrounds in Tailwind",
     "creatorHandle": "adamwathan",
-    "xPostUrl": "https://x.com/search?q=from%3Aadamwathan%20svg%20tailwind",
+    "xPostUrl": "https://x.com/adamwathan",
+    "isProfileOnly": true,
     "category": "SVG",
-    "tags": ["svg", "tailwind", "patterns"],
-    "addedDate": "2026-12-11"
+    "tags": ["svg", "tailwind", "patterns"]
   },
   {
     "id": "x-xdrop-share-gate",
     "title": "Creator Drop Gate Pattern for Open UI Resource Releases",
     "creatorHandle": "mujebolnedo",
     "xPostUrl": "https://x.com/mujebolnedo",
+    "isProfileOnly": true,
     "category": "Web & App",
-    "tags": ["drop", "community", "workflow"],
-    "addedDate": "2026-12-11"
+    "tags": ["drop", "community", "workflow"]
   },
   {
     "id": "x-fluid-spring-tabs",
     "title": "Accessible Roving Tabindex & Sliding Indicator Primitives",
     "creatorHandle": "diegohaz",
-    "xPostUrl": "https://x.com/search?q=from%3Adiegohaz%20tabs%20accessible",
+    "xPostUrl": "https://x.com/diegohaz",
+    "isProfileOnly": true,
     "category": "Animation",
-    "tags": ["tabs", "a11y", "aria"],
-    "addedDate": "2026-12-11"
+    "tags": ["tabs", "a11y", "aria"]
   }
 ]
-

@@ -69,6 +69,7 @@ const PKG_MANAGERS = [
 ];
 
 const REGISTRY_BASE_URL = 'https://developrkit.netlify.app/r';
+const CANONICAL_SITE_URL = 'https://developrkit.netlify.app';
 
 const LAB_COMPONENT_MAP = {
   'holiday-status-pill': HolidayStatusPill,
@@ -116,13 +117,20 @@ export default function InteractiveLabGallery({
   const [localSearch, setLocalSearch] = useState(searchQuery || '');
   const [selectedId, setSelectedId] = useState(() => {
     try {
-      const param = new URLSearchParams(window.location.search).get('c');
+      const pathMatch = window.location.pathname.match(/^\/lab\/([^/]+)\/?$/i);
+      if (pathMatch && pathMatch[1]) {
+        const pathSlug = decodeURIComponent(pathMatch[1]).trim();
+        if (LAB_COMPONENTS.some((c) => c.id === pathSlug)) return pathSlug;
+      }
+      const params = new URLSearchParams(window.location.search);
+      const param = params.get('item') || params.get('c');
       if (param && LAB_COMPONENTS.some((c) => c.id === param)) return param;
     } catch {
       // Ignore query errors
     }
     return LAB_COMPONENTS[0].id;
   });
+  const [isDeepLinkHighlighted, setIsDeepLinkHighlighted] = useState(false);
   const [drawerMode, setDrawerMode] = useState(null); // null | 'code' | 'info'
   const [codeTab, setCodeTab] = useState('component');
   const [pkgManager, setPkgManager] = useState('npm');
@@ -154,20 +162,40 @@ export default function InteractiveLabGallery({
     [selectedId]
   );
 
-  // Sync selected component deep-link (?tab=lab&c=<id>)
+  // Trigger a subtle 2-second highlight ring when arriving via /lab/<slug> or ?item=<slug>
   useEffect(() => {
     try {
-      const url = new URL(window.location.href);
-      url.searchParams.set('tab', 'lab');
-      url.searchParams.set('c', activeComponent.id);
-      window.history.replaceState(null, '', `${url.pathname}${url.search}`);
+      const pathMatch = window.location.pathname.match(/^\/lab\/([^/]+)\/?$/i);
+      const params = new URLSearchParams(window.location.search);
+      const param =
+        (pathMatch && pathMatch[1] ? decodeURIComponent(pathMatch[1]).trim() : '') ||
+        params.get('item') ||
+        params.get('c');
+      if (param && LAB_COMPONENTS.some((c) => c.id === param)) {
+        setIsDeepLinkHighlighted(true);
+        const timer = setTimeout(() => setIsDeepLinkHighlighted(false), 2200);
+        return () => clearTimeout(timer);
+      }
+    } catch {
+      // Ignore query errors
+    }
+    return undefined;
+  }, []);
+
+  // Sync selected component clean canonical path (/lab/<slug>)
+  useEffect(() => {
+    try {
+      const targetPath = `/lab/${encodeURIComponent(activeComponent.id)}`;
+      if (window.location.pathname !== targetPath) {
+        window.history.replaceState(null, '', targetPath);
+      }
     } catch {
       // Ignore history restrictions
     }
   }, [activeComponent.id]);
 
   const handleCopyShareLink = () => {
-    const shareUrl = `${window.location.origin}/?tab=lab&c=${encodeURIComponent(activeComponent.id)}`;
+    const shareUrl = `${CANONICAL_SITE_URL}/lab/${encodeURIComponent(activeComponent.id)}`;
     copyText(shareUrl, 'share-link', `Copied direct link to ${activeComponent.name}!`);
   };
 
@@ -325,9 +353,13 @@ export default function InteractiveLabGallery({
           </div>
         </aside>
 
-        {/* Center Live Stage + Right Floating 4-Icon Action Pill */}
+        {/* Center Live Stage + Right Floating 5-Icon Action Pill */}
         <div
-          className={`relative flex min-h-[420px] flex-1 items-center justify-center overflow-hidden rounded-2xl border p-6 transition-colors duration-300 sm:p-10 lg:min-h-[600px] ${
+          className={`relative flex min-h-[420px] flex-1 items-center justify-center overflow-hidden rounded-2xl border p-6 transition-all duration-300 sm:p-10 lg:min-h-[600px] ${
+            isDeepLinkHighlighted
+              ? 'ring-2 ring-sky-400/60 ring-offset-2 ring-offset-[#FAF8F5] dark:ring-sky-500/50 dark:ring-offset-zinc-950'
+              : ''
+          } ${
             stageDark
               ? 'border-zinc-800 bg-zinc-950 text-zinc-100'
               : 'border-zinc-200/80 bg-[#ECECEC] text-zinc-900'
