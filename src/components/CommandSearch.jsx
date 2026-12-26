@@ -82,7 +82,6 @@ export default function CommandSearch({
   isOpen,
   activeTab,
   onClose,
-  onOpenRadar,
   onSelectTab,
   onSelectResource,
 }) {
@@ -90,30 +89,10 @@ export default function CommandSearch({
   const [highlightedIndex, setHighlightedIndex] = useState(0);
   const inputRef = useRef(null);
 
-  // Filter sections by label, description, or keywords (including Live Radar drawer)
+  // Filter sections by label, description, or keywords
   const filteredTabs = useMemo(() => {
     const clean = query.trim().toLowerCase();
-    const allSections = [
-      ...DIRECTORY_TABS,
-      {
-        id: 'radar-drawer',
-        label: 'Live Design Radar (Newsroom Drawer)',
-        description:
-          'WorldMonitor-style multi-stream news feed across GitHub UI, Show HN, Product Hunt, Codrops, CSS-Tricks & DEV.to.',
-        keywords: [
-          'radar',
-          'news',
-          'newsroom',
-          'feed',
-          'worldmonitor',
-          'codrops',
-          'css-tricks',
-          'smashing',
-          'product hunt',
-          'show hn',
-        ],
-      },
-    ];
+    const allSections = [...DIRECTORY_TABS];
 
     if (!clean) return allSections;
 
@@ -429,11 +408,7 @@ export default function CommandSearch({
   const activateEntry = (entry) => {
     if (!entry) return;
     if (entry.type === 'tab') {
-      if (entry.item.id === 'radar-drawer') {
-        if (onOpenRadar) onOpenRadar();
-      } else {
-        onSelectTab(entry.item.id);
-      }
+      onSelectTab(entry.item.id);
     } else if (entry.type === 'resource') {
       if (onSelectResource) {
         onSelectResource(entry.item.tabId, entry.item.searchValue);

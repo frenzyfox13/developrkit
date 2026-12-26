@@ -4,6 +4,13 @@ Record every completed change here in reverse chronological order (newest entrie
 
 ---
 
+## [2026-12-26]
+### Removed — Live Radar & Automated 12h Feed Sync Workflow
+- Deleted `.github/workflows/sync-feeds.yml` (stopped ~60 automated Netlify rebuilds/month that were burning free deploy credits), `scripts/sync_feeds.py`, `public/live-feed.json`, `src/components/LiveRadarTicker.jsx`, `src/components/LiveRadarDrawer.jsx`, and `src/utils/liveFeed.js`.
+- Removed Live Radar pill, ticker, drawer, and search entry from [App.jsx](file:///d:/projects/developrkit/src/App.jsx) and [CommandSearch.jsx](file:///d:/projects/developrkit/src/components/CommandSearch.jsx); updated footer copy to mention open-source alternatives.
+
+---
+
 ## [2026-12-25]
 ### Added — Static SEO Pre-Rendering (`105` Pages + `sitemap.xml`) & Clean Canonical Routes
 - Backed up `.ai-memory/*.md` to `.ai-memory/backups/2026-12-25-seo-prerender/`.

@@ -27,7 +27,6 @@ import {
 
 import Navbar from './components/Navbar.jsx';
 import SponsorStrip from './components/SponsorStrip.jsx';
-import LiveRadarTicker from './components/LiveRadarTicker.jsx';
 import FeaturedStrip from './components/FeaturedStrip.jsx';
 import AiDocsModal from './components/AiDocsModal.jsx';
 import StarterKitDrawer from './components/StarterKitDrawer.jsx';
@@ -45,7 +44,6 @@ const UiBlocksGallery = lazy(() => import('./galleries/UiBlocksGallery.jsx'));
 const FullThemesGallery = lazy(() =>
   import('./galleries/FullThemesGallery.jsx')
 );
-const LiveRadarDrawer = lazy(() => import('./components/LiveRadarDrawer.jsx'));
 const DirectoryGallery = lazy(() => import('./galleries/DirectoryGallery.jsx'));
 const ColorPalettesGallery = lazy(() =>
   import('./galleries/ColorPalettesGallery.jsx')
@@ -227,13 +225,6 @@ export default function App() {
   const [isSponsorOpen, setIsSponsorOpen] = useState(false);
   const [isAiDocsOpen, setIsAiDocsOpen] = useState(false);
   const [isStarterKitOpen, setIsStarterKitOpen] = useState(false);
-  const [isRadarOpen, setIsRadarOpen] = useState(() => {
-    try {
-      return new URLSearchParams(window.location.search).get('tab') === 'radar';
-    } catch {
-      return false;
-    }
-  });
   const [visitCount, setVisitCount] = useState(() => {
     try {
       const saved = JSON.parse(sessionStorage.getItem(VISIT_SESSION_KEY) || 'null');
@@ -870,19 +861,8 @@ export default function App() {
             attribution/status links. Modify copy or primary action below.
            ------------------------------------------------------------------ */}
         <section className="mx-auto max-w-4xl px-4 pb-8 pt-12 text-center sm:px-6 sm:pb-10 sm:pt-16">
-          <div className="flex flex-wrap items-center justify-center gap-2">
-            <button
-              type="button"
-              onClick={() => setIsRadarOpen(true)}
-              className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-emerald-200/90 bg-emerald-50/80 px-3 text-[11px] font-medium text-emerald-800 transition-colors hover:border-emerald-300 hover:bg-emerald-100/80 dark:border-emerald-900/60 dark:bg-emerald-950/40 dark:text-emerald-300 dark:hover:border-emerald-800 dark:hover:bg-emerald-950/70"
-              title="Open WorldMonitor-style Live Design Radar Newsroom"
-            >
-              <span className="h-1.5 w-1.5 animate-pulse rounded-full bg-emerald-500" />
-              <span>Live Radar</span>
-              <ChevronRight className="h-3 w-3 shrink-0 opacity-75" />
-            </button>
-
-            {visitCount !== null && (
+          {visitCount !== null && (
+            <div className="flex flex-wrap items-center justify-center gap-2">
               <div
                 className="inline-flex h-7 items-center gap-1.5 whitespace-nowrap rounded-full border border-zinc-200/80 bg-white/80 px-3 font-mono text-[11px] font-medium tabular-nums text-zinc-500 dark:border-zinc-800 dark:bg-zinc-900 dark:text-zinc-400"
                 title="Total sessions recorded across DeveloprKit"
@@ -891,8 +871,8 @@ export default function App() {
                 <span>{visitCount.toLocaleString()}</span>
                 <span className="font-sans">views</span>
               </div>
-            )}
-          </div>
+            </div>
+          )}
 
           <h1 className="mx-auto mt-5 max-w-3xl text-balance text-3xl font-semibold leading-[1.08] tracking-tight text-zinc-900 sm:text-5xl dark:text-zinc-50">
             UI kits worth your time,{' '}
@@ -929,9 +909,6 @@ export default function App() {
             </a>
           </div>
         </section>
-
-        {/* Slim Auto-Scrolling Live Design Radar Bar (opens full WorldMonitor board) */}
-        <LiveRadarTicker onOpenRadar={() => setIsRadarOpen(true)} />
 
         {/* Compact 3-Card Spotlight Row (Interactive Lab, AI Skills, Latest Drop) */}
         <FeaturedStrip
@@ -1131,7 +1108,7 @@ export default function App() {
               DeveloprKit
             </div>
             <p className="max-w-xs leading-relaxed text-zinc-500 dark:text-zinc-400">
-              Free, browser-local UI kits, AI skills, interactive motion components, and live design radar.
+              Free, browser-local UI kits, AI skills, interactive motion components, and open-source alternatives.
             </p>
           </div>
 
@@ -1244,7 +1221,6 @@ export default function App() {
             isOpen={isSearchOpen}
             activeTab={activeTab}
             onClose={() => setIsSearchOpen(false)}
-            onOpenRadar={() => setIsRadarOpen(true)}
             onSelectTab={(tabId) => {
               setSearchQuery('');
               setActiveTab(tabId);
@@ -1266,16 +1242,6 @@ export default function App() {
                 }));
               }
             }}
-          />
-        </Suspense>
-      )}
-
-      {/* WorldMonitor-Style Live Radar Newsroom Drawer */}
-      {isRadarOpen && (
-        <Suspense fallback={null}>
-          <LiveRadarDrawer
-            isOpen={isRadarOpen}
-            onClose={() => setIsRadarOpen(false)}
           />
         </Suspense>
       )}
